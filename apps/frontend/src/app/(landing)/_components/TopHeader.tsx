@@ -4,7 +4,7 @@ export default function TopHeader() {
   return (
     <div className="w-full bg-[#FFCCE6] text-[#1E1E1E]">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
-          <div className="flex min-h-[38px] sm:min-h-[42px] items-center justify-between gap-2 py-1.5 text-[11.5px] sm:text-[13px] font-normal leading-tight tracking-[0.005em] md:grid md:grid-cols-3 md:gap-4 md:py-0 lg:text-[13.5px]">
+          <div className="flex min-h-[38px] flex-col items-center justify-center gap-1.5 py-2 text-center text-[11.5px] font-normal leading-tight tracking-[0.005em] sm:min-h-[42px] sm:flex-row sm:justify-between sm:gap-2 sm:py-1.5 sm:text-left sm:text-[13px] md:grid md:grid-cols-3 md:gap-4 md:py-0 lg:text-[13.5px]">
             
             {/* Left: Welcome text */}
             <div className="hidden md:flex md:items-center md:justify-start">
@@ -12,17 +12,17 @@ export default function TopHeader() {
             </div>
 
             {/* Center: Promo message */}
-            <div className="min-w-0 flex-1 text-left md:text-center">
-              <p className="truncate sm:whitespace-nowrap">
+            <div className="w-full min-w-0 sm:flex-1 sm:text-left md:text-center">
+              <p className="sm:truncate lg:whitespace-nowrap">
                 Winter Mega Sale Is On. Flat 10% discount on all products
               </p>
             </div>
 
             {/* Right: Phone + Divider + Track Order */}
-            <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
+            <div className="flex shrink-0 items-center justify-center gap-2.5 sm:justify-end sm:gap-3">
               <a
                 href="tel:+8801723914141"
-                className="hidden whitespace-nowrap transition-opacity hover:opacity-75 sm:inline-block"
+                className="whitespace-nowrap transition-opacity hover:opacity-75"
               >
                 Call +8801723-914141
               </a>
