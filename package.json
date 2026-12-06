@@ -1,0 +1,38 @@
+{
+  "name": "bbq-k-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BBQ-K-Shop Full-Stack Monorepo (Next.js + Express + Prisma)",
+  "packageManager": "pnpm@10.29.3",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "node init && pnpm --parallel --filter \"./apps/*\" dev",
+    "dev:frontend": "node init && pnpm --filter @bbq-k-shop/frontend dev",
+    "dev:backend": "node init && pnpm --filter @bbq-k-shop/backend dev",
+    "build": "node init && pnpm -r build",
+    "build:frontend": "node init && pnpm --filter @bbq-k-shop/frontend build",
+    "build:backend": "node init && pnpm --filter @bbq-k-shop/backend build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "prisma:generate": "pnpm --filter @bbq-k-shop/backend prisma:generate",
+    "prisma:migrate": "pnpm --filter @bbq-k-shop/backend prisma:migrate",
+    "prisma:studio": "pnpm --filter @bbq-k-shop/backend prisma:studio"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "bcrypt",
+      "esbuild",
+      "prisma",
+      "sharp",
+      "unrs-resolver"
+    ]
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

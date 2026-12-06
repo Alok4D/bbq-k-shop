@@ -1,0 +1,121 @@
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+
+export interface CategoryItem {
+  id: string;
+  name: string;
+  href: string;
+  image: string;
+}
+
+const DEFAULT_CATEGORIES: CategoryItem[] = [
+  {
+    id: "skin-care-1",
+    name: "Skin Care",
+    href: "/category/skin-care",
+    image: "/images/categories/skin-care.jpg",
+  },
+  {
+    id: "make-up",
+    name: "Make Up",
+    href: "/category/make-up",
+    image: "/images/categories/make-up.jpg",
+  },
+  {
+    id: "hair-care",
+    name: "Hair Care",
+    href: "/category/hair-care",
+    image: "/images/categories/hair-care.jpg",
+  },
+  {
+    id: "bath-body",
+    name: "Bath & Body Care",
+    href: "/category/bath-and-body",
+    image: "/images/categories/bath-body.jpg",
+  },
+  {
+    id: "mom-baby",
+    name: "Mom & Baby Care",
+    href: "/category/mom-and-baby",
+    image: "/images/categories/mom-baby.jpg",
+  },
+  {
+    id: "accessories",
+    name: "Accessories",
+    href: "/category/accessories",
+    image: "/images/categories/accessories.jpg",
+  },
+  {
+    id: "skin-care-2",
+    name: "Skin Care",
+    href: "/category/skin-care-essentials",
+    image: "/images/categories/skin-care.jpg",
+  },
+];
+
+interface TopCategoriesProps {
+  categories?: CategoryItem[];
+  viewAllHref?: string;
+}
+
+export default function TopCategories({
+  categories = DEFAULT_CATEGORIES,
+  viewAllHref = "/categories",
+}: TopCategoriesProps) {
+  return (
+    <section className="w-full bg-white py-6 sm:py-10">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
+        {/* Header Row */}
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="text-[22px] sm:text-[34px] lg:text-[40px] font-medium leading-none tracking-normal text-[#333333]">
+              Top <span className="font-medium text-[#FF0A85]">Categories</span>
+            </h2>
+            <p className="mt-1.5 sm:mt-2.5 text-[12.5px] sm:text-[18px] font-normal leading-[1.35] sm:leading-none tracking-normal text-[#333333]">
+              Shop by category everything your skin, hair and body needs
+            </p>
+          </div>
+
+          <Link
+            href={viewAllHref}
+            className="inline-flex shrink-0 items-center gap-1.5 sm:gap-2 rounded-full border border-[#FF1E8E] bg-[#FFE6F2] px-3.5 py-2 sm:px-5 sm:py-2.5 text-[12.5px] sm:text-[14px] font-medium leading-none text-[#D8006C] transition-colors hover:bg-[#FFD6EA]"
+          >
+            <span>View all</span>
+            <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2} />
+          </Link>
+        </div>
+
+        {/* Arched Category Cards: Horizontal Scroll on Mobile/Tablet, 7-Column Grid on Desktop */}
+        <div className="mt-5 sm:mt-7 flex gap-3.5 sm:gap-[20px] overflow-x-auto pb-2 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-7 lg:overflow-visible lg:pb-0">
+          {categories.map((category) => (
+            <Link
+              key={category.id}
+              href={category.href}
+              className="group flex w-[132px] sm:w-[155px] lg:w-full shrink-0 snap-start flex-col items-center rounded-t-[200px] rounded-b-[8px] bg-[#F2E5EB] p-2.5 sm:p-[12px] pb-3.5 sm:pb-[16px] transition-all duration-200 hover:-translate-y-1 hover:bg-[#ECD9E3] hover:shadow-sm lg:h-[209px]"
+            >
+              {/* Circular Thumbnail */}
+              <div className="relative aspect-square w-full overflow-hidden rounded-full border-[1.5px] border-[#FFB3DB] bg-[#F2D5E4] lg:h-[142px] lg:w-[142px]">
+                <Image
+                  src={category.image}
+                  alt={category.name}
+                  fill
+                  sizes="(max-width: 640px) 132px, (max-width: 1024px) 155px, 142px"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+
+              {/* Category Label */}
+              <span
+                title={category.name}
+                className="mt-3 sm:mt-[14px] w-full truncate px-1 text-center text-[14px] sm:text-[16px] lg:text-[20px] font-normal leading-none tracking-normal text-[#333333] transition-colors group-hover:text-[#D8006C]"
+              >
+                {category.name}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

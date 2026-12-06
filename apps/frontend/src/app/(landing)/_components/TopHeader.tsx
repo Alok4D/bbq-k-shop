@@ -1,0 +1,66 @@
+import Link from "next/link";
+
+export default function TopHeader() {
+  return (
+    <div className="w-full bg-[#FFCCE6] text-[#1E1E1E]">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
+          <div className="flex min-h-[38px] sm:min-h-[42px] items-center justify-between gap-2 py-1.5 text-[11.5px] sm:text-[13px] font-normal leading-tight tracking-[0.005em] md:grid md:grid-cols-3 md:gap-4 md:py-0 lg:text-[13.5px]">
+            
+            {/* Left: Welcome text */}
+            <div className="hidden md:flex md:items-center md:justify-start">
+              <span className="truncate">Welcome to BBQ K Shop</span>
+            </div>
+
+            {/* Center: Promo message */}
+            <div className="min-w-0 flex-1 text-left md:text-center">
+              <p className="truncate sm:whitespace-nowrap">
+                Winter Mega Sale Is On. Flat 10% discount on all products
+              </p>
+            </div>
+
+            {/* Right: Phone + Divider + Track Order */}
+            <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
+              <a
+                href="tel:+8801723914141"
+                className="hidden whitespace-nowrap transition-opacity hover:opacity-75 sm:inline-block"
+              >
+                Call +8801723-914141
+              </a>
+
+              <span
+                className="h-3.5 w-[1px] bg-[#1E1E1E]/45"
+                aria-hidden="true"
+              />
+
+              <Link
+                href="/track-order"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap transition-opacity hover:opacity-75"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-[19px] w-[19px] shrink-0 text-[#1E1E1E]"
+                  aria-hidden="true"
+                >
+                  <path d="M1.5 9h3.5" />
+                  <path d="M2.5 12h2.5" />
+                  <path d="M3.5 15h1.5" />
+                  <path d="M7 7h8.5a1 1 0 0 1 1 1v7.5H7V7Z" />
+                  <path d="M16.5 10h3.2a1 1 0 0 1 .85.47l1.7 2.78c.16.26.25.56.25.87v1.38a1 1 0 0 1-1 1h-1" />
+                  <path d="M11.5 16.5h4.5" />
+                  <circle cx="9.5" cy="16.5" r="2" />
+                  <circle cx="18.5" cy="16.5" r="2" />
+                </svg>
+                <span>Track Order</span>
+              </Link>
+            </div>
+
+          </div>
+        </div>
+      </div>
+  );
+}
