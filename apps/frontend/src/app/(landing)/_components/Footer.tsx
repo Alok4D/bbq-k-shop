@@ -299,36 +299,8 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="flex flex-col items-center justify-between gap-4 py-[20px] text-[12.5px] text-[#D9C7D1] sm:flex-row">
+        <div className="flex flex-col items-center justify-center gap-4 py-[20px] text-[12.5px] text-[#D9C7D1] sm:flex-row">
           <p>© 2026 BBQ K Shop. All rights reserved.</p>
-
-          <span className="inline-flex items-center rounded-full border border-white/40 px-4 py-1.5 text-[12.5px] text-white">
-            Cash on Delivery available
-          </span>
-
-          <p>Developed by Digiline Tech</p>
-        </div>
-
-        {/* Bottom Decorative Pattern Strip */}
-        <div className="relative mt-2 grid grid-cols-2 overflow-hidden border-b-[6px] border-[#FF0080]">
-          <div className="relative h-[70px] sm:h-[95px]">
-            <Image
-              src="/images/footer/685b5.png"
-              alt=""
-              fill
-              sizes="50vw"
-              className="object-cover object-center"
-            />
-          </div>
-          <div className="relative h-[70px] sm:h-[95px]">
-            <Image
-              src="/images/footer/10462.png"
-              alt=""
-              fill
-              sizes="50vw"
-              className="object-cover object-center"
-            />
-          </div>
         </div>
       </div>
     </footer>
