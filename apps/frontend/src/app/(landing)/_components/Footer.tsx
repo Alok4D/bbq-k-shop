@@ -303,14 +303,10 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="flex flex-col items-center justify-between gap-3.5 py-[20px] text-center text-[12.5px] text-[#D9C7D1] sm:flex-row sm:gap-4 sm:text-left">
+        <div className="flex flex-col items-center justify-center gap-3.5 py-[20px] text-center text-[12.5px] text-[#D9C7D1] sm:flex-row sm:gap-4 sm:text-left">
           <p>© 2026 BBQ K Shop. All rights reserved.</p>
 
-          <span className="inline-flex items-center rounded-full border border-white/40 px-4 py-1.5 text-[12.5px] text-white">
-            Cash on Delivery available
-          </span>
-
-          <p>Developed by Digiline Tech</p>
+       
         </div>
 
         {/* Bottom Decorative Pattern Strip */}
