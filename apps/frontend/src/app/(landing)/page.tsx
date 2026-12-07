@@ -3,6 +3,7 @@ import BestSellers from "./_components/BestSellers";
 import CategoryNavbar from "./_components/CategoryHeader";
 import CategoryProductSections from "./_components/CategoryProductSections";
 import ConsultExpert from "./_components/ConsultExpert";
+import HairCareBanners from "./_components/HairCareBanners";
 import HeroSection from "./_components/HeroSection";
 import MainHeader from "./_components/MainHeader";
 import NewArrivals from "./_components/NewArrivals";
@@ -27,6 +28,7 @@ export default function Page() {
       <NewArrivalsBanner />
       <NewArrivals />
       <CategoryProductSections />
+      <HairCareBanners />
     </div>
   );
 }
