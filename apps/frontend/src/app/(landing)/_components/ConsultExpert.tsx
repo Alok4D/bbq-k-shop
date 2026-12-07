@@ -9,7 +9,7 @@ export default function ConsultExpert({
   appointmentHref = "/appointment",
 }: ConsultExpertProps) {
   return (
-    <section className="w-full bg-white py-6 sm:py-10">
+    <section className="w-full bg-white py-4 sm:py-8 lg:py-10">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
         <div className="relative overflow-hidden rounded-[16px] bg-[#f9e2e2] lg:min-h-[340px]">
           {/* Background Wave Texture */}
@@ -28,23 +28,23 @@ export default function ConsultExpert({
           />
 
           {/* Foreground Content */}
-          <div className="relative z-10 flex flex-col gap-6 p-6 sm:p-8 lg:min-h-[340px] lg:flex-row lg:items-end lg:gap-[50px] xl:gap-[70px] lg:px-[40px] lg:py-[36px] lg:pr-[390px] xl:pr-[420px]">
-            {/* Left: Heading, Expert Info & CTA */}
-            <div className="flex max-w-[554px] flex-col items-start gap-5 sm:gap-[28px]">
-              <div className="flex w-full flex-col items-start gap-4 sm:gap-[20px]">
-                <h2 className="font-serif text-[28px] font-bold leading-[1.3] sm:text-[36px] lg:text-[44px]">
+          <div className="relative z-10 flex flex-col gap-5 p-5 sm:p-8 lg:min-h-[340px] lg:flex-row lg:items-end lg:gap-[50px] xl:gap-[70px] lg:px-[40px] lg:py-[36px] lg:pr-[390px] xl:pr-[420px]">
+            {/* Left: Heading, Expert Info & Desktop CTA */}
+            <div className="flex max-w-[554px] flex-col items-start gap-4 sm:gap-[28px]">
+              <div className="flex w-full flex-col items-start gap-3.5 sm:gap-[20px]">
+                <h2 className="font-serif text-[24px] font-bold leading-[1.3] sm:text-[36px] lg:text-[44px]">
                   <span className="text-[#FF0080]">Consult with Beauty </span>
                   <span className="text-[#333333]">Expert</span>
                 </h2>
 
                 {/* Expert Name & Title */}
-                <div className="flex items-start gap-[10px]">
+                <div className="flex items-start gap-[8px] sm:gap-[10px]">
                   <div
-                    className="h-[54px] w-[6px] shrink-0 rounded-r-[16px] bg-[#333333] sm:h-[66px]"
+                    className="h-[45px] w-[4px] shrink-0 rounded-r-[16px] bg-[#333333] sm:h-[66px] sm:w-[6px]"
                     aria-hidden="true"
                   />
-                  <div className="flex flex-col gap-[4px] sm:gap-[6px] leading-[1.3]">
-                    <p className="text-[20px] font-medium text-[#FF0080] sm:text-[24px] lg:text-[28px]">
+                  <div className="flex flex-col gap-[4px] leading-[1.3] sm:gap-[6px]">
+                    <p className="text-[16px] font-medium text-[#FF0080] sm:text-[24px] lg:text-[28px]">
                       FARZANA RAHMAN
                     </p>
                     <p className="text-[14px] font-normal text-[#333333] sm:text-[16px]">
@@ -54,15 +54,15 @@ export default function ConsultExpert({
                 </div>
               </div>
 
-              {/* Subtext + CTA */}
+              {/* Subtext + Desktop CTA */}
               <div className="flex max-w-[350px] flex-col items-start gap-[12px]">
-                <p className="text-[13px] leading-[1.3] text-[#333333]/80 sm:text-[14px]">
+                <p className="text-[14px] leading-[1.4] text-[#333333]/80 lg:leading-[1.3]">
                   Personalized skin &amp; hair solutions tailored just for you.
                 </p>
 
                 <Link
                   href={appointmentHref}
-                  className="inline-flex h-[44px] items-center gap-[8px] rounded-[48px] bg-[#FF0080] px-[22px] text-[14px] font-medium leading-[1.3] text-white transition-colors hover:bg-[#E00874] sm:h-[48px] sm:px-[26px] sm:text-[16px]"
+                  className="hidden h-[48px] items-center gap-[8px] rounded-[48px] bg-[#FF0080] px-[26px] text-[16px] font-medium leading-[1.3] text-white transition-colors hover:bg-[#E00874] lg:inline-flex"
                 >
                   <span className="whitespace-nowrap">
                     Book Your Appointment Now
@@ -81,24 +81,23 @@ export default function ConsultExpert({
             </div>
 
             {/* Middle: Experience & Rating Card + Mobile Portrait */}
-            <div className="flex flex-wrap items-end justify-between gap-4 lg:contents">
-              <div className="flex shrink-0 items-center rounded-[12px] bg-white px-[28px] py-[14px] sm:px-[40px] sm:py-[16px]">
+            <div className="flex items-end justify-between gap-2 lg:contents">
+              <div className="flex shrink-0 items-center rounded-[12px] bg-white px-[20px] py-[10px] lg:px-[40px] lg:py-[16px]">
                 <div className="flex w-[88px] flex-col items-center gap-[6px]">
-                  <div className="flex size-[48px] items-center justify-center rounded-full bg-[#FF0080]/10">
+                  <div className="flex size-[36px] items-center justify-center rounded-full bg-[#FF0080]/10 lg:size-[48px]">
                     <img
                       src="/images/consult-expert/experience-icon.svg"
                       alt=""
-                      width={24}
-                      height={24}
+                      className="size-[20px] lg:size-[24px]"
                     />
                   </div>
 
                   <div className="flex w-full flex-col items-center gap-[8px]">
-                    <div className="flex flex-col items-center gap-[4px] whitespace-nowrap text-[14px] leading-[1.3]">
-                      <p className="text-center font-medium text-[#FF0080]">
+                    <div className="flex flex-col items-center gap-[4px] whitespace-nowrap leading-[1.3]">
+                      <p className="text-center text-[14px] font-medium text-[#FF0080]">
                         10+Years
                       </p>
-                      <p className="font-normal text-[#333333]/80">
+                      <p className="text-[12px] font-normal text-[#333333]/80 lg:text-[14px]">
                         Experienced
                       </p>
                     </div>
@@ -112,8 +111,7 @@ export default function ConsultExpert({
                           key={index}
                           src="/images/consult-expert/star.svg"
                           alt=""
-                          width={15}
-                          height={14}
+                          className="size-[14px] lg:size-[15px]"
                         />
                       ))}
                     </div>
@@ -122,16 +120,35 @@ export default function ConsultExpert({
               </div>
 
               {/* Mobile / Tablet Portrait */}
-              <div className="relative -mb-6 h-[220px] w-[230px] shrink-0 sm:-mb-8 sm:h-[260px] sm:w-[275px] lg:hidden">
+              <div className="relative -mb-5 -mr-2 h-[210px] w-[195px] shrink-0 sm:-mb-8 sm:h-[260px] sm:w-[250px] lg:hidden">
                 <Image
                   src="/images/consult-expert/expert-portrait.png"
                   alt="Farzana Rahman - Beauty Expert"
                   fill
-                  sizes="275px"
+                  sizes="250px"
                   className="object-contain object-bottom"
                 />
               </div>
             </div>
+
+            {/* Mobile/Tablet Bottom Full-Width CTA */}
+            <Link
+              href={appointmentHref}
+              className="relative z-10 inline-flex h-[44px] w-full items-center justify-center gap-[8px] rounded-[48px] bg-[#FF0080] px-[26px] text-[14px] font-medium leading-[1.3] text-white transition-colors hover:bg-[#E00874] sm:w-fit lg:hidden"
+            >
+              <span className="whitespace-nowrap">
+                Book Your Appointment Now
+              </span>
+              <span className="inline-flex size-[20px] shrink-0 items-center justify-center">
+                <img
+                  src="/images/consult-expert/arrow-right.svg"
+                  alt=""
+                  width={12}
+                  height={14}
+                  className="-rotate-90"
+                />
+              </span>
+            </Link>
           </div>
 
           {/* Desktop Right Portrait */}

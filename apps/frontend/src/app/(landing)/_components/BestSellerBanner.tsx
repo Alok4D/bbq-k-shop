@@ -13,7 +13,7 @@ export default function BestSellerBanner({
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
         <Link
           href={href}
-          className="group relative block w-full aspect-[1282/256] overflow-hidden rounded-[12px] bg-white sm:rounded-[16px]"
+          className="group relative block w-full aspect-[353/120] overflow-hidden rounded-[12px] bg-white sm:aspect-[1282/256] sm:rounded-[16px]"
         >
           <Image
             src="/images/promo-banner/promo-banner.png"

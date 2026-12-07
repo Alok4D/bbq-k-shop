@@ -61,18 +61,18 @@ export default function ShopBySkinType({
     <section className="w-full bg-white py-6 sm:py-10">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
         {/* Section Header */}
-        <div className="mb-6 flex items-center justify-between gap-4 sm:mb-[30px]">
-          <h2 className="text-[26px] font-medium leading-normal text-[#333333] sm:text-[32px] lg:text-[40px]">
+        <div className="mb-4 flex items-center justify-between gap-4 sm:mb-[30px]">
+          <h2 className="text-[20px] font-medium leading-[1.3] tracking-normal text-[#333333] sm:text-[32px] sm:leading-normal lg:text-[40px]">
             <span>Shop by </span>
             <span className="text-[#FF0080]">Skin Type</span>
           </h2>
 
           <Link
             href={viewAllHref}
-            className="inline-flex shrink-0 items-center justify-center gap-[6px] rounded-[50px] border border-[#FF0080] bg-[#FF0080]/16 px-4 py-2 text-[14px] font-medium text-[#FF0080] transition-colors hover:bg-[#FF0080]/25 sm:px-[24px] sm:py-[12px] sm:text-[16px]"
+            className="inline-flex shrink-0 items-center justify-center gap-[6px] rounded-[50px] border border-[#FF0080] bg-[#FF0080]/16 px-[16px] py-[8px] text-[14px] font-medium text-[#FF0080] transition-colors hover:bg-[#FF0080]/25 sm:px-[24px] sm:py-[12px] sm:text-[16px]"
           >
             <span>View all</span>
-            <span className="inline-flex size-[20px] items-center justify-center sm:size-[24px]">
+            <span className="inline-flex size-[18px] items-center justify-center sm:size-[24px]">
               <img
                 src="/images/skin-types/arrow-right-view-all.svg"
                 alt=""
@@ -84,21 +84,21 @@ export default function ShopBySkinType({
           </Link>
         </div>
 
-        {/* Skin Type Cards Grid */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:gap-[20px]">
+        {/* Skin Type Cards: Horizontal Slider on Mobile/Tablet, 5-Column Grid on Desktop */}
+        <div className="flex gap-[16px] overflow-x-auto pb-1 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-5 lg:gap-[20px] lg:overflow-visible lg:pb-0">
           {skinTypes.map((item) => (
             <Link
               key={item.id}
               href={item.href}
-              className="group relative block h-[330px] overflow-hidden rounded-[16px] bg-[#F2E5EB]"
+              className="group relative block h-[280px] w-[185px] shrink-0 snap-start overflow-hidden rounded-[12px] bg-[#F2E5EB] sm:h-[310px] sm:w-[210px] lg:h-[330px] lg:w-full lg:rounded-[16px]"
             >
               {/* Portrait Image */}
-              <div className="absolute inset-x-0 top-[8px] bottom-0">
+              <div className="absolute inset-x-0 top-[6px] bottom-0 lg:top-[8px]">
                 <Image
                   src={item.image}
                   alt={item.title}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 20vw"
+                  sizes="(max-width: 1024px) 210px, 20vw"
                   className={`object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] ${
                     item.imageClassName ?? ""
                   }`}
@@ -106,20 +106,20 @@ export default function ShopBySkinType({
               </div>
 
               {/* Bottom Frosted Glass Overlay Card */}
-              <div className="absolute inset-x-[14px] bottom-[10px] rounded-[12px] border border-white/60 bg-white/55 p-[14px] backdrop-blur-md">
-                <div className="flex flex-col gap-[12px]">
-                  <div className="flex flex-col gap-[5px] leading-normal">
-                    <h3 className="text-[18px] font-medium text-[#333333]">
+              <div className="absolute inset-x-[10px] bottom-[10px] rounded-[8px] border border-white/60 bg-white/55 p-[10px] backdrop-blur-md lg:inset-x-[14px] lg:rounded-[12px] lg:p-[14px]">
+                <div className="flex flex-col gap-[8px] lg:gap-[12px]">
+                  <div className="flex flex-col gap-[4px] leading-normal lg:gap-[5px]">
+                    <h3 className="text-[14px] font-medium text-[#333333] lg:text-[18px]">
                       {item.title}
                     </h3>
-                    <p className="text-[13px] font-normal text-[#333333]/80">
+                    <p className="text-[12px] font-normal text-[#333333]/80 lg:text-[13px]">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="inline-flex items-center gap-[6px] text-[16px] font-normal text-[#FF0080]">
+                  <div className="inline-flex items-center gap-[6px] text-[14px] font-normal text-[#FF0080] lg:text-[16px]">
                     <span>Shop now</span>
-                    <span className="inline-flex size-[20px] items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
+                    <span className="inline-flex size-[18px] items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 lg:size-[20px]">
                       <img
                         src="/images/skin-types/arrow-right-shop.svg"
                         alt=""
