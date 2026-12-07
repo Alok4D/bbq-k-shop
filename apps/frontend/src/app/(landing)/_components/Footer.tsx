@@ -314,7 +314,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Decorative Pattern Strip */}
-        <div className="relative mt-2 grid grid-cols-1 overflow-hidden border-b-[6px] border-[#FF0080] sm:grid-cols-2">
+        {/* <div className="relative mt-2 grid grid-cols-1 overflow-hidden border-b-[6px] border-[#FF0080] sm:grid-cols-2">
           <div className="relative h-[78px] sm:h-[95px]">
             <Image
               src="/images/footer/685b5.png"
@@ -333,7 +333,7 @@ export default function Footer() {
               className="object-cover object-center"
             />
           </div>
-        </div>
+        </div> */}
       </div>
     </footer>
   );
