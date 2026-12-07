@@ -1,6 +1,7 @@
 import BestSellerBanner from "./_components/BestSellerBanner";
 import BestSellers from "./_components/BestSellers";
 import CategoryNavbar from "./_components/CategoryHeader";
+import CategoryProductSections from "./_components/CategoryProductSections";
 import ConsultExpert from "./_components/ConsultExpert";
 import HeroSection from "./_components/HeroSection";
 import MainHeader from "./_components/MainHeader";
@@ -25,6 +26,7 @@ export default function Page() {
       <BestSellers />
       <NewArrivalsBanner />
       <NewArrivals />
+      <CategoryProductSections />
     </div>
   );
 }
