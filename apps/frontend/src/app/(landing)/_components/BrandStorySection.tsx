@@ -1,0 +1,116 @@
+import Link from "next/link";
+
+const POPULAR_CATEGORIES = [
+  { label: "Cleansers", href: "/category/cleansers" },
+  { label: "Toners", href: "/category/toners" },
+  { label: "Serums", href: "/category/serums" },
+  { label: "Moisturizers", href: "/category/moisturizers" },
+  { label: "Sunscreens", href: "/category/sunscreens" },
+  { label: "Sheet Masks", href: "/category/sheet-masks" },
+  { label: "Skincare Kits", href: "/category/skincare-kits" },
+  { label: "All Products", href: "/products" },
+];
+
+export default function BrandStorySection() {
+  return (
+    <section className="w-full bg-white py-6 sm:py-10">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
+        <div className="rounded-[16px] bg-[#F2E5EB] p-4 sm:p-8 lg:p-[40px]">
+          <div className="flex flex-col items-center gap-8 rounded-[12px] bg-white px-5 py-7 sm:gap-[40px] sm:px-[36px] sm:py-[40px]">
+            {/* Block 1: Welcome */}
+            <div className="flex w-full flex-col items-center gap-[24px]">
+              <div className="flex max-w-[755px] flex-col items-center gap-[20px] text-center">
+                <div className="flex flex-col items-center gap-[16px]">
+                  <h2 className="text-[22px] font-medium leading-[1.4] text-[#333333] sm:text-[28px] lg:text-[32px]">
+                    Welcome to BBQ K Shop Buy Authentic{" "}
+                    <span className="text-[#FF0080]">Korean Skincare</span>{" "}
+                    Products in{" "}
+                    <span className="text-[#FF0080]">Bangladesh</span>
+                  </h2>
+                  <p className="text-[15px] font-normal leading-[1.4] text-[#FF0080] sm:text-[18px]">
+                    Discover Authentic K-Beauty Products for Healthy, Glowing
+                    Skin
+                  </p>
+                </div>
+                <div className="h-[4px] w-[125px] rounded-[20px] bg-[#FF0080]" />
+              </div>
+
+              <div className="flex w-full flex-col gap-[16px] text-[15px] font-normal leading-[1.6] text-[#333333]/80 sm:text-[18px]">
+                <p>
+                  If you are looking for authentic Korean skincare products in
+                  Bangladesh, Glowmeko is yourtrusted online destination for
+                  premium K-Beauty. We bring carefully selected Korean skincare
+                  products from trusted global brands so you can achieve
+                  healthy, radiant, and naturally glowing skin.
+                </p>
+                <p>
+                  Korean skincare has gained worldwide popularity because of its
+                  innovative ingredients, gentle formulations, and effective
+                  results. From deep hydration to brightening and acne care,
+                  Korean beauty products focus on improving overall skin health.
+                  At Glowmeko, you can explore a wide range of authentic
+                  K-Beauty products designed to help Bangladeshi customers build
+                  an effective skincare routine with confidence.
+                </p>
+              </div>
+            </div>
+
+            {/* Block 2: Authentic Korean Skincare */}
+            <div className="flex w-full flex-col items-center gap-[20px]">
+              <h3 className="text-center text-[22px] font-medium leading-[1.4] text-[#333333] sm:text-[28px] lg:text-[32px]">
+                Authentic <span className="text-[#FF0080]">Korean Skincare</span>{" "}
+                for Healthy, Glowing Skin
+              </h3>
+
+              <div className="flex w-full flex-col gap-[16px] text-[15px] font-normal leading-[1.6] text-[#333333]/80 sm:text-[18px]">
+                <p>
+                  At Glowmeko, every product is selected to ensure authenticity,
+                  quality, and visible results. Our online store offers a
+                  complete range of Korean skincare essentials including
+                  cleansers, toners, serums, moisturizers, sunscreens, sheet
+                  masks, and skincare kits. These products are formulated with
+                  powerful ingredients such as Hyaluronic Acid, Niacinamide,
+                  Centella Asiatica, Snail Mucin, Ceramides, and Vitamin C that
+                  help hydrate, repair, and brighten the skin.
+                </p>
+                <p>
+                  Whether your skin is oily, dry, combination, sensitive, or
+                  acne-prone, you can find suitable skincare solutions at
+                  Glowmeko. Korean skincare focuses on maintaining the skin
+                  barrier, boosting hydration, and improving overall skin
+                  texture for long-term results.
+                </p>
+              </div>
+            </div>
+
+            {/* Block 3: Popular Categories */}
+            <div className="flex w-full flex-col items-center gap-[28px]">
+              <div className="flex w-full flex-col items-center gap-[24px]">
+                <h3 className="text-center text-[22px] font-medium leading-[1.4] text-[#333333] sm:text-[28px] lg:text-[32px]">
+                  Popular categories available at BBQ K Shop:
+                </h3>
+
+                <div className="flex w-full flex-wrap items-center justify-center gap-3 sm:gap-[20px]">
+                  {POPULAR_CATEGORIES.map((category) => (
+                    <Link
+                      key={category.label}
+                      href={category.href}
+                      className="inline-flex items-center justify-center rounded-[30px] border border-[#FF0080] bg-[#FF0080]/16 px-[20px] py-[10px] text-center text-[14px] font-medium leading-[1.4] text-[#FF0080] transition-colors hover:bg-[#FF0080]/25 sm:text-[16px]"
+                    >
+                      {category.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <p className="text-center text-[13px] font-normal leading-[1.4] text-[#333333]/80 sm:text-[14px]">
+                These carefully curated products help create a balanced skincare
+                routine that keeps your skin smooth, hydrated, and glowing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
