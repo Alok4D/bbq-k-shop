@@ -69,8 +69,8 @@ export default function TopCategories({
         {/* Header Row */}
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-[22px] sm:text-[34px] lg:text-[40px] font-medium leading-none tracking-normal text-[#333333]">
-              Top <span className="font-medium text-[#FF0A85]">Categories</span>
+            <h2 className="text-[26px] sm:text-[32px] lg:text-[40px] font-medium leading-normal tracking-normal text-[#333333]">
+              Top <span className="font-medium text-[#FF0080]">Categories</span>
             </h2>
             <p className="mt-1.5 sm:mt-2.5 text-[12.5px] sm:text-[18px] font-normal leading-[1.35] sm:leading-none tracking-normal text-[#333333]">
               Shop by category everything your skin, hair and body needs

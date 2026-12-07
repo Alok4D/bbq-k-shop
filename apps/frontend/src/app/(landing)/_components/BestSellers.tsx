@@ -241,7 +241,7 @@ export default function BestSellers({
                   {/* Title & Price */}
                   <div className="flex flex-col gap-[10px]">
                     <Link href={product.href}>
-                      <h3 className="line-clamp-2 text-[17px] font-medium leading-[1.4] text-[#333333] transition-colors group-hover:text-[#FF0080] sm:text-[18px]">
+                      <h3 className="line-clamp-2 text-[18px] font-medium leading-[1.4] tracking-normal text-[#333333] transition-colors group-hover:text-[#FF0080]">
                         {product.title}
                       </h3>
                     </Link>
