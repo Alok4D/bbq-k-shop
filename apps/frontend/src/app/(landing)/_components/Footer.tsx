@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Phone } from "lucide-react";
 
 const TRUST_BADGES = [
@@ -72,22 +73,26 @@ export default function Footer() {
 
   return (
     <footer className="w-full bg-[#290D1A] text-white">
-      <div className="mx-auto max-w-[1440px] px-4 pt-8 sm:px-6 lg:px-12 lg:pt-[36px] xl:px-16">
-        {/* Top 4 Trust Badges */}
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[20px]">
+      <div className="mx-auto max-w-[1440px] px-5 pt-5 sm:px-6 sm:pt-8 lg:px-12 lg:pt-[36px] xl:px-16">
+        {/* Top 4 Trust Badges: 2x2 vertical cards on mobile, 4 horizontal cards on desktop */}
+        <div className="grid grid-cols-2 gap-[12px] lg:grid-cols-4 lg:gap-[20px]">
           {TRUST_BADGES.map((badge) => (
             <div
               key={badge.title}
-              className="flex h-[76px] items-center gap-[14px] rounded-[14px] border border-[#4D293B] bg-[#210D17] px-[15px]"
+              className="flex min-h-[94px] flex-col items-start justify-center gap-[6px] rounded-[8px] border border-[#4D293B] bg-[#210D17] p-[9px] lg:h-[76px] lg:min-h-0 lg:flex-row lg:items-center lg:justify-start lg:gap-[14px] lg:rounded-[14px] lg:px-[15px] lg:py-0"
             >
-              <div className="flex size-[44px] shrink-0 items-center justify-center rounded-[10px] bg-[#3B1929]">
-                <img src={badge.icon} alt="" width={22} height={22} />
+              <div className="flex size-[30px] shrink-0 items-center justify-center rounded-[4px] bg-[#3B1929] lg:size-[44px] lg:rounded-[10px]">
+                <img
+                  src={badge.icon}
+                  alt=""
+                  className="size-[18px] lg:size-[22px]"
+                />
               </div>
-              <div className="flex min-w-0 flex-col gap-[4px] leading-[1.3]">
+              <div className="flex w-full min-w-0 flex-col gap-[4px] leading-[1.3]">
                 <p className="truncate text-[14px] font-medium text-white">
                   {badge.title}
                 </p>
-                <p className="truncate text-[12px] font-normal text-[#9E8C99]">
+                <p className="truncate text-[12px] font-normal text-white/60 lg:text-[#9E8C99]">
                   {badge.subtitle}
                 </p>
               </div>
@@ -96,19 +101,19 @@ export default function Footer() {
         </div>
 
         {/* Middle Main Footer Content */}
-        <div className="mt-[30px] grid grid-cols-1 gap-8 border-y border-white/30 py-[28px] sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-[24px] grid grid-cols-1 gap-7 border-b border-white/20 pb-[24px] lg:mt-[30px] lg:grid-cols-12 lg:gap-8 lg:border-y lg:border-white/30 lg:py-[28px]">
           {/* Col 1: Brand, Refer & Earn, Socials */}
-          <div className="flex flex-col gap-[24px] lg:col-span-4">
-            <div className="flex max-w-[345px] flex-col gap-[14px]">
-              <div className="flex flex-col gap-[2px]">
-                <span className="text-[32px] font-semibold leading-[1.3] text-white sm:text-[34px]">
+          <div className="flex flex-col gap-[16px] lg:col-span-4 lg:gap-[24px]">
+            <div className="flex max-w-[345px] flex-col gap-[12px] lg:gap-[14px]">
+              <div className="flex flex-col gap-[4px] lg:gap-[2px]">
+                <span className="text-[20px] font-medium leading-[1.3] text-white lg:text-[34px] lg:font-semibold">
                   BBQ K Shop
                 </span>
-                <span className="text-[9.5px] font-semibold tracking-[0.22em] text-[#FF0080]">
+                <span className="text-[11px] font-normal tracking-[0.14em] text-[#FF0080] lg:text-[9.5px] lg:font-semibold lg:tracking-[0.22em]">
                   HEALTHY GLOWY SKIN
                 </span>
               </div>
-              <p className="text-[12.5px] font-normal leading-[1.5] text-[#D9C7D1]">
+              <p className="text-[12px] font-normal leading-[1.5] text-white/60 lg:text-[12.5px] lg:text-[#D9C7D1]">
                 Authentic Korean skincare and beauty, sourced for Bangladeshi
                 skin. Curated formulas, honest ingredients, and glass-skin
                 results you can actually see.
@@ -118,7 +123,7 @@ export default function Footer() {
             {/* Refer & Earn Card */}
             <Link
               href="/refer-and-earn"
-              className="flex h-[70px] max-w-[360px] items-center justify-between gap-3 rounded-[8px] bg-[#D90D66] px-[12px] transition-colors hover:bg-[#c20b5b]"
+              className="flex h-[70px] w-full max-w-[360px] items-center justify-between gap-3 rounded-[8px] bg-[#D90D66] px-[10px] transition-colors hover:bg-[#c20b5b] lg:px-[12px]"
             >
               <div className="flex items-center gap-[10px]">
                 <div className="flex size-[46px] shrink-0 items-center justify-center rounded-[8px] bg-white/20">
@@ -170,7 +175,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Col 2: SHOP */}
+          {/* Col 2: SHOP (2 columns on mobile, 1 column on desktop) */}
           <div className="flex flex-col gap-[16px] lg:col-span-2">
             <div className="inline-flex w-fit flex-col gap-[7px]">
               <h3 className="text-[16px] font-medium leading-[1.3] text-[#FF0080]">
@@ -178,14 +183,14 @@ export default function Footer() {
               </h3>
               <span className="h-[2px] w-full rounded-[1px] bg-[#FF0080]" />
             </div>
-            <ul className="flex flex-col gap-[12px] text-[14px] font-normal leading-[1.3] text-[#D9C7D1]">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-[12px] text-[14px] font-normal leading-[1.3] text-[#D9C7D1] lg:grid-cols-1">
               {SHOP_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
                     className="inline-flex items-center gap-2 transition-colors hover:text-[#FF0080]"
                   >
-                    <span className="size-1 rounded-full bg-[#D9C7D1]" />
+                    <span className="size-1 shrink-0 rounded-full bg-[#D9C7D1]" />
                     <span>{link.label}</span>
                   </Link>
                 </li>
@@ -193,7 +198,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: CUSTOMER CARE */}
+          {/* Col 3: CUSTOMER CARE (2 columns on mobile, 1 column on desktop) */}
           <div className="flex flex-col gap-[16px] lg:col-span-2">
             <div className="inline-flex w-fit flex-col gap-[7px]">
               <h3 className="text-[16px] font-medium leading-[1.3] text-[#FF0080]">
@@ -201,14 +206,14 @@ export default function Footer() {
               </h3>
               <span className="h-[2px] w-full rounded-[1px] bg-[#FF0080]" />
             </div>
-            <ul className="flex flex-col gap-[12px] text-[14px] font-normal leading-[1.3] text-[#D9C7D1]">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-[12px] text-[14px] font-normal leading-[1.3] text-[#D9C7D1] lg:grid-cols-1">
               {CUSTOMER_CARE_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
                     className="inline-flex items-center gap-2 transition-colors hover:text-[#FF0080]"
                   >
-                    <span className="size-1 rounded-full bg-[#D9C7D1]" />
+                    <span className="size-1 shrink-0 rounded-full bg-[#D9C7D1]" />
                     <span>{link.label}</span>
                   </Link>
                 </li>
@@ -247,22 +252,22 @@ export default function Footer() {
             </div>
 
             {/* Action Pills */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
               <a
                 href="https://wa.me/88017556465496"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-[40px] items-center gap-2 rounded-full bg-[#FF0080] px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#E00874]"
+                className="inline-flex h-[40px] items-center justify-center gap-2 rounded-full bg-[#FF0080] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#E00874] sm:px-5 sm:text-[14px]"
               >
-                <Phone className="size-4 fill-current" strokeWidth={1.5} />
-                <span>Order on WhatsApp</span>
+                <Phone className="size-3.5 shrink-0 fill-current sm:size-4" strokeWidth={1.5} />
+                <span className="whitespace-nowrap">Order on WhatsApp</span>
               </a>
               <a
                 href="tel:+88017556465496"
-                className="inline-flex h-[40px] items-center gap-2 rounded-full bg-[#FF0080] px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#E00874]"
+                className="inline-flex h-[40px] items-center justify-center gap-2 rounded-full bg-[#FF0080] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#E00874] sm:px-5 sm:text-[14px]"
               >
-                <Phone className="size-4 fill-current" strokeWidth={1.5} />
-                <span>Call Now</span>
+                <Phone className="size-3.5 shrink-0 fill-current sm:size-4" strokeWidth={1.5} />
+                <span className="whitespace-nowrap">Call Now</span>
               </a>
             </div>
 
@@ -279,7 +284,7 @@ export default function Footer() {
                   }}
                   placeholder="Enter email address"
                   aria-label="Enter email address"
-                  className="h-[42px] w-full max-w-[230px] rounded-[8px] border border-white/25 bg-[#210D17] px-3.5 text-[13px] text-white placeholder-[#9E8C99] outline-none transition-colors focus:border-[#FF0080]"
+                  className="h-[42px] min-w-0 flex-1 rounded-[8px] border border-white/25 bg-[#210D17] px-3.5 text-[13px] text-white placeholder-[#9E8C99] outline-none transition-colors focus:border-[#FF0080] sm:max-w-[230px]"
                 />
                 <button
                   type="submit"
@@ -298,8 +303,36 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="flex flex-col items-center justify-center gap-4 py-[20px] text-[12.5px] text-[#D9C7D1] sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3.5 py-[20px] text-center text-[12.5px] text-[#D9C7D1] sm:flex-row sm:gap-4 sm:text-left">
           <p>© 2026 BBQ K Shop. All rights reserved.</p>
+
+          <span className="inline-flex items-center rounded-full border border-white/40 px-4 py-1.5 text-[12.5px] text-white">
+            Cash on Delivery available
+          </span>
+
+          <p>Developed by Digiline Tech</p>
+        </div>
+
+        {/* Bottom Decorative Pattern Strip */}
+        <div className="relative mt-2 grid grid-cols-1 overflow-hidden border-b-[6px] border-[#FF0080] sm:grid-cols-2">
+          <div className="relative h-[78px] sm:h-[95px]">
+            <Image
+              src="/images/footer/685b5.png"
+              alt=""
+              fill
+              sizes="(max-width: 640px) 100vw, 50vw"
+              className="object-cover object-center"
+            />
+          </div>
+          <div className="relative hidden h-[95px] sm:block">
+            <Image
+              src="/images/footer/10462.png"
+              alt=""
+              fill
+              sizes="50vw"
+              className="object-cover object-center"
+            />
+          </div>
         </div>
       </div>
     </footer>
