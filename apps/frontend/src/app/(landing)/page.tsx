@@ -1,3 +1,4 @@
+import BestSellerBanner from "./_components/BestSellerBanner";
 import CategoryNavbar from "./_components/CategoryHeader";
 import ConsultExpert from "./_components/ConsultExpert";
 import HeroSection from "./_components/HeroSection";
@@ -17,6 +18,7 @@ export default function Page() {
       <TopCategories />
       <ConsultExpert />
       <ShopBySkinType />
+      <BestSellerBanner />
     </div>
   );
 }
