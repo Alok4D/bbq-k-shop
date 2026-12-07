@@ -15,30 +15,30 @@ export default function BrandStorySection() {
   return (
     <section className="w-full bg-white py-6 sm:py-10">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
-        <div className="rounded-[16px] bg-[#F2E5EB] p-4 sm:p-8 lg:p-[40px]">
-          <div className="flex flex-col items-center gap-8 rounded-[12px] bg-white px-5 py-7 sm:gap-[40px] sm:px-[36px] sm:py-[40px]">
+        <div className="rounded-[16px] bg-[#F2E5EB] p-[14px] sm:p-8 lg:p-[40px]">
+          <div className="flex flex-col items-center gap-6 rounded-[12px] bg-white px-[14px] py-[20px] sm:gap-[40px] sm:px-[36px] sm:py-[40px]">
             {/* Block 1: Welcome */}
-            <div className="flex w-full flex-col items-center gap-[24px]">
-              <div className="flex max-w-[755px] flex-col items-center gap-[20px] text-center">
-                <div className="flex flex-col items-center gap-[16px]">
-                  <h2 className="text-[22px] font-medium leading-[1.4] text-[#333333] sm:text-[28px] lg:text-[32px]">
+            <div className="flex w-full flex-col items-center gap-[16px] sm:gap-[24px]">
+              <div className="flex max-w-[755px] flex-col items-center gap-[12px] text-center sm:gap-[20px]">
+                <div className="flex flex-col items-center gap-[10px] sm:gap-[16px]">
+                  <h2 className="text-[16px] font-medium leading-[1.4] text-[#333333] sm:text-[28px] lg:text-[32px]">
                     Welcome to BBQ K Shop Buy Authentic{" "}
                     <span className="text-[#FF0080]">Korean Skincare</span>{" "}
                     Products in{" "}
                     <span className="text-[#FF0080]">Bangladesh</span>
                   </h2>
-                  <p className="text-[15px] font-normal leading-[1.4] text-[#FF0080] sm:text-[18px]">
+                  <p className="text-[14px] font-normal leading-[1.5] text-[#333333] sm:text-[18px] sm:leading-[1.4] sm:text-[#FF0080]">
                     Discover Authentic K-Beauty Products for Healthy, Glowing
                     Skin
                   </p>
                 </div>
-                <div className="h-[4px] w-[125px] rounded-[20px] bg-[#FF0080]" />
+                <div className="h-[2px] w-[86px] rounded-[30px] bg-[#FF0080] sm:h-[4px] sm:w-[125px]" />
               </div>
 
-              <div className="flex w-full flex-col gap-[16px] text-[15px] font-normal leading-[1.6] text-[#333333]/80 sm:text-[18px]">
+              <div className="flex w-full flex-col gap-[12px] text-[13px] font-normal leading-[1.5] text-[#333333]/80 sm:gap-[16px] sm:text-[18px] sm:leading-[1.6]">
                 <p>
                   If you are looking for authentic Korean skincare products in
-                  Bangladesh, Glowmeko is yourtrusted online destination for
+                  Bangladesh, BBQ K Shop is your trusted online destination for
                   premium K-Beauty. We bring carefully selected Korean skincare
                   products from trusted global brands so you can achieve
                   healthy, radiant, and naturally glowing skin.
@@ -56,13 +56,13 @@ export default function BrandStorySection() {
             </div>
 
             {/* Block 2: Authentic Korean Skincare */}
-            <div className="flex w-full flex-col items-center gap-[20px]">
-              <h3 className="text-center text-[22px] font-medium leading-[1.4] text-[#333333] sm:text-[28px] lg:text-[32px]">
+            <div className="flex w-full flex-col items-center gap-[16px] sm:gap-[20px]">
+              <h3 className="text-center text-[16px] font-medium leading-[1.4] text-[#333333] sm:text-[28px] lg:text-[32px]">
                 Authentic <span className="text-[#FF0080]">Korean Skincare</span>{" "}
                 for Healthy, Glowing Skin
               </h3>
 
-              <div className="flex w-full flex-col gap-[16px] text-[15px] font-normal leading-[1.6] text-[#333333]/80 sm:text-[18px]">
+              <div className="flex w-full flex-col gap-[12px] text-[13px] font-normal leading-[1.5] text-[#333333]/80 sm:gap-[16px] sm:text-[18px] sm:leading-[1.6]">
                 <p>
                   At Glowmeko, every product is selected to ensure authenticity,
                   quality, and visible results. Our online store offers a
@@ -84,18 +84,18 @@ export default function BrandStorySection() {
             </div>
 
             {/* Block 3: Popular Categories */}
-            <div className="flex w-full flex-col items-center gap-[28px]">
-              <div className="flex w-full flex-col items-center gap-[24px]">
-                <h3 className="text-center text-[22px] font-medium leading-[1.4] text-[#333333] sm:text-[28px] lg:text-[32px]">
+            <div className="flex w-full flex-col items-center gap-[16px] sm:gap-[28px]">
+              <div className="flex w-full flex-col items-center gap-[16px] sm:gap-[24px]">
+                <h3 className="text-center text-[16px] font-medium leading-[1.4] text-[#333333] sm:text-[28px] lg:text-[32px]">
                   Popular categories available at BBQ K Shop:
                 </h3>
 
-                <div className="flex w-full flex-wrap items-center justify-center gap-3 sm:gap-[20px]">
+                <div className="flex w-full flex-wrap items-center justify-center gap-[10px] sm:gap-[20px]">
                   {POPULAR_CATEGORIES.map((category) => (
                     <Link
                       key={category.label}
                       href={category.href}
-                      className="inline-flex items-center justify-center rounded-[30px] border border-[#FF0080] bg-[#FF0080]/16 px-[20px] py-[10px] text-center text-[14px] font-medium leading-[1.4] text-[#FF0080] transition-colors hover:bg-[#FF0080]/25 sm:text-[16px]"
+                      className="inline-flex items-center justify-center rounded-[30px] border border-[#FF0080] bg-[#FF0080]/16 px-[12px] py-[6px] text-center text-[14px] font-normal leading-[1.4] text-[#FF0080] transition-colors hover:bg-[#FF0080]/25 sm:px-[20px] sm:py-[10px] sm:text-[16px] sm:font-medium"
                     >
                       {category.label}
                     </Link>
@@ -103,7 +103,7 @@ export default function BrandStorySection() {
                 </div>
               </div>
 
-              <p className="text-center text-[13px] font-normal leading-[1.4] text-[#333333]/80 sm:text-[14px]">
+              <p className="hidden text-center text-[14px] font-normal leading-[1.4] text-[#333333]/80 sm:block">
                 These carefully curated products help create a balanced skincare
                 routine that keeps your skin smooth, hydrated, and glowing.
               </p>

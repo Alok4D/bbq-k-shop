@@ -122,18 +122,18 @@ export default function OurBrands() {
     <section className="w-full bg-white py-6 sm:py-10">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
         {/* Header Row */}
-        <div className="mb-6 flex items-center justify-between gap-4 sm:mb-[30px]">
-          <h2 className="text-[26px] font-medium leading-normal tracking-normal text-[#333333] sm:text-[32px] lg:text-[40px]">
+        <div className="mb-4 flex items-center justify-between gap-4 sm:mb-[30px]">
+          <h2 className="text-[20px] font-medium leading-[1.3] tracking-normal text-[#333333] sm:text-[32px] sm:leading-normal lg:text-[40px]">
             <span>Our </span>
             <span className="text-[#FF0080]">Brands</span>
           </h2>
 
           <Link
             href="/brands"
-            className="inline-flex shrink-0 items-center justify-center gap-[6px] rounded-[50px] border border-[#FF0080] bg-[#FF0080]/16 px-4 py-2 text-[14px] font-medium text-[#FF0080] transition-colors hover:bg-[#FF0080]/25 sm:px-[24px] sm:py-[12px] sm:text-[16px]"
+            className="inline-flex shrink-0 items-center justify-center gap-[6px] rounded-[50px] border border-[#FF0080] bg-[#FF0080]/16 px-[16px] py-[8px] text-[14px] font-medium text-[#FF0080] transition-colors hover:bg-[#FF0080]/25 sm:px-[24px] sm:py-[12px] sm:text-[16px]"
           >
             <span>View all</span>
-            <span className="inline-flex size-[20px] items-center justify-center sm:size-[24px]">
+            <span className="inline-flex size-[18px] items-center justify-center sm:size-[24px]">
               <img
                 src="/images/best-seller/arrow-right.svg"
                 alt=""
@@ -146,15 +146,15 @@ export default function OurBrands() {
         </div>
 
         {/* 12 Brand Cards Grid */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-[20px]">
+        <div className="grid grid-cols-2 gap-[15px] sm:grid-cols-3 lg:grid-cols-4 lg:gap-[20px]">
           {BRAND_LOGOS.map((brand) => (
             <Link
               key={brand.id}
               href={brand.href}
-              className="flex h-[90px] items-center justify-center overflow-hidden rounded-[8px] border border-[#FF0080]/20 bg-[#FF0080]/[0.06] px-4 transition-colors hover:bg-[#FF0080]/12 sm:h-[100px]"
+              className="flex h-[62px] items-center justify-center overflow-hidden rounded-[8px] border border-[#FF0080]/20 bg-[#FF0080]/[0.06] px-3 transition-colors hover:bg-[#FF0080]/12 sm:h-[100px] sm:px-4"
             >
               {brand.singleSrc ? (
-                <div className={`relative max-w-full ${brand.singleClass}`}>
+                <div className={`relative max-w-full scale-[0.72] sm:scale-100 ${brand.singleClass}`}>
                   <img
                     src={brand.singleSrc}
                     alt={brand.id}
@@ -162,7 +162,7 @@ export default function OurBrands() {
                   />
                 </div>
               ) : (
-                <div className={`relative max-w-full ${brand.boxClass}`}>
+                <div className={`relative max-w-full scale-[0.72] sm:scale-100 ${brand.boxClass}`}>
                   {brand.logomarkSrc && (
                     <div className={`absolute ${brand.logomarkClass}`}>
                       <img

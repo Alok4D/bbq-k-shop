@@ -124,3 +124,21 @@
 button, a{
   cursor: pointer;
 }
+
+@keyframes marquee-slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slide {
+  animation: marquee-slide 22s linear infinite;
+}
+
+.animate-marquee-slide:hover,
+.animate-marquee-slide:active {
+  animation-play-state: paused;
+}

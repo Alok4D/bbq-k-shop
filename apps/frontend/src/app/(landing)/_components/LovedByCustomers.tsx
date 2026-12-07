@@ -54,24 +54,87 @@ const DEFAULT_REVIEWS: CustomerReview[] = [
   },
 ];
 
+function ReviewCard({ review }: { review: CustomerReview }) {
+  return (
+    <article className="flex h-full flex-col justify-between gap-[12px] rounded-[16px] bg-white p-[18px] lg:gap-[17px] lg:pb-[20px] lg:pt-[22px]">
+      <div className="flex flex-col gap-[12px] lg:gap-[16px]">
+        {/* Person Row */}
+        <div className="flex items-center gap-[10px]">
+          <div className="flex size-[40px] shrink-0 items-center justify-center rounded-full bg-[#FF0080] text-[13px] font-semibold text-white">
+            {review.initials}
+          </div>
+          <div className="flex flex-col gap-[2px] leading-normal">
+            <p className="text-[15px] font-semibold text-[#292129] lg:text-[16px] lg:font-medium">
+              {review.name}
+            </p>
+            <p className="text-[12.5px] font-normal text-[#6B616B] lg:text-[13px] lg:text-[#7A7278]">
+              {review.location}
+            </p>
+          </div>
+        </div>
+
+        {/* 5 Pink Stars */}
+        <div
+          className="flex items-center gap-[3px] lg:gap-[4px]"
+          aria-label="5 out of 5 stars"
+        >
+          {Array.from({ length: 5 }).map((_, index) => (
+            <img
+              key={index}
+              src="/images/customers/star-pink.svg"
+              alt=""
+              width={15}
+              height={15}
+            />
+          ))}
+        </div>
+
+        {/* Quote */}
+        <p className="text-[13.5px] font-normal leading-[1.5] text-[#333333] lg:text-[14px] lg:leading-[1.6] lg:text-[#333333]/85">
+          {review.quote}
+        </p>
+      </div>
+
+      {/* Product Pill */}
+      <Link
+        href={review.productHref}
+        className="flex items-center gap-[10px] rounded-[8px] bg-[#FF0080]/10 p-[6px] transition-colors hover:bg-[#FF0080]/15 lg:rounded-[10px] lg:p-[8px]"
+      >
+        <div className="relative size-[34px] shrink-0 overflow-hidden rounded-[6px] bg-white lg:size-[32px]">
+          <Image
+            src="/images/customers/product-thumb.png"
+            alt={review.productName}
+            fill
+            sizes="34px"
+            className="object-contain p-0.5"
+          />
+        </div>
+        <span className="truncate text-[13px] font-medium text-[#333333] lg:font-normal lg:text-[#333333]/80">
+          {review.productName}
+        </span>
+      </Link>
+    </article>
+  );
+}
+
 export default function LovedByCustomers() {
   return (
     <section className="w-full bg-white py-6 sm:py-10">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
-        <div className="rounded-[16px] bg-[#F2E5EB] px-4 py-8 sm:px-[34px] sm:py-[48px]">
+        <div className="flex flex-col items-center gap-[20px] rounded-[16px] bg-[#F2E5EB] p-[20px] lg:block lg:px-[34px] lg:py-[48px]">
           {/* Header Row */}
-          <div className="mb-6 flex items-center justify-between gap-4 sm:mb-[24px]">
-            <h2 className="text-[26px] font-medium leading-normal tracking-normal text-[#333333] sm:text-[32px] lg:text-[40px]">
-              <span>Loved by Our </span>
-              <span className="text-[#FF0080]">Customers</span>
+          <div className="flex w-full items-center justify-center lg:mb-[24px] lg:justify-between lg:gap-4">
+            <h2 className="text-center text-[20px] font-medium leading-[1.3] tracking-normal text-[#333333] sm:text-[32px] lg:text-left lg:text-[40px] lg:leading-normal">
+              <span>Loved by </span>
+              <span className="text-[#FF0080]">Our Customers</span>
             </h2>
 
             <Link
               href="/reviews"
-              className="inline-flex shrink-0 items-center justify-center gap-[6px] rounded-[50px] border border-[#FF0080] bg-[#FF0080]/16 px-4 py-2 text-[14px] font-medium text-[#FF0080] transition-colors hover:bg-[#FF0080]/25 sm:px-[24px] sm:py-[12px] sm:text-[16px]"
+              className="hidden shrink-0 items-center justify-center gap-[6px] rounded-[50px] border border-[#FF0080] bg-[#FF0080]/16 px-[24px] py-[12px] text-[16px] font-medium text-[#FF0080] transition-colors hover:bg-[#FF0080]/25 lg:inline-flex"
             >
               <span>View all</span>
-              <span className="inline-flex size-[20px] items-center justify-center sm:size-[24px]">
+              <span className="inline-flex size-[24px] items-center justify-center">
                 <img
                   src="/images/best-seller/arrow-right.svg"
                   alt=""
@@ -83,70 +146,38 @@ export default function LovedByCustomers() {
             </Link>
           </div>
 
-          {/* 4 Review Cards */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[20px]">
-            {DEFAULT_REVIEWS.map((review) => (
-              <article
-                key={review.id}
-                className="flex flex-col justify-between gap-[17px] rounded-[16px] bg-white px-[18px] pb-[20px] pt-[22px]"
-              >
-                <div className="flex flex-col gap-[16px]">
-                  {/* Person Row */}
-                  <div className="flex items-center gap-[10px]">
-                    <div className="flex size-[40px] shrink-0 items-center justify-center rounded-full bg-[#FF0080] text-[13px] font-semibold text-white">
-                      {review.initials}
-                    </div>
-                    <div className="flex flex-col gap-[2px] leading-normal">
-                      <p className="text-[16px] font-medium text-[#292129]">
-                        {review.name}
-                      </p>
-                      <p className="text-[13px] font-normal text-[#7A7278]">
-                        {review.location}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* 5 Pink Stars */}
-                  <div
-                    className="flex items-center gap-[4px]"
-                    aria-label="5 out of 5 stars"
-                  >
-                    {Array.from({ length: 5 }).map((_, index) => (
-                      <img
-                        key={index}
-                        src="/images/customers/star-pink.svg"
-                        alt=""
-                        width={16}
-                        height={15}
-                      />
-                    ))}
-                  </div>
-
-                  {/* Quote */}
-                  <p className="text-[14px] font-normal leading-[1.6] text-[#333333]/85">
-                    {review.quote}
-                  </p>
+          {/* Mobile/Tablet Marquee + Horizontal Slide */}
+          <div className="w-full overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:hidden">
+            <div className="animate-marquee-slide flex w-max gap-[12px]">
+              {[...DEFAULT_REVIEWS, ...DEFAULT_REVIEWS].map((review, idx) => (
+                <div key={`${review.id}-${idx}`} className="w-[280px] shrink-0">
+                  <ReviewCard review={review} />
                 </div>
+              ))}
+            </div>
+          </div>
 
-                {/* Product Pill */}
-                <Link
-                  href={review.productHref}
-                  className="flex items-center gap-[10px] rounded-[10px] bg-[#FF0080]/10 p-[8px] transition-colors hover:bg-[#FF0080]/15"
-                >
-                  <div className="relative size-[32px] shrink-0 overflow-hidden rounded-[6px] bg-white">
-                    <Image
-                      src="/images/customers/product-thumb.png"
-                      alt={review.productName}
-                      fill
-                      sizes="32px"
-                      className="object-contain p-0.5"
-                    />
-                  </div>
-                  <span className="truncate text-[13px] font-normal text-[#333333]/80">
-                    {review.productName}
-                  </span>
-                </Link>
-              </article>
+          {/* Mobile Bottom View All Button */}
+          <Link
+            href="/reviews"
+            className="inline-flex shrink-0 items-center justify-center gap-[6px] rounded-[50px] border border-[#FF0080] bg-[#FF0080]/16 px-[16px] py-[8px] text-[14px] font-medium text-[#FF0080] transition-colors hover:bg-[#FF0080]/25 lg:hidden"
+          >
+            <span>View all</span>
+            <span className="inline-flex size-[18px] items-center justify-center">
+              <img
+                src="/images/best-seller/arrow-right.svg"
+                alt=""
+                width={14}
+                height={17}
+                className="-rotate-90"
+              />
+            </span>
+          </Link>
+
+          {/* Desktop 4-Column Grid */}
+          <div className="hidden lg:grid lg:grid-cols-4 lg:gap-[20px]">
+            {DEFAULT_REVIEWS.map((review) => (
+              <ReviewCard key={review.id} review={review} />
             ))}
           </div>
         </div>
