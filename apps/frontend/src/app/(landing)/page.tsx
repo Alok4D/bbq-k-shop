@@ -1,4 +1,5 @@
 import CategoryNavbar from "./_components/CategoryHeader";
+import ConsultExpert from "./_components/ConsultExpert";
 import HeroSection from "./_components/HeroSection";
 import MainHeader from "./_components/MainHeader";
 import TopCategories from "./_components/TopCategories";
@@ -13,6 +14,7 @@ export default function Page() {
       <CategoryNavbar />
       <HeroSection />
       <TopCategories />
+      <ConsultExpert />
     </div>
   );
 }
