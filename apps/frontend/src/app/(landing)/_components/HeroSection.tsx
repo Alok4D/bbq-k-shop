@@ -83,10 +83,10 @@ export default function HeroSection({
             </div>
           </div>
 
-          {/* Right Stacked Banners (Vertical Stack on Mobile, Tablet & Desktop) */}
-          <div className="flex flex-col gap-3.5 sm:gap-5 lg:col-span-5">
+          {/* Right Stacked Banners (Horizontal Slide on Mobile/Tablet, Vertical Stack on Desktop) */}
+          <div className="flex flex-row gap-3.5 overflow-x-auto snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:col-span-5 lg:flex-col lg:gap-5 lg:overflow-visible">
             {/* Top Right: Sunscreen Essentials */}
-            <div className="relative flex min-h-[185px] sm:min-h-[215px] flex-1 items-start overflow-hidden rounded-[16px] sm:rounded-[20px] bg-gradient-to-br from-[#89C2E8] via-[#C9E3F5] to-[#F3F8FC] p-5 sm:p-6">
+            <div className="relative flex min-h-[185px] sm:min-h-[215px] min-w-[84%] sm:min-w-[360px] lg:min-w-0 flex-1 snap-start items-start overflow-hidden rounded-[16px] sm:rounded-[20px] bg-gradient-to-br from-[#89C2E8] via-[#C9E3F5] to-[#F3F8FC] p-5 sm:p-6">
               <Image
                 src={sunscreenBannerImg}
                 alt="Sunscreen Essentials"
@@ -116,7 +116,7 @@ export default function HeroSection({
             </div>
 
             {/* Bottom Right: New Serum Arrivals */}
-            <div className="relative flex min-h-[185px] sm:min-h-[215px] flex-1 items-start overflow-hidden rounded-[16px] sm:rounded-[20px] bg-gradient-to-br from-[#F7D7CE] via-[#F2C3B5] to-[#D99B87] p-5 sm:p-6">
+            <div className="relative flex min-h-[185px] sm:min-h-[215px] min-w-[84%] sm:min-w-[360px] lg:min-w-0 flex-1 snap-start items-start overflow-hidden rounded-[16px] sm:rounded-[20px] bg-gradient-to-br from-[#F7D7CE] via-[#F2C3B5] to-[#D99B87] p-5 sm:p-6">
               <Image
                 src={serumBannerImg}
                 alt="New Serum Arrivals"
