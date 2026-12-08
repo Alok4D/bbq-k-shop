@@ -10,8 +10,14 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "BBQ-K-Shop",
-  description: "BBQ-K-Shop E-Commerce Storefront",
+  title: "BBQ K Shop — Authentic K-Beauty & Skincare in Bangladesh",
+  description:
+    "Shop 100% genuine Korean skincare and beauty products in Bangladesh — cleansers, serums, sunscreens & more.",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
 };
 
 export default function RootLayout({

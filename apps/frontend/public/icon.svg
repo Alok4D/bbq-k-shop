@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="bbq-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF3399" />
+      <stop offset="55%" stop-color="#FF0080" />
+      <stop offset="100%" stop-color="#C80064" />
+    </linearGradient>
+    <radialGradient id="bbq-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18 14) rotate(45) scale(34)">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded Squircle Background -->
+  <rect width="64" height="64" rx="16" fill="url(#bbq-bg)" />
+  <rect width="64" height="64" rx="16" fill="url(#bbq-glow)" />
+
+  <!-- Stylized 'K' Monogram -->
+  <path
+    d="M19 16.5C19 15.1193 20.1193 14 21.5 14H24.5C25.8807 14 27 15.1193 27 16.5V29.8L38.9 15.3C39.65 14.4 40.76 14 41.93 14H44.6C46.66 14 47.78 16.41 46.44 17.98L34.9 31.4L47.18 46.02C48.5 47.59 47.38 50 45.33 50H42.2C41.01 50 39.88 49.47 39.12 48.55L27 33.8V47.5C27 48.8807 25.8807 50 24.5 50H21.5C20.1193 50 19 48.8807 19 47.5V16.5Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- K-Beauty Glow Sparkle -->
+  <path
+    d="M49.5 9.5C49.9 12.6 51.4 14.1 54.5 14.5C51.4 14.9 49.9 16.4 49.5 19.5C49.1 16.4 47.6 14.9 44.5 14.5C47.6 14.1 49.1 12.6 49.5 9.5Z"
+    fill="#FFE6F2"
+  />
+</svg>
