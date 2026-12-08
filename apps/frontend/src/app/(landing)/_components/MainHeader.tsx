@@ -2,17 +2,36 @@
 
 import { useState, FormEvent } from "react";
 import Link from "next/link";
-import { Heart, Menu, ShoppingBag, X } from "lucide-react";
+import { ChevronDown, Heart, Menu, ShoppingBag, X } from "lucide-react";
+import { DROPDOWN_DATA, type DropdownKey } from "./navData";
+
+const MOBILE_QUICK_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "All Products", href: "/products" },
+  { label: "Best Seller", href: "/best-seller" },
+  { label: "Offers", href: "/offers" },
+  { label: "Combo", href: "/combo" },
+  { label: "Glow Ai", href: "/glow-ai" },
+  { label: "Skin School", href: "/skin-school" },
+  { label: "Compare", href: "/compare" },
+  { label: "Refer & Earn", href: "/refer-and-earn" },
+];
 
 export default function MainHeader() {
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openAccordion, setOpenAccordion] = useState<DropdownKey | null>(
+    "category"
+  );
 
   const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!searchQuery.trim()) return;
-    // Handle search navigation here
     console.log("Searching for:", searchQuery);
+  };
+
+  const toggleAccordion = (key: DropdownKey) => {
+    setOpenAccordion((prev) => (prev === key ? null : key));
   };
 
   return (
@@ -48,7 +67,7 @@ export default function MainHeader() {
             onSubmit={handleSearch}
             className="order-3 flex w-full items-center md:order-2 md:max-w-[540px] lg:max-w-[600px]"
           >
-            <div className="relative flex w-full items-center rounded-full border border-[#D4D4D4] bg-white p-[4px] pl-4 sm:pl-5 transition-colors focus-within:border-[#FF0080]">
+            <div className="relative flex w-full items-center rounded-full border border-[#D4D4D4] bg-white p-[4px] pl-4 transition-colors focus-within:border-[#FF0080] sm:pl-5">
               <input
                 type="text"
                 value={searchQuery}
@@ -111,35 +130,90 @@ export default function MainHeader() {
 
         {/* Mobile Slide-Down Drawer */}
         {mobileMenuOpen && (
-          <div className="border-t border-gray-100 py-3 md:hidden">
-            <div className="flex flex-col gap-2 text-[14px] font-medium text-[#262626]">
-              <Link
-                href="/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-2 py-2 text-[#FF0080] hover:bg-[#FFE6F2]/60"
-              >
-                Log In / Sign Up
-              </Link>
-              <Link
-                href="/wishlist"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-2 py-2 hover:bg-gray-50"
-              >
-                Wishlist
-              </Link>
-              <Link
-                href="/track-order"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-2 py-2 hover:bg-gray-50"
-              >
-                Track Order
-              </Link>
-              <a
-                href="tel:+8801723914141"
-                className="rounded-lg px-2 py-2 text-gray-600 hover:bg-gray-50"
-              >
-                Call +8801723-914141
-              </a>
+          <div className="border-t border-gray-100 py-3.5 md:hidden">
+            <div className="flex flex-col gap-3 text-[14px] text-[#262626]">
+              {/* Accordions: Categories, Brands, Skin Care */}
+              {(
+                [
+                  { key: "category" as const, title: "Categories" },
+                  { key: "brands" as const, title: "Brands" },
+                  { key: "skincare" as const, title: "Skin Care" },
+                ] as const
+              ).map(({ key, title }) => (
+                <div
+                  key={key}
+                  className="overflow-hidden rounded-xl border border-[#FF0080]/15 bg-[#FFF9FC]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleAccordion(key)}
+                    aria-expanded={openAccordion === key}
+                    className="flex w-full items-center justify-between px-3.5 py-2.5 text-left font-medium text-[#262626]"
+                  >
+                    <span>{title}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 text-[#FF0080] transition-transform duration-150 ${
+                        openAccordion === key ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {openAccordion === key && (
+                    <div className="grid grid-cols-2 gap-1.5 border-t border-[#FF0080]/10 bg-white p-2.5">
+                      {DROPDOWN_DATA[key].map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="rounded-lg px-2.5 py-1.5 text-[13px] text-[#333333] hover:bg-[#FFE6F2]/60 hover:text-[#FF0080]"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+
+              {/* Quick Navigation Pills */}
+              <div className="flex flex-wrap gap-2 pt-1">
+                {MOBILE_QUICK_LINKS.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-full border border-gray-200 bg-gray-50/80 px-3 py-1.5 text-[13px] font-normal text-[#333333] transition-colors hover:border-[#FF0080] hover:bg-[#FFE6F2]/60 hover:text-[#FF0080]"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+
+              {/* Account & Support Links */}
+              <div className="mt-1 flex flex-col gap-1 border-t border-gray-100 pt-2.5 font-medium">
+                <Link
+                  href="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg bg-[#FFE6F2]/70 px-3 py-2 text-center text-[#FF0080] hover:bg-[#FFE6F2]"
+                >
+                  Log In / Sign Up
+                </Link>
+                <div className="mt-1 grid grid-cols-2 gap-2 text-[13px] font-normal">
+                  <Link
+                    href="/track-order"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-lg border border-gray-100 px-2.5 py-2 text-center hover:bg-gray-50"
+                  >
+                    Track Order
+                  </Link>
+                  <a
+                    href="tel:+8801723914141"
+                    className="rounded-lg border border-gray-100 px-2.5 py-2 text-center text-gray-600 hover:bg-gray-50"
+                  >
+                    Call Support
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         )}
