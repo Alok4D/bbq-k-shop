@@ -21,6 +21,8 @@ export default function BestSellerBanner({
             fill
             sizes="(max-width: 1440px) 100vw, 1440px"
             className="object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+            priority={true}
+            draggable={false}
           />
         </Link>
       </div>

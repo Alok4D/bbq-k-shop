@@ -86,52 +86,21 @@ export default function TopCategories({
           </Link>
         </div>
 
-        {/* Arched Category Cards: Auto-Slide Marquee on Mobile/Tablet, 7-Column Grid on Desktop */}
-        <div className="mt-4 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-7 lg:hidden">
-          <div className="animate-marquee-slide flex w-max gap-[16px] sm:gap-[20px]">
-            {[...categories, ...categories].map((category, idx) => (
-              <Link
-                key={`${category.id}-${idx}`}
-                href={category.href}
-                className="group flex h-[166px] w-[130px] sm:h-auto sm:w-[155px] shrink-0 flex-col items-center rounded-t-[200px] rounded-b-[8px] bg-[#F2E5EB] p-[10px] sm:p-[12px] pb-3.5 sm:pb-[16px] transition-all duration-200 hover:-translate-y-1 hover:bg-[#ECD9E3] hover:shadow-sm"
-              >
-                {/* Circular Thumbnail */}
-                <div className="relative size-[110px] sm:aspect-square sm:h-auto sm:w-full overflow-hidden rounded-full border-[1.5px] border-[#FFB3DB] bg-[#F2D5E4]">
-                  <Image
-                    src={category.image}
-                    alt={category.name}
-                    fill
-                    sizes="(max-width: 640px) 110px, 155px"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-
-                {/* Category Label */}
-                <span
-                  title={category.name}
-                  className="mt-3 sm:mt-[14px] w-full truncate px-1 text-center text-[15px] sm:text-[16px] font-normal leading-none tracking-normal text-[#333333] transition-colors group-hover:text-[#D8006C]"
-                >
-                  {category.name}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        <div className="hidden lg:mt-7 lg:grid lg:grid-cols-7 lg:gap-[20px]">
+        {/* Arched Category Cards: Horizontal Scroll on Mobile/Tablet, 7-Column Grid on Desktop */}
+        <div className="mt-4 sm:mt-7 flex gap-[16px] sm:gap-[20px] overflow-x-auto pb-2 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-7 lg:overflow-visible lg:pb-0">
           {categories.map((category) => (
             <Link
               key={category.id}
               href={category.href}
-              className="group flex h-[209px] w-full flex-col items-center rounded-t-[200px] rounded-b-[8px] bg-[#F2E5EB] p-[12px] pb-[16px] transition-all duration-200 hover:-translate-y-1 hover:bg-[#ECD9E3] hover:shadow-sm"
+              className="group flex h-[166px] w-[130px] sm:h-auto sm:w-[155px] lg:w-full shrink-0 snap-start flex-col items-center rounded-t-[200px] rounded-b-[8px] bg-[#F2E5EB] p-[10px] sm:p-[12px] pb-3.5 sm:pb-[16px] transition-all duration-200 hover:-translate-y-1 hover:bg-[#ECD9E3] hover:shadow-sm lg:h-[209px]"
             >
               {/* Circular Thumbnail */}
-              <div className="relative h-[142px] w-[142px] overflow-hidden rounded-full border-[1.5px] border-[#FFB3DB] bg-[#F2D5E4]">
+              <div className="relative size-[110px] sm:aspect-square sm:h-auto sm:w-full overflow-hidden rounded-full border-[1.5px] border-[#FFB3DB] bg-[#F2D5E4] lg:h-[142px] lg:w-[142px]">
                 <Image
                   src={category.image}
                   alt={category.name}
                   fill
-                  sizes="142px"
+                  sizes="(max-width: 640px) 110px, (max-width: 1024px) 155px, 142px"
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
@@ -139,7 +108,7 @@ export default function TopCategories({
               {/* Category Label */}
               <span
                 title={category.name}
-                className="mt-[14px] w-full truncate px-1 text-center text-[20px] font-normal leading-none tracking-normal text-[#333333] transition-colors group-hover:text-[#D8006C]"
+                className="mt-3 sm:mt-[14px] w-full truncate px-1 text-center text-[15px] sm:text-[16px] lg:text-[20px] font-normal leading-none tracking-normal text-[#333333] transition-colors group-hover:text-[#D8006C]"
               >
                 {category.name}
               </span>

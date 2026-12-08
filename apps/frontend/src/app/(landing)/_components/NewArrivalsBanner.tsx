@@ -22,6 +22,8 @@ export default function NewArrivalsBanner({
             fill
             sizes="100vw"
             className="object-cover transition-transform duration-300 group-hover:scale-[1.01] sm:hidden"
+            priority={true}
+            draggable={false}  
           />
 
           {/* Desktop/Tablet Banner */}
@@ -31,6 +33,8 @@ export default function NewArrivalsBanner({
             fill
             sizes="(max-width: 1440px) 100vw, 1440px"
             className="hidden object-cover transition-transform duration-300 group-hover:scale-[1.01] sm:block"
+            priority={true}
+            draggable={false} 
           />
         </Link>
       </div>
