@@ -3,34 +3,42 @@ import Link from "next/link";
 export default function TopHeader() {
   return (
     <div className="w-full bg-[#FFCCE6] text-[#1E1E1E]">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
-          <div className="flex min-h-[38px] flex-col items-center justify-center gap-1.5 py-2 text-center text-[11.5px] font-normal leading-tight tracking-[0.005em] sm:min-h-[42px] sm:flex-row sm:justify-between sm:gap-2 sm:py-1.5 sm:text-left sm:text-[13px] md:grid md:grid-cols-3 md:gap-4 md:py-0 lg:text-[13.5px]">
-            
-            {/* Left: Welcome text */}
-            <div className="hidden md:flex md:items-center md:justify-start">
-              <span className="truncate">Welcome to BBQ K Shop</span>
-            </div>
+      <div className="mx-auto max-w-[1440px] px-0 sm:px-6 lg:px-12 xl:px-16">
+        <div className="relative flex h-[34px] items-center justify-between overflow-hidden text-[11px] font-normal leading-tight tracking-[0.005em] sm:h-auto sm:min-h-[42px] sm:gap-2 sm:overflow-visible sm:py-1.5 sm:text-[13px] md:grid md:grid-cols-3 md:gap-4 md:py-0 lg:text-[13.5px]">
+          {/* Left: Welcome text */}
+          <div className="hidden md:flex md:items-center md:justify-start">
+            <span className="truncate">Welcome to BBQ K Shop</span>
+          </div>
 
-            {/* Center: Promo message */}
-            <div className="w-full min-w-0 sm:flex-1 sm:text-left md:text-center">
-              <p className="sm:truncate lg:whitespace-nowrap">
+          {/* Center: Promo message (Marquee on mobile, static on sm+) */}
+          <div className="min-w-0 flex-1 overflow-hidden px-3 sm:px-0 md:text-center">
+            {/* Mobile Marquee */}
+            <div className="animate-marquee-slide flex w-max items-center gap-8 whitespace-nowrap sm:hidden">
+              <span>Winter Mega Sale Is On. Flat 10% discount on all products</span>
+              <span aria-hidden="true">
                 Winter Mega Sale Is On. Flat 10% discount on all products
-              </p>
+              </span>
             </div>
 
-            {/* Right: Phone + Divider + Track Order */}
-            <div className="flex shrink-0 items-center justify-center gap-2.5 sm:justify-end sm:gap-3">
-              <a
-                href="tel:+8801723914141"
-                className="whitespace-nowrap transition-opacity hover:opacity-75"
-              >
-                Call +8801723-914141
-              </a>
+            {/* Tablet / Desktop Static */}
+            <p className="hidden sm:block sm:truncate lg:whitespace-nowrap">
+              Winter Mega Sale Is On. Flat 10% discount on all products
+            </p>
+          </div>
 
-              <span
-                className="h-3.5 w-[1px] bg-[#1E1E1E]/45"
-                aria-hidden="true"
-              />
+          {/* Right: Phone + Divider + Track Order */}
+          <div className="relative z-10 flex h-full shrink-0 items-center justify-end gap-2 bg-[#FFCCE6] pl-2.5 pr-4 shadow-[-4px_0_8px_rgba(0,0,0,0.12)] sm:h-auto sm:gap-3 sm:bg-transparent sm:px-0 sm:shadow-none">
+            <a
+              href="tel:+8801723914141"
+              className="hidden whitespace-nowrap transition-opacity hover:opacity-75 sm:inline-block"
+            >
+              Call +8801723-914141
+            </a>
+
+            <span
+              className="hidden h-3.5 w-[1px] bg-[#1E1E1E]/45 sm:inline-block"
+              aria-hidden="true"
+            />
 
               <Link
                 href="/track-order"
