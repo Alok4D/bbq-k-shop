@@ -37,9 +37,9 @@ export default function MainHeader() {
   return (
     <header className="w-full bg-white text-[#1E1E1E]">
       <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-12 xl:px-16">
-        <div className="flex flex-wrap items-center justify-between gap-y-3 py-3 sm:py-4 md:flex-nowrap md:gap-6 lg:gap-10">
+        <div className="flex flex-wrap items-center justify-between gap-y-3 py-3 sm:py-4 md:flex-nowrap md:gap-4 lg:gap-10">
           {/* Left: Mobile Menu Button + Brand Logo */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2.5">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -56,7 +56,7 @@ export default function MainHeader() {
 
             <Link
               href="/"
-              className="shrink-0 text-[21px] font-bold tracking-[-0.02em] text-[#FF0080] sm:text-[26px] lg:text-[28px]"
+              className="shrink-0 whitespace-nowrap text-[21px] font-bold tracking-[-0.02em] text-[#FF0080] sm:text-[23px] lg:text-[28px]"
             >
               BBQ K Shop
             </Link>
@@ -65,7 +65,7 @@ export default function MainHeader() {
           {/* Center: Pill Search Bar */}
           <form
             onSubmit={handleSearch}
-            className="order-3 flex w-full items-center md:order-2 md:max-w-[540px] lg:max-w-[600px]"
+            className="order-3 flex w-full items-center md:order-2 md:w-auto md:min-w-0 md:max-w-[460px] md:flex-1 lg:max-w-[600px]"
           >
             <div className="relative flex w-full items-center rounded-full border border-[#D4D4D4] bg-white p-[4px] pl-4 transition-colors focus-within:border-[#FF0080] sm:pl-5">
               <input
@@ -99,14 +99,14 @@ export default function MainHeader() {
           </form>
 
           {/* Right: Wishlist, Cart & Auth Links */}
-          <nav className="order-2 flex shrink-0 items-center gap-3.5 text-[13.5px] font-normal text-[#1E1E1E] sm:gap-5 md:order-3 md:text-[14.5px] lg:gap-7 lg:text-[15px]">
+          <nav className="order-2 flex shrink-0 items-center gap-3.5 text-[13.5px] font-normal text-[#1E1E1E] sm:gap-4 md:order-3 md:text-[14px] lg:gap-7 lg:text-[15px]">
             <Link
               href="/wishlist"
               aria-label="Wishlist"
               className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-[#FF0080]"
             >
-              <Heart className="h-5 w-5 md:hidden" strokeWidth={1.7} />
-              <span className="hidden md:inline">Wishlist</span>
+              <Heart className="h-5 w-5 lg:hidden" strokeWidth={1.7} />
+              <span className="hidden lg:inline">Wishlist</span>
             </Link>
 
             <Link
@@ -114,8 +114,8 @@ export default function MainHeader() {
               aria-label="Cart"
               className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-[#FF0080]"
             >
-              <ShoppingBag className="h-5 w-5 md:hidden" strokeWidth={1.7} />
-              <span className="hidden md:inline">Cart</span>
+              <ShoppingBag className="h-5 w-5 lg:hidden" strokeWidth={1.7} />
+              <span className="hidden lg:inline">Cart</span>
               <span>৳0</span>
             </Link>
 

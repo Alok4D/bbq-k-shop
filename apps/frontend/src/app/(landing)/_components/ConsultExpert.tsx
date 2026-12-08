@@ -28,7 +28,7 @@ export default function ConsultExpert({
           />
 
           {/* Foreground Content */}
-          <div className="relative z-10 flex flex-col gap-5 p-5 sm:p-8 lg:min-h-[340px] lg:flex-row lg:items-end lg:gap-[50px] xl:gap-[70px] lg:px-[40px] lg:py-[36px] lg:pr-[390px] xl:pr-[420px]">
+          <div className="relative z-10 flex flex-col gap-5 p-5 sm:p-8 md:pr-[265px] lg:min-h-[340px] lg:flex-row lg:items-end lg:gap-[50px] xl:gap-[70px] lg:px-[40px] lg:py-[36px] lg:pr-[390px] xl:pr-[420px]">
             {/* Left: Heading, Expert Info & Desktop CTA */}
             <div className="flex max-w-[554px] flex-col items-start gap-4 sm:gap-[28px]">
               <div className="flex w-full flex-col items-start gap-3.5 sm:gap-[20px]">
@@ -120,7 +120,7 @@ export default function ConsultExpert({
               </div>
 
               {/* Mobile / Tablet Portrait */}
-              <div className="relative -mb-5 -mr-2 h-[210px] w-[195px] shrink-0 sm:-mb-8 sm:h-[260px] sm:w-[250px] lg:hidden">
+              <div className="relative -mb-5 -mr-2 h-[210px] w-[195px] shrink-0 sm:h-[235px] sm:w-[225px] md:pointer-events-none md:absolute md:bottom-0 md:right-4 md:m-0 md:h-[285px] md:w-[265px] lg:hidden">
                 <Image
                   src="/images/consult-expert/expert-portrait.png"
                   alt="Farzana Rahman - Beauty Expert"
