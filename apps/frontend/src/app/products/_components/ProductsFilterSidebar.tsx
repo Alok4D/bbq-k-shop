@@ -68,24 +68,32 @@ function FilterCheckboxGroup({
         <span className="text-[16px] font-medium leading-normal text-[#333333]">
           {title}
         </span>
-        <img
-          src="/images/products/arrow-down.svg"
-          alt=""
-          className={`size-[14px] transition-transform duration-200 ${
-            open ? "rotate-0" : "-rotate-90"
-          }`}
-        />
+        <span className="inline-flex size-[20px] shrink-0 items-center justify-center">
+          <img
+            src="/images/products/arrow-down.svg"
+            alt=""
+            width={13}
+            height={7}
+            className={`h-[7.33px] w-[13.17px] transition-transform duration-200 ${
+              open ? "rotate-0" : "-rotate-90"
+            }`}
+          />
+        </span>
       </button>
 
       {open && (
         <div className="mt-[12px] flex flex-col gap-[16px]">
           {searchable && (
             <div className="flex h-[40px] items-center gap-[6px] rounded-[8px] border border-[#333333]/16 bg-white px-[13px]">
-              <img
-                src="/images/products/search.svg"
-                alt=""
-                className="size-[18px] shrink-0"
-              />
+              <span className="inline-flex size-[20px] shrink-0 items-center justify-center">
+                <img
+                  src="/images/products/search.svg"
+                  alt=""
+                  width={17}
+                  height={18}
+                  className="h-[17.52px] w-[17.14px]"
+                />
+              </span>
               <input
                 type="text"
                 value={query}
@@ -211,13 +219,17 @@ export default function ProductsFilterSidebar({
             <span className="text-[16px] font-medium leading-normal text-[#333333]">
               Price Range
             </span>
-            <img
-              src="/images/products/arrow-down.svg"
-              alt=""
-              className={`size-[14px] transition-transform duration-200 ${
-                priceOpen ? "rotate-0" : "-rotate-90"
-              }`}
-            />
+            <span className="inline-flex size-[20px] shrink-0 items-center justify-center">
+              <img
+                src="/images/products/arrow-down.svg"
+                alt=""
+                width={13}
+                height={7}
+                className={`h-[7.33px] w-[13.17px] transition-transform duration-200 ${
+                  priceOpen ? "rotate-0" : "-rotate-90"
+                }`}
+              />
+            </span>
           </button>
 
           {priceOpen && (

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { CatalogProduct } from "../../_components/productsData";
 import ProductCard from "../../_components/ProductCard";
 import ProductDetailsTabs from "./ProductDetailsTabs";
@@ -92,7 +91,15 @@ export default function ProductDetailView({
                 className="inline-flex shrink-0 items-center gap-[6px] rounded-[50px] border border-[#FF0080] bg-[#FF0080]/16 px-[16px] py-[8px] text-[14px] font-medium text-[#FF0080] transition-colors hover:bg-[#FF0080]/25 sm:px-[24px] sm:py-[12px] sm:text-[16px]"
               >
                 <span>View all</span>
-                <ArrowRight className="size-4 sm:size-5" strokeWidth={2} />
+                <span className="inline-flex size-[18px] items-center justify-center sm:size-[24px]">
+                  <img
+                    src="/images/best-seller/arrow-right.svg"
+                    alt=""
+                    width={14}
+                    height={17}
+                    className="-rotate-90"
+                  />
+                </span>
               </Link>
             </div>
             <div className="grid grid-cols-2 gap-[12px] sm:gap-4 lg:grid-cols-4 lg:gap-[20px]">
@@ -115,7 +122,15 @@ export default function ProductDetailView({
                 className="inline-flex shrink-0 items-center gap-[6px] rounded-[50px] border border-[#FF0080] bg-[#FF0080]/16 px-[16px] py-[8px] text-[14px] font-medium text-[#FF0080] transition-colors hover:bg-[#FF0080]/25 sm:px-[24px] sm:py-[12px] sm:text-[16px]"
               >
                 <span>View all</span>
-                <ArrowRight className="size-4 sm:size-5" strokeWidth={2} />
+                <span className="inline-flex size-[18px] items-center justify-center sm:size-[24px]">
+                  <img
+                    src="/images/best-seller/arrow-right.svg"
+                    alt=""
+                    width={14}
+                    height={17}
+                    className="-rotate-90"
+                  />
+                </span>
               </Link>
             </div>
             <div className="grid grid-cols-2 gap-[12px] sm:gap-4 lg:grid-cols-4 lg:gap-[20px]">

@@ -75,13 +75,17 @@ export default function ProductsToolbar({
             <span className="whitespace-nowrap">
               Sort by: {SORT_LABELS[sortBy]}
             </span>
-            <img
-              src="/images/products/arrow-down.svg"
-              alt=""
-              className={`size-[14px] transition-transform duration-200 ${
-                open ? "rotate-180" : "rotate-0"
-              }`}
-            />
+            <span className="inline-flex size-[20px] shrink-0 items-center justify-center">
+              <img
+                src="/images/products/arrow-down.svg"
+                alt=""
+                width={13}
+                height={7}
+                className={`h-[7.33px] w-[13.17px] transition-transform duration-200 ${
+                  open ? "rotate-180" : "rotate-0"
+                }`}
+              />
+            </span>
           </button>
 
           {open && (

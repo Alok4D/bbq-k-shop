@@ -62,7 +62,9 @@ export default function ProductsPagination({
               : "/images/products/arrow-next.svg"
           }
           alt=""
-          className="size-[18px] rotate-90 sm:size-[20px]"
+          width={14}
+          height={17}
+          className="h-[16.5px] w-[13.55px] rotate-90"
         />
       </button>
 
@@ -93,7 +95,9 @@ export default function ProductsPagination({
           <img
             src="/images/products/dots.svg"
             alt="More pages"
-            className="h-[8px] w-[32px] sm:w-[50px]"
+            width={50}
+            height={8}
+            className="h-[8px] w-[50px]"
           />
         )}
 
@@ -131,7 +135,9 @@ export default function ProductsPagination({
               : "/images/products/arrow-next.svg"
           }
           alt=""
-          className="size-[18px] -rotate-90 sm:size-[20px]"
+          width={14}
+          height={17}
+          className="h-[16.5px] w-[13.55px] -rotate-90"
         />
       </button>
     </nav>
