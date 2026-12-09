@@ -13,7 +13,7 @@ export default function NewArrivalsBanner({
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
         <Link
           href={href}
-          className="group relative block w-full aspect-[354/120] overflow-hidden rounded-[12px] bg-white sm:aspect-[1282/256] sm:rounded-[16px]"
+          className="group relative block w-full aspect-354/120 overflow-hidden rounded-[12px] bg-white sm:aspect-[1282/256] sm:rounded-[16px]"
         >
           {/* Mobile Banner */}
           <Image
