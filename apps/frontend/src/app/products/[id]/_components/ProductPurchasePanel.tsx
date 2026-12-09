@@ -1,0 +1,350 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  Check,
+  Heart,
+  Link2,
+  MessageCircle,
+  Minus,
+  Phone,
+  Plus,
+  ShoppingBag,
+} from "lucide-react";
+import type { CatalogProduct } from "../../_components/productsData";
+
+export interface ProductVariant {
+  id: string;
+  name: string;
+  price: number;
+  originalPrice: number;
+  image: string;
+  size: string;
+}
+
+interface ProductPurchasePanelProps {
+  product: CatalogProduct;
+  variants: ProductVariant[];
+}
+
+function formatTime(totalSeconds: number) {
+  const hrs = Math.floor(totalSeconds / 3600);
+  const mins = Math.floor((totalSeconds % 3600) / 60);
+  const secs = totalSeconds % 60;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${pad(hrs)} : ${pad(mins)} : ${pad(secs)}`;
+}
+
+export default function ProductPurchasePanel({
+  product,
+  variants,
+}: ProductPurchasePanelProps) {
+  const [selectedVariant, setSelectedVariant] = useState<ProductVariant>(
+    variants[0]!,
+  );
+  const [quantity, setQuantity] = useState(1);
+  const [wishlisted, setWishlisted] = useState(false);
+  const [addedToCart, setAddedToCart] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState(21 * 3600 + 57 * 60 + 19);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const savings = Math.max(0, selectedVariant.originalPrice - selectedVariant.price);
+
+  const handleAddToCart = () => {
+    setAddedToCart(true);
+    setTimeout(() => setAddedToCart(false), 1800);
+  };
+
+  const handleCopyLink = () => {
+    if (typeof window !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(window.location.href).catch(() => {});
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 1800);
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-4">
+      {/* Brand & Rating */}
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[16px] font-medium text-[#FF0080] sm:text-[18px]">
+          {product.brand}
+        </span>
+        <div className="flex items-center gap-1.5 text-[14px] font-normal text-[#333333]/80 sm:text-[15px]">
+          <img
+            src="/images/best-seller/star.svg"
+            alt=""
+            className="size-[17px]"
+          />
+          <span>
+            {product.rating} ({product.reviewCount})
+          </span>
+        </div>
+      </div>
+
+      {/* Product Title */}
+      <h1 className="text-[22px] font-medium leading-[1.35] text-[#333333] sm:text-[28px]">
+        {product.title}
+      </h1>
+
+      {/* Price & In Stock Badge */}
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="text-[24px] font-medium leading-none text-[#FF0080] sm:text-[28px]">
+          ৳{selectedVariant.price}
+        </span>
+        <span className="text-[16px] font-normal text-[#333333]/60 line-through sm:text-[18px]">
+          ৳{selectedVariant.originalPrice}
+        </span>
+        <span
+          className={`rounded-[6px] border px-2.5 py-1 text-[12px] font-medium leading-none ${
+            product.inStock
+              ? "border-[#16A34A]/50 bg-[#16A34A]/8 text-[#16A34A]"
+              : "border-red-400 bg-red-50 text-red-600"
+          }`}
+        >
+          {product.inStock ? "In Stock" : "Out of Stock"}
+        </span>
+      </div>
+
+      {/* Savings & Countdown Pills */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="rounded-[40px] bg-[#E8F8EE] px-4 py-2.5 text-center text-[13px] font-medium text-[#16A34A]">
+          You save ৳{savings}
+        </div>
+        <div className="rounded-[40px] bg-[#FFE6F2] px-4 py-2.5 text-center text-[13px] font-medium text-[#FF0080]">
+          Winter Mega Sale ends in {formatTime(secondsLeft)}
+        </div>
+      </div>
+
+      {/* Short Description */}
+      <p className="text-[14px] font-normal leading-[1.6] text-[#333333]/80">
+        {product.title} by {product.brand} is a nourishing Korean beauty
+        treatment that deeply hydrates, softens, and revitalizes skin for a
+        healthy, radiant glow throughout the day.
+      </p>
+
+      {/* Variant Selector */}
+      <div className="flex flex-col gap-2.5">
+        <div className="flex items-center justify-between text-[13px]">
+          <div>
+            <span className="font-normal text-[#333333]/70">VARIANT: </span>
+            <span className="font-medium text-[#333333]">
+              {selectedVariant.name}
+            </span>
+          </div>
+          <Link
+            href="/products"
+            className="font-medium text-[#FF0080] hover:underline"
+          >
+            View all
+          </Link>
+        </div>
+
+        <div className="flex gap-2.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {variants.map((variant) => {
+            const active = variant.id === selectedVariant.id;
+            return (
+              <button
+                key={variant.id}
+                type="button"
+                onClick={() => setSelectedVariant(variant)}
+                className={`flex shrink-0 items-center gap-2.5 rounded-[10px] border px-2.5 py-2 text-left transition-all ${
+                  active
+                    ? "border-[#FF0080] bg-[#FF0080]/5"
+                    : "border-[#333333]/16 bg-white hover:border-[#FF0080]/50"
+                }`}
+              >
+                <div className="relative size-[36px] shrink-0 overflow-hidden rounded-[6px] bg-[#F2E5EB]">
+                  <Image
+                    src={variant.image}
+                    alt={variant.name}
+                    fill
+                    sizes="36px"
+                    className="object-contain p-1"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="whitespace-nowrap text-[12px] font-medium text-[#333333]">
+                    {variant.name}
+                  </p>
+                  <div className="mt-0.5 flex items-center gap-1.5 text-[11px]">
+                    <span className="font-medium text-[#FF0080]">
+                      ৳{variant.price}
+                    </span>
+                    <span className="text-[#333333]/50 line-through">
+                      ৳{variant.originalPrice}
+                    </span>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Quantity + Buy Now + Add to Cart */}
+      <div className="flex flex-wrap items-center gap-3 pt-1">
+        <div className="inline-flex h-[46px] items-center rounded-[40px] border border-[#333333]/16 bg-white px-2">
+          <button
+            type="button"
+            aria-label="Decrease quantity"
+            onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+            className="flex size-8 items-center justify-center rounded-full text-[#333333] transition-colors hover:bg-[#F2E5EB]"
+          >
+            <Minus className="size-4" />
+          </button>
+          <span className="w-8 text-center text-[15px] font-medium text-[#333333]">
+            {quantity}
+          </span>
+          <button
+            type="button"
+            aria-label="Increase quantity"
+            onClick={() => setQuantity((q) => q + 1)}
+            className="flex size-8 items-center justify-center rounded-full text-[#333333] transition-colors hover:bg-[#F2E5EB]"
+          >
+            <Plus className="size-4" />
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          className="flex h-[46px] min-w-[130px] flex-1 items-center justify-center rounded-[40px] bg-[#FF0080] px-5 text-[15px] font-medium text-white transition-colors hover:bg-[#E00874]"
+        >
+          {addedToCart ? "Added!" : "Buy Now"}
+        </button>
+
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          className="flex h-[46px] min-w-[140px] flex-1 items-center justify-center gap-2 rounded-[40px] border border-[#FF0080] bg-[#FF0080]/10 px-5 text-[14px] font-medium text-[#FF0080] transition-colors hover:bg-[#FF0080]/20"
+        >
+          <ShoppingBag className="size-4" />
+          <span>ADD TO CART</span>
+        </button>
+      </div>
+
+      {/* Call to Order & WhatsApp Order */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <a
+          href="tel:01723914141"
+          className="flex h-[44px] items-center justify-center gap-2 rounded-[40px] bg-[#1FA84F] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#199142]"
+        >
+          <Phone className="size-4" />
+          <span>Call to Order: 01723-914141</span>
+        </a>
+        <a
+          href={`https://wa.me/8801723914141?text=${encodeURIComponent(
+            `Hello, I want to order: ${product.title} (${selectedVariant.name}) x${quantity}`,
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-[44px] items-center justify-center gap-2 rounded-[40px] bg-[#1FA84F] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#199142]"
+        >
+          <MessageCircle className="size-4" />
+          <span>Order in whatsapp</span>
+        </a>
+      </div>
+
+      {/* Specs Metadata Strip */}
+      <div className="grid grid-cols-3 gap-3 rounded-[12px] bg-[#F5F5F5] px-4 py-3 sm:grid-cols-6">
+        <div>
+          <p className="text-[11px] font-normal text-[#333333]/60">Brand</p>
+          <p className="mt-0.5 truncate text-[13px] font-medium text-[#333333]">
+            {product.brand}
+          </p>
+        </div>
+        <div>
+          <p className="text-[11px] font-normal text-[#333333]/60">Origin</p>
+          <p className="mt-0.5 text-[13px] font-medium text-[#333333]">Korea</p>
+        </div>
+        <div>
+          <p className="text-[11px] font-normal text-[#333333]/60">Code</p>
+          <p className="mt-0.5 text-[13px] font-medium text-[#333333]">
+            BBQ-{product.id.slice(-4).toUpperCase()}
+          </p>
+        </div>
+        <div>
+          <p className="text-[11px] font-normal text-[#333333]/60">Size</p>
+          <p className="mt-0.5 text-[13px] font-medium text-[#333333]">
+            {selectedVariant.size}
+          </p>
+        </div>
+        <div>
+          <p className="text-[11px] font-normal text-[#333333]/60">Category</p>
+          <p className="mt-0.5 truncate text-[13px] font-medium text-[#333333]">
+            {product.category}
+          </p>
+        </div>
+        <div>
+          <p className="text-[11px] font-normal text-[#333333]/60">Status</p>
+          <p className="mt-0.5 flex items-center gap-1 text-[13px] font-medium text-[#16A34A]">
+            <span className="size-1.5 rounded-full bg-[#16A34A]" />
+            <span>{product.inStock ? "In Stock" : "Out"}</span>
+          </p>
+        </div>
+      </div>
+
+      {/* Wishlist & Share */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button
+          type="button"
+          onClick={() => setWishlisted((prev) => !prev)}
+          className="inline-flex items-center gap-2 text-[14px] font-normal text-[#333333] transition-colors hover:text-[#FF0080]"
+        >
+          <Heart
+            className={`size-4 ${
+              wishlisted ? "fill-[#FF0080] text-[#FF0080]" : "text-[#333333]/70"
+            }`}
+          />
+          <span>{wishlisted ? "Added to wishlist" : "Add to wishlist"}</span>
+        </button>
+
+        <div className="flex items-center gap-2">
+          <span className="text-[13px] font-normal text-[#333333]/75">
+            Share This Product:
+          </span>
+          <button
+            type="button"
+            onClick={handleCopyLink}
+            aria-label="Copy product link"
+            className="flex size-8 items-center justify-center rounded-[8px] border border-[#333333]/16 text-[#333333] transition-colors hover:border-[#FF0080] hover:text-[#FF0080]"
+          >
+            {copiedLink ? (
+              <Check className="size-3.5 text-[#16A34A]" />
+            ) : (
+              <Link2 className="size-3.5" />
+            )}
+          </button>
+          <a
+            href="https://wa.me/8801723914141"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share on WhatsApp"
+            className="flex size-8 items-center justify-center rounded-[8px] border border-[#333333]/16 text-[#333333] transition-colors hover:border-[#FF0080] hover:text-[#FF0080]"
+          >
+            <MessageCircle className="size-3.5" />
+          </a>
+          <a
+            href="https://facebook.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share on Facebook"
+            className="flex size-8 items-center justify-center rounded-[8px] border border-[#333333]/16 text-[13px] font-medium text-[#333333] transition-colors hover:border-[#FF0080] hover:text-[#FF0080]"
+          >
+            f
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}

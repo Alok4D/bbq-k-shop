@@ -37,9 +37,23 @@ export default async function ProductDetailPage({
 }: ProductDetailPageProps) {
   const { id } = await params;
   const product = resolveProductById(id);
+
   const relatedProducts = CATALOG_PRODUCTS.filter(
     (item) => item.id !== product.id,
   ).slice(0, 4);
+
+  const brandMatches = CATALOG_PRODUCTS.filter(
+    (item) => item.brand === product.brand && item.id !== product.id,
+  );
+  const sameBrandProducts =
+    brandMatches.length >= 4
+      ? brandMatches.slice(0, 4)
+      : [
+          ...brandMatches,
+          ...CATALOG_PRODUCTS.filter(
+            (item) => item.id !== product.id && !brandMatches.includes(item),
+          ),
+        ].slice(0, 4);
 
   return (
     <div className="min-h-screen bg-white">
@@ -50,6 +64,7 @@ export default async function ProductDetailPage({
         <ProductDetailView
           product={product}
           relatedProducts={relatedProducts}
+          sameBrandProducts={sameBrandProducts}
         />
       </main>
       <Footer />
