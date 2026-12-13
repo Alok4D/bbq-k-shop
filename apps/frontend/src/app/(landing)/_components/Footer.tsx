@@ -33,8 +33,8 @@ const SHOP_LINKS = [
   { label: "Color Cosmetics", href: "/category/color-cosmetics" },
   { label: "Accessories", href: "/category/accessories" },
   { label: "All Products", href: "/products" },
-  { label: "Brands", href: "/brands" },
-  { label: "Categories", href: "/categories" },
+  { label: "Brands", href: "/products" },
+  { label: "Categories", href: "/products" },
   { label: "Refer & Earn", href: "/refer-and-earn" },
   { label: "Take the Skin Quiz", href: "/skin-quiz" },
   { label: "Skin School", href: "/skin-school" },
@@ -236,7 +236,7 @@ export default function Footer() {
                 className="inline-flex items-center gap-2.5 transition-colors hover:text-white"
               >
                 <img src="/images/footer/c343d.svg" alt="" width={18} height={18} />
-                <span>+880017556465496</span>
+                <span>+880 1755-6465496</span>
               </a>
               <a
                 href="mailto:bbqkshop@gmail.com"
@@ -245,10 +245,13 @@ export default function Footer() {
                 <img src="/images/footer/f1ece.svg" alt="" width={18} height={18} />
                 <span>bbqkshop@gmail.com</span>
               </a>
-              <div className="inline-flex items-center gap-2.5">
+              <Link
+                href="/stores"
+                className="inline-flex items-center gap-2.5 transition-colors hover:text-white"
+              >
                 <img src="/images/footer/c16ec.svg" alt="" width={18} height={18} />
-                <span>Dhaka, Bangladesh</span>
-              </div>
+                <span>House 52, Road 3A, Dhanmondi, Dhaka</span>
+              </Link>
             </div>
 
             {/* Action Pills */}

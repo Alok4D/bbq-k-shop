@@ -10,6 +10,7 @@ const SLUG_TO_MAIN_CATEGORY: Record<string, string> = {
   "skin-care": "Skin care",
   "skin-care-essentials": "Skin care",
   "make-up": "Make Up",
+  "color-cosmetics": "Make Up",
   "hair-care": "Hair Care",
   "bath-and-body": "Bath & Body Care",
   "mom-and-baby": "Mom & Baby Care",

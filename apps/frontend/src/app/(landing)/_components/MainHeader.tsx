@@ -110,7 +110,7 @@ export default function MainHeader() {
             </Link>
 
             <Link
-              href="/cart"
+              href="/checkout"
               aria-label="Cart"
               className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-[#FF0080]"
             >

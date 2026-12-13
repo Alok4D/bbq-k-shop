@@ -61,7 +61,7 @@ interface TopCategoriesProps {
 
 export default function TopCategories({
   categories = DEFAULT_CATEGORIES,
-  viewAllHref = "/categories",
+  viewAllHref = "/products",
 }: TopCategoriesProps) {
   return (
     <section className="w-full bg-white py-6 sm:py-10">
