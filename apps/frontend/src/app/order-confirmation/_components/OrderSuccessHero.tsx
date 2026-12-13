@@ -10,29 +10,34 @@ export default function OrderSuccessHero({
   onDownloadInvoice,
 }: OrderSuccessHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-[#FDF8FB] px-4 pt-8 pb-2 sm:px-6 sm:pt-[40px] sm:pb-[6px] lg:px-16">
-      {/* Subtle Ambient Blobs */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-[130px] -top-[70px] size-[300px] rounded-full bg-[#FF0080]/8 blur-[60px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[-60px] top-[30px] size-[240px] rounded-full bg-[#FF0080]/8 blur-[50px]"
-      />
-
+    <section className="relative px-5 pt-8 pb-[6px] sm:px-6 sm:pt-[40px] lg:px-16">
       <div className="relative mx-auto flex max-w-[1280px] flex-col items-center justify-center gap-[10px] text-center">
-        {/* Concentric Check Illustration (196x196) */}
-        <div className="relative flex size-[196px] items-center justify-center">
-          {/* Outer Glow */}
-          <div className="absolute inset-0 rounded-full bg-[#FF0080]/8" />
-          {/* Ring 2 (142px) */}
-          <div className="absolute size-[142px] rounded-full border border-[#FF0080]/15 bg-[#FF0080]/6" />
-          {/* Inner Ring (108px) */}
-          <div className="absolute size-[108px] rounded-full border border-[#FF0080]/25" />
+        {/* Exact Figma Check Circle Illustration (196x196) */}
+        <div className="relative size-[196px] shrink-0">
+          <img
+            src="/images/order/glow.svg"
+            alt=""
+            width={196}
+            height={196}
+            className="absolute inset-0 size-[196px]"
+          />
+          <img
+            src="/images/order/ring-2.svg"
+            alt=""
+            width={142}
+            height={142}
+            className="absolute left-[27px] top-[27px] size-[142px]"
+          />
+          <img
+            src="/images/order/ring-1.svg"
+            alt=""
+            width={108}
+            height={108}
+            className="absolute left-[44px] top-[44px] size-[108px]"
+          />
 
-          {/* Main Pink Circle (84px) */}
-          <div className="relative flex size-[84px] items-center justify-center rounded-full bg-[#FF0080] shadow-[0_10px_12px_rgba(255,0,128,0.35)]">
+          {/* Main Pink Check Circle (84x84, Drop shadow X:0 Y:10 Blur:24 #FF0080 35%) */}
+          <div className="absolute left-[56px] top-[56px] flex size-[84px] items-center justify-center rounded-[999px] bg-[#FF0080] shadow-[0_10px_24px_rgba(255,0,128,0.35)]">
             <img
               src="/images/order/check.svg"
               alt=""
@@ -42,10 +47,13 @@ export default function OrderSuccessHero({
             />
           </div>
 
-          {/* Decorative Floating Dots & Sparkles */}
-          <span
-            aria-hidden="true"
-            className="absolute left-[120px] top-[54px] size-[18px] rounded-full border-2 border-white bg-[#1FA84F]"
+          {/* Exact Figma Decorative Dots & Sparkles */}
+          <img
+            src="/images/order/dot-green.svg"
+            alt=""
+            width={20}
+            height={20}
+            className="absolute left-[120px] top-[54px] size-[20px]"
           />
           <img
             src="/images/order/sparkle-1.svg"
@@ -62,32 +70,44 @@ export default function OrderSuccessHero({
             className="absolute left-[152px] top-[108px] size-[12px]"
           />
           <img
+            src="/images/order/dot-1.svg"
+            alt=""
+            width={7}
+            height={7}
+            className="absolute left-[154px] top-[54px] size-[7px]"
+          />
+          <img
+            src="/images/order/dot-2.svg"
+            alt=""
+            width={6}
+            height={6}
+            className="absolute left-[40px] top-[120px] size-[6px]"
+          />
+          <img
+            src="/images/order/dot-3.svg"
+            alt=""
+            width={5}
+            height={5}
+            className="absolute left-[144px] top-[140px] size-[5px]"
+          />
+          <img
             src="/images/order/sparkle-3.svg"
             alt=""
             width={10}
             height={10}
             className="absolute left-[156px] top-[70px] size-[10px]"
           />
-          <span
-            aria-hidden="true"
-            className="absolute left-[154px] top-[54px] size-[7px] rounded-full bg-[#FF0080]"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute left-[40px] top-[120px] size-[6px] rounded-full bg-[#FF0080]/40"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute left-[144px] top-[140px] size-[5px] rounded-full bg-[#1FA84F]"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute left-[30px] top-[86px] size-[5px] rounded-full bg-[#FF0080]/50"
+          <img
+            src="/images/order/dot-4.svg"
+            alt=""
+            width={5}
+            height={5}
+            className="absolute left-[30px] top-[86px] size-[5px]"
           />
         </div>
 
         {/* Heading & Order ID + Invoice Button */}
-        <div className="flex flex-col items-center gap-[24px] sm:gap-[32px]">
+        <div className="flex w-full flex-col items-center gap-[24px] sm:gap-[32px]">
           <div className="flex flex-col items-center gap-[10px]">
             <h1 className="text-[24px] font-semibold leading-normal text-[#292129] sm:text-[30px]">
               Order Placed Successfully!

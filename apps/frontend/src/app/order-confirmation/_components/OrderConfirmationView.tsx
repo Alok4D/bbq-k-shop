@@ -55,7 +55,25 @@ export default function OrderConfirmationView() {
   };
 
   return (
-    <div className="w-full bg-[#FDF8FB] pb-14">
+    <div className="relative w-full overflow-x-clip bg-[#FDF8FB] pb-14">
+      {/* Ambient Blobs (Figma nodes 447:1918 & 447:1917) */}
+      <img
+        src="/images/order/blob-left.svg"
+        alt=""
+        width={300}
+        height={300}
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[130px] -top-[70px] size-[300px]"
+      />
+      <img
+        src="/images/order/blob-right.svg"
+        alt=""
+        width={240}
+        height={240}
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-[70px] top-[30px] size-[240px]"
+      />
+
       <OrderSuccessHero
         orderId={order.orderId}
         onDownloadInvoice={handleDownloadInvoice}
