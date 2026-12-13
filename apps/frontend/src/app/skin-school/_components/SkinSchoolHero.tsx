@@ -17,22 +17,32 @@ export default function SkinSchoolHero({
   const isBn = language === "bn";
 
   return (
-    <div className="relative overflow-hidden rounded-[24px] bg-[#FDEEF3]">
+    <div className="relative overflow-hidden rounded-[24px] bg-[#F8D8E0]">
+      {/* Exact Figma Hero Background Image (no blur or overlay) */}
       <Image
         src="/images/skin-school/hero-bg.png"
         alt="BBQ K Shop Skin School"
         fill
         sizes="(max-width: 1440px) 100vw, 1280px"
-        className="object-cover object-right"
+        className="hidden object-cover object-center sm:block"
         priority
-      />
-      {/* Mobile readability gradient */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#FDEEF3]/95 via-[#FDEEF3]/85 to-transparent lg:from-[#FDEEF3]/95 lg:via-[#FDEEF3]/60 lg:to-transparent"
+        draggable={false}
       />
 
-      <div className="relative z-10 flex max-w-[600px] flex-col gap-[20px] px-5 py-8 sm:px-10 sm:py-12">
+      {/* Mobile top banner crop so text stays crisp below without overlaying the face */}
+      <div className="relative h-[190px] w-full overflow-hidden sm:hidden">
+        <Image
+          src="/images/skin-school/hero-bg.png"
+          alt="BBQ K Shop Skin School"
+          fill
+          sizes="100vw"
+          className="object-cover object-right"
+          priority
+          draggable={false}
+        />
+      </div>
+
+      <div className="relative z-10 flex max-w-[600px] flex-col gap-[20px] px-5 py-6 sm:px-[40px] sm:py-[44px]">
         <div className="flex flex-col gap-[14px]">
           <div className="flex flex-col items-start gap-[10px]">
             <span className="inline-flex items-center justify-center rounded-[44px] bg-white px-[20px] py-[10px] text-[13px] font-normal text-[#FF0080] sm:text-[14px]">
