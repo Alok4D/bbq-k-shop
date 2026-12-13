@@ -6,12 +6,12 @@ import Footer from "../(landing)/_components/Footer";
 import CheckoutPage from "./_components/CheckoutPage";
 
 export const metadata: Metadata = {
-  title: "All Products | BBQ K Shop — Authentic K-Beauty & Skincare",
+  title: "Checkout | BBQ K Shop — Authentic K-Beauty & Skincare",
   description:
-    "Browse authentic Korean skincare, makeup, hair care, and bath & body products at BBQ K Shop.",
+    "Complete your BBQ K Shop order with Cash on Delivery across Bangladesh.",
 };
 
-export default function ProductsPage() {
+export default function CheckoutRoutePage() {
   return (
     <div className="min-h-screen bg-white">
       <TopHeader />

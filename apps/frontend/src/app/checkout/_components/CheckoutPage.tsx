@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   ChevronDown,
   Gift,
@@ -9,11 +10,13 @@ import {
   ShieldCheck,
   Tag,
   Truck,
+  X,
 } from "lucide-react";
 
 interface CartItem {
   id: string;
   name: string;
+  unitPrice: number;
   displayPrice: string;
   size: string;
   quantity: number;
@@ -24,27 +27,30 @@ const INITIAL_ITEMS: CartItem[] = [
   {
     id: "1",
     name: "COSRX Salicylic Cleanser 150ml",
+    unitPrice: 999,
     displayPrice: "৳999",
     size: "150ml",
     quantity: 1,
-    image: "/images/cosrx-cleanser.png",
+    image: "/images/order/item-thumb.png",
   },
   {
     id: "2",
     name: "KUNDAL Shampoo Cherry Blossom",
+    unitPrice: 2070,
     displayPrice: "৳2,070",
     size: "500ml",
     quantity: 1,
-    image: "/images/kundal-shampoo.png",
+    image: "/images/best-seller/product-1.png",
   },
 ];
 
 const toBengaliDigits = (num: number): string => {
   const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-  return String(num).replace(/\d/g, (d) => digits[Number(d)]);
+  return String(num).replace(/\d/g, (d) => digits[Number(d)] ?? d);
 };
 
 export default function CheckoutPage() {
+  const router = useRouter();
   const [formData, setFormData] = useState({
     name: "William Bartlett",
     phone: "01847598758",
@@ -58,14 +64,15 @@ export default function CheckoutPage() {
   const [items, setItems] = useState<CartItem[]>(INITIAL_ITEMS);
   const [couponCode, setCouponCode] = useState("");
   const [referralCode, setReferralCode] = useState("");
+  const [couponApplied, setCouponApplied] = useState(false);
 
   const productPrice = 900;
-  const discount = 50;
+  const discount = 50 + (couponApplied ? 50 : 0);
   const winterMegaSaleDiscount = 85;
-  const subtotal = productPrice - discount - winterMegaSaleDiscount; // 765
+  const subtotal = Math.max(0, productPrice - discount - winterMegaSaleDiscount);
   const deliveryCharge = formData.deliveryArea === "inside" ? 80 : 150;
-  const totalPayable = subtotal + deliveryCharge; // 845 (Inside Dhaka)
-  const totalSavings = discount + winterMegaSaleDiscount; // 135
+  const totalPayable = subtotal + deliveryCharge;
+  const totalSavings = discount + winterMegaSaleDiscount;
 
   const updateField = <K extends keyof typeof formData>(
     key: K,
@@ -84,18 +91,46 @@ export default function CheckoutPage() {
     );
   };
 
+  const handleRemoveItem = (id: string) => {
+    setItems((prev) => (prev.length > 1 ? prev.filter((i) => i.id !== id) : prev));
+  };
+
   const handlePlaceOrder = () => {
-    console.log("Order submitted:", {
-      formData,
-      items,
-      couponCode,
-      referralCode,
-      totalPayable,
-    });
+    if (typeof window !== "undefined") {
+      try {
+        sessionStorage.setItem(
+          "bbq_last_order",
+          JSON.stringify({
+            orderId: "GMK-009715",
+            customer: {
+              name: formData.name,
+              address: formData.address,
+              phone: formData.phone,
+            },
+            items: items.map((item) => ({
+              id: item.id,
+              name: item.name,
+              size: item.size,
+              quantity: item.quantity,
+              price: item.unitPrice * item.quantity,
+              image: item.image,
+            })),
+            productPrice,
+            discount,
+            winterMegaSaleDiscount,
+            deliveryCharge,
+            totalPayable,
+          }),
+        );
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    router.push("/order-confirmation");
   };
 
   return (
-    <main className="w-full bg-[#FDF8FB] text-[#333333]">
+    <div className="w-full bg-[#FDF8FB] text-[#333333]">
       <div className="mx-auto max-w-[1440px] px-4 pt-5 pb-12 sm:px-6 lg:px-16 lg:pt-[36px] lg:pb-[80px]">
         <div className="mx-auto flex w-full max-w-[1280px] flex-col items-start gap-[24px] lg:flex-row">
           {/* Left Column: Delivery Details Card */}
@@ -344,18 +379,18 @@ export default function CheckoutPage() {
                     </div>
                   </div>
 
-                  {/* Quantity Stepper */}
-                  <div className="flex shrink-0 items-center gap-[8px]">
+                  {/* Quantity Stepper, Line Total & Remove */}
+                  <div className="flex shrink-0 items-center gap-[8px] sm:gap-[10px]">
                     <button
                       type="button"
                       onClick={() => handleQuantityChange(item.id, -1)}
                       aria-label="Decrease quantity"
-                      className="flex h-[26px] w-[26px] cursor-pointer items-center justify-center rounded-[6px] border border-[#D4CAD0] bg-white text-[#333333] transition-colors hover:border-[#FF0080]"
+                      className="flex h-[24px] w-[24px] cursor-pointer items-center justify-center rounded-[8px] border border-[#9E8C99] bg-white text-[#333333] transition-colors hover:border-[#FF0080] sm:h-[26px] sm:w-[26px] sm:rounded-[6px] sm:border-[#D4CAD0]"
                     >
                       <Minus className="h-[12px] w-[12px]" />
                     </button>
 
-                    <span className="w-[16px] text-center text-[13px] font-medium text-[#222222]">
+                    <span className="w-[16px] text-center text-[13px] font-medium text-[#292129]">
                       {item.quantity}
                     </span>
 
@@ -363,9 +398,22 @@ export default function CheckoutPage() {
                       type="button"
                       onClick={() => handleQuantityChange(item.id, 1)}
                       aria-label="Increase quantity"
-                      className="flex h-[26px] w-[26px] cursor-pointer items-center justify-center rounded-[6px] border border-[#D4CAD0] bg-white text-[#333333] transition-colors hover:border-[#FF0080]"
+                      className="flex h-[24px] w-[24px] cursor-pointer items-center justify-center rounded-[8px] border border-[#9E8C99] bg-white text-[#333333] transition-colors hover:border-[#FF0080] sm:h-[26px] sm:w-[26px] sm:rounded-[6px] sm:border-[#D4CAD0]"
                     >
                       <Plus className="h-[12px] w-[12px]" />
+                    </button>
+
+                    <span className="min-w-[44px] text-right text-[13.5px] font-medium text-[#292129]">
+                      ৳{item.unitPrice * item.quantity}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveItem(item.id)}
+                      aria-label={`Remove ${item.name}`}
+                      className="text-[#9E8C99] transition-colors hover:text-[#FF0080]"
+                    >
+                      <X className="h-[14px] w-[14px]" />
                     </button>
                   </div>
                 </div>
@@ -426,7 +474,10 @@ export default function CheckoutPage() {
                 />
                 <button
                   type="button"
-                  className="h-[42px] cursor-pointer rounded-[8px] bg-[#ECE4E8] px-[20px] text-[13px] font-medium text-[#555555] transition-colors hover:bg-[#E2D7DC]"
+                  onClick={() => {
+                    if (couponCode.trim()) setCouponApplied(true);
+                  }}
+                  className="h-[42px] cursor-pointer rounded-[8px] bg-[#F2E5EB] px-[18px] text-[13.5px] font-medium text-[#6B616B] transition-colors hover:bg-[#EAD7E0]"
                 >
                   Apply
                 </button>
@@ -449,7 +500,7 @@ export default function CheckoutPage() {
                 />
                 <button
                   type="button"
-                  className="h-[42px] cursor-pointer rounded-[8px] bg-[#ECE4E8] px-[20px] text-[13px] font-medium text-[#555555] transition-colors hover:bg-[#E2D7DC]"
+                  className="h-[42px] cursor-pointer rounded-[8px] bg-[#F2E5EB] px-[18px] text-[13.5px] font-medium text-[#6B616B] transition-colors hover:bg-[#EAD7E0]"
                 >
                   Apply
                 </button>
@@ -475,7 +526,7 @@ export default function CheckoutPage() {
 
             {/* Savings Pill */}
             <div>
-              <span className="inline-flex items-center rounded-[8px] bg-[#E4F9EC] px-[14px] py-[9px] text-[12.5px] font-medium text-[#15803D]">
+              <span className="flex w-full items-center justify-center rounded-[8px] bg-[#E4F9EC] px-[14px] py-[10px] text-[13px] font-medium text-[#2FA84F] sm:inline-flex sm:w-auto sm:justify-start">
                 You&apos;re saving ৳ {totalSavings} on this order
               </span>
             </div>
@@ -497,6 +548,6 @@ export default function CheckoutPage() {
           </aside>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
