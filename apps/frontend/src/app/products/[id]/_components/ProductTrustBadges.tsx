@@ -14,7 +14,7 @@ const TRUST_ITEMS = [
   {
     icon: Info,
     title: "Help Center",
-    subtitle: "01723-914141",
+    subtitle: "01320-750443",
   },
 ] as const;
 

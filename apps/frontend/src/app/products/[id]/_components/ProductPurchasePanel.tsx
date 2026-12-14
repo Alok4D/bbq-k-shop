@@ -66,7 +66,7 @@ export default function ProductPurchasePanel({
 
   const handleCopyLink = () => {
     if (typeof window !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href).catch(() => {});
+      navigator.clipboard.writeText(window.location.href).catch(() => { });
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 1800);
     }
@@ -105,11 +105,10 @@ export default function ProductPurchasePanel({
           ৳{selectedVariant.originalPrice}
         </span>
         <span
-          className={`rounded-[6px] border px-2.5 py-1 text-[12px] font-medium leading-none ${
-            product.inStock
+          className={`rounded-[6px] border px-2.5 py-1 text-[12px] font-medium leading-none ${product.inStock
               ? "border-[#16A34A]/50 bg-[#16A34A]/8 text-[#16A34A]"
               : "border-red-400 bg-red-50 text-red-600"
-          }`}
+            }`}
         >
           {product.inStock ? "In Stock" : "Out of Stock"}
         </span>
@@ -157,11 +156,10 @@ export default function ProductPurchasePanel({
                 key={variant.id}
                 type="button"
                 onClick={() => setSelectedVariant(variant)}
-                className={`flex shrink-0 items-center gap-2.5 rounded-[10px] border px-2.5 py-2 text-left transition-all ${
-                  active
+                className={`flex shrink-0 items-center gap-2.5 rounded-[10px] border px-2.5 py-2 text-left transition-all ${active
                     ? "border-[#FF0080] bg-[#FF0080]/5"
                     : "border-[#333333]/16 bg-white hover:border-[#FF0080]/50"
-                }`}
+                  }`}
               >
                 <div className="relative size-[36px] shrink-0 overflow-hidden rounded-[6px] bg-[#F2E5EB]">
                   <Image
@@ -240,7 +238,7 @@ export default function ProductPurchasePanel({
           className="flex h-[44px] items-center justify-center gap-2 rounded-[40px] bg-[#1FA84F] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#199142]"
         >
           <Phone className="size-4" />
-          <span>Call to Order: 01723-914141</span>
+          <span>Call to Order: 01320-750443</span>
         </a>
         <a
           href={`https://wa.me/8801723914141?text=${encodeURIComponent(
@@ -302,9 +300,8 @@ export default function ProductPurchasePanel({
           className="inline-flex items-center gap-2 text-[14px] font-normal text-[#333333] transition-colors hover:text-[#FF0080]"
         >
           <Heart
-            className={`size-4 ${
-              wishlisted ? "fill-[#FF0080] text-[#FF0080]" : "text-[#333333]/70"
-            }`}
+            className={`size-4 ${wishlisted ? "fill-[#FF0080] text-[#FF0080]" : "text-[#333333]/70"
+              }`}
           />
           <span>{wishlisted ? "Added to wishlist" : "Add to wishlist"}</span>
         </button>

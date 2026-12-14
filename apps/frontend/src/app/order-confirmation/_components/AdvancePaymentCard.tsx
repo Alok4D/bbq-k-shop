@@ -20,14 +20,14 @@ const METHOD_CONFIGS: Record<PaymentMethod, MethodConfig> = {
   bkash: {
     label: "bKash",
     heading: "BKASH MERCHANT NUMBER",
-    number: "01723-914141",
+    number: "01320-750443",
     noticePrefix: "This is a merchant number — choose ",
     noticeHighlight: '"Payment"',
     noticeSuffix: ' in the bKash app, not "Send Money".',
     numberLabel: "Your bKash number",
     steps: [
       "Open the bKash app and tap Payment (not Send Money).",
-      "Enter Merchant Number 01723-914141 and tap Next.",
+      "Enter Merchant Number 01320-750443 and tap Next.",
       "Enter the Delivery Charge or Full Order Amount and confirm with your PIN.",
       "Copy the TrxID from your confirmation SMS and submit it below.",
     ],
@@ -35,14 +35,14 @@ const METHOD_CONFIGS: Record<PaymentMethod, MethodConfig> = {
   nagad: {
     label: "Nagad",
     heading: "NAGAD MERCHANT NUMBER",
-    number: "01723-914141",
+    number: "01320-750443",
     noticePrefix: "This is a merchant number — choose ",
     noticeHighlight: '"Merchant Pay"',
     noticeSuffix: ' in the Nagad app, not "Send Money".',
     numberLabel: "Your Nagad number",
     steps: [
       "Open the Nagad app and tap Merchant Pay.",
-      "Enter Merchant Number 01723-914141 and verify BBQ K Shop.",
+      "Enter Merchant Number 01320-750443 and verify BBQ K Shop.",
       "Enter the Delivery Charge or Full Order Amount and enter your PIN.",
       "Copy the TrxID and submit your payment details below.",
     ],
@@ -89,7 +89,7 @@ export default function AdvancePaymentCard({
 
   const handleCopy = () => {
     if (typeof window !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(config.number.replace(/\s+/g, "")).catch(() => {});
+      navigator.clipboard.writeText(config.number.replace(/\s+/g, "")).catch(() => { });
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     }
@@ -132,11 +132,10 @@ export default function AdvancePaymentCard({
                 setMethod(key);
                 setSubmittedMessage("");
               }}
-              className={`rounded-[8px] px-[18px] py-[9px] text-[13.5px] leading-normal transition-colors ${
-                active
+              className={`rounded-[8px] px-[18px] py-[9px] text-[13.5px] leading-normal transition-colors ${active
                   ? "bg-[#FF0080] font-semibold text-white"
                   : "border border-[#E7DEE3] bg-white font-medium text-[#292129] hover:border-[#FF0080]"
-              }`}
+                }`}
             >
               {METHOD_CONFIGS[key].label}
             </button>
@@ -226,9 +225,8 @@ export default function AdvancePaymentCard({
             alt=""
             width={14}
             height={14}
-            className={`size-[14px] transition-transform duration-200 ${
-              howToOpen ? "rotate-180" : "rotate-0"
-            }`}
+            className={`size-[14px] transition-transform duration-200 ${howToOpen ? "rotate-180" : "rotate-0"
+              }`}
           />
         </button>
 
