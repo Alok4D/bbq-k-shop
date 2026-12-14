@@ -34,7 +34,7 @@ const SHOP_LINKS = [
   { label: "Accessories", href: "/category/accessories" },
   { label: "All Products", href: "/products" },
   { label: "Brands", href: "/products" },
-  { label: "Categories", href: "/products" },
+  { label: "Categories", href: "/categories" },
   { label: "Refer & Earn", href: "/refer-and-earn" },
   { label: "Take the Skin Quiz", href: "/skin-quiz" },
   { label: "Skin School", href: "/skin-school" },
