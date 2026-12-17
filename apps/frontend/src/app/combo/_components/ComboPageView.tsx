@@ -258,40 +258,47 @@ export default function ComboPageView() {
               </div>
 
               {/* Price & Actions */}
-              <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#333333]/10 pt-4">
-                <div>
+              <div className="mt-5 flex flex-col gap-3.5 border-t border-[#333333]/10 pt-4">
+                <div className="flex items-baseline justify-between gap-2">
                   <div className="flex items-baseline gap-2">
-                    <span className="text-[20px] font-semibold text-[#FF0080]">
+                    <span className="text-[22px] font-semibold text-[#FF0080]">
                       ৳{combo.comboPrice.toLocaleString()}
                     </span>
-                    <span className="text-[13.5px] text-[#666666] line-through">
+                    <span className="text-[14px] text-[#666666] line-through">
                       ৳{combo.originalPrice.toLocaleString()}
                     </span>
                   </div>
-                  <p className="text-[11.5px] font-medium text-[#16A34A]">
+                  <p className="text-[12px] font-medium text-[#16A34A]">
                     Save ৳{saveAmount.toLocaleString()} in bundle
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <Link
+                    href={`/checkout?combo=${combo.id}`}
+                    className="flex h-[46px] flex-1 items-center justify-center rounded-[40px] bg-[#FF0080] px-4 text-[15px] font-medium text-white transition-colors hover:bg-[#E00874]"
+                  >
+                    Buy Now
+                  </Link>
+
                   <button
                     type="button"
                     onClick={() => handleAddCombo(combo.id)}
-                    className={`inline-flex h-[40px] cursor-pointer items-center gap-1.5 rounded-full px-4 text-[13px] font-medium text-white transition ${
+                    className={`flex h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-[40px] border px-4 text-[13.5px] font-medium transition-colors sm:text-[14px] ${
                       isAdded
-                        ? "bg-[#22A06B]"
-                        : "bg-[#FF0080] hover:bg-[#e50073]"
+                        ? "border-[#22A06B] bg-[#22A06B] text-white"
+                        : "border-[#FF0080] bg-[#FF0080]/10 text-[#FF0080] hover:bg-[#FF0080]/20"
                     }`}
                   >
                     {isAdded ? (
                       <>
-                        <Check className="h-4 w-4" />
-                        <span>Added!</span>
+                        <Check className="size-4 shrink-0" />
+                        <span>ADDED!</span>
                       </>
                     ) : (
                       <>
-                        <ShoppingBag className="h-4 w-4" />
-                        <span>Add Combo</span>
+                        <ShoppingBag className="size-4 shrink-0" />
+                        <span>ADD TO CART</span>
                       </>
                     )}
                   </button>
