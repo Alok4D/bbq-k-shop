@@ -306,33 +306,31 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="flex flex-col items-center justify-center gap-3.5 py-[20px] text-center text-[12.5px] text-[#D9C7D1] sm:flex-row sm:gap-4 sm:text-left">
+        <div className="flex flex-col items-center justify-center gap-3 py-[20px] text-center text-[12.5px] text-[#D9C7D1] sm:flex-row sm:gap-4">
           <p>© 2026 BBQ K Shop. All rights reserved.</p>
-
-       
         </div>
+      </div>
 
-        {/* Bottom Decorative Pattern Strip */}
-        {/* <div className="relative mt-2 grid grid-cols-1 overflow-hidden border-b-[6px] border-[#FF0080] sm:grid-cols-2">
-          <div className="relative h-[78px] sm:h-[95px]">
-            <Image
-              src="/images/footer/685b5.png"
-              alt=""
-              fill
-              sizes="(max-width: 640px) 100vw, 50vw"
-              className="object-cover object-center"
-            />
-          </div>
-          <div className="relative hidden h-[95px] sm:block">
-            <Image
-              src="/images/footer/10462.png"
-              alt=""
-              fill
-              sizes="50vw"
-              className="object-cover object-center"
-            />
-          </div>
-        </div> */}
+      {/* Full-Width Bottom Decorative Pattern Strip matching Figma 802:3100 */}
+      <div className="grid w-full grid-cols-1 overflow-hidden sm:grid-cols-2">
+        <div className="relative aspect-[820/145] w-full">
+          <Image
+            src="/images/footer/payment-banner-1.png"
+            alt=""
+            fill
+            sizes="(max-width: 640px) 100vw, 50vw"
+            className="object-cover object-bottom"
+          />
+        </div>
+        <div className="relative hidden aspect-[820/145] w-full sm:block">
+          <Image
+            src="/images/footer/payment-banner-2.png"
+            alt=""
+            fill
+            sizes="50vw"
+            className="object-cover object-bottom"
+          />
+        </div>
       </div>
     </footer>
   );
