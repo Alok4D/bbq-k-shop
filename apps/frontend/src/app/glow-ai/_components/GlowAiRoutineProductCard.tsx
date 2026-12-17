@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useDispatch } from "react-redux";
+import { addCartItem } from "@/store/cartSlice";
 import type { RoutineProductMatch } from "./glowAiData";
 
 interface GlowAiRoutineProductCardProps {
@@ -12,10 +14,22 @@ interface GlowAiRoutineProductCardProps {
 export function GlowAiRoutineProductCard({
   item,
 }: GlowAiRoutineProductCardProps) {
+  const dispatch = useDispatch();
   const { product, skinMatchLabel, targetsLabel, savingsLabel } = item;
   const [added, setAdded] = useState(false);
 
   function handleAddToCart() {
+    dispatch(
+      addCartItem({
+        id: product.id,
+        title: product.title,
+        brand: product.brand,
+        price: product.price,
+        originalPrice: product.originalPrice,
+        image: product.image,
+        href: product.href,
+      }),
+    );
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   }

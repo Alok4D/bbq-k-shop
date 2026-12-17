@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ShowcaseCartButton } from "./ShowcaseCartButton";
 
 export interface ProductCardItem {
   id: string;
@@ -268,17 +269,7 @@ export default function ProductGridSection({
                   >
                     Buy Now
                   </Link>
-                  <button
-                    type="button"
-                    aria-label={`Add ${product.title} to cart`}
-                    className="flex size-[34px] shrink-0 items-center justify-center rounded-[70px] border border-[#FF0080]/50 bg-[#FF0080]/12 transition-colors hover:bg-[#FF0080]/20 sm:size-[44px]"
-                  >
-                    <img
-                      src="/images/best-seller/bag-icon.svg"
-                      alt=""
-                      className="size-[18px] sm:size-[24px]"
-                    />
-                  </button>
+                  <ShowcaseCartButton product={product} />
                 </div>
               </div>
             </article>

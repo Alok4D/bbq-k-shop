@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useDispatch } from "react-redux";
+import { addCartItem } from "@/store/cartSlice";
 import type { ProductCardItem } from "@/app/(landing)/_components/ProductGridSection";
 
 interface ProductCardProps {
@@ -13,6 +15,22 @@ export default function ProductCard({
   product,
   onAddToCart,
 }: ProductCardProps) {
+  const dispatch = useDispatch();
+
+  const handleAdd = () => {
+    dispatch(
+      addCartItem({
+        id: product.id,
+        title: product.title,
+        brand: product.brand,
+        price: product.price,
+        originalPrice: product.originalPrice,
+        image: product.image,
+        href: product.href,
+      }),
+    );
+    onAddToCart?.(product);
+  };
   return (
     <article className="group flex flex-col rounded-[12px] border border-[#333333]/16 bg-white p-[9px] transition-shadow hover:shadow-md sm:rounded-[16px] sm:p-[13px]">
       {/* Product Image Box */}
@@ -105,9 +123,9 @@ export default function ProductCard({
           </Link>
           <button
             type="button"
-            onClick={() => onAddToCart?.(product)}
+            onClick={handleAdd}
             aria-label={`Add ${product.title} to cart`}
-            className="flex size-[34px] shrink-0 items-center justify-center rounded-[70px] border border-[#FF0080]/50 bg-[#FF0080]/12 transition-colors hover:bg-[#FF0080]/20 sm:size-[44px]"
+            className="flex size-[34px] shrink-0 cursor-pointer items-center justify-center rounded-[70px] border border-[#FF0080]/50 bg-[#FF0080]/12 transition-colors hover:bg-[#FF0080]/20 sm:size-[44px]"
           >
             <img
               src="/images/best-seller/bag-icon.svg"

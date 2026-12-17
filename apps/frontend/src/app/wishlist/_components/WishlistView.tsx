@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useDispatch } from "react-redux";
 import {
   Check,
   Heart,
@@ -12,6 +13,7 @@ import {
   Trash2,
   ArrowRight,
 } from "lucide-react";
+import { addCartItem } from "@/store/cartSlice";
 import {
   CATALOG_PRODUCTS,
   type CatalogProduct,
@@ -25,6 +27,7 @@ const INITIAL_WISHLIST = [
 ];
 
 export default function WishlistView() {
+  const dispatch = useDispatch();
   const [items, setItems] = useState<CatalogProduct[]>(INITIAL_WISHLIST);
   const [addedIds, setAddedIds] = useState<string[]>([]);
   const [movedAll, setMovedAll] = useState(false);
@@ -38,6 +41,20 @@ export default function WishlistView() {
   }
 
   function handleAddToCart(id: string) {
+    const prod = items.find((p) => p.id === id);
+    if (prod) {
+      dispatch(
+        addCartItem({
+          id: prod.id,
+          title: prod.title,
+          brand: prod.brand,
+          price: prod.price,
+          originalPrice: prod.originalPrice,
+          image: prod.image,
+          href: prod.href,
+        }),
+      );
+    }
     setAddedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
     setTimeout(() => {
       setAddedIds((prev) => prev.filter((x) => x !== id));
@@ -45,6 +62,19 @@ export default function WishlistView() {
   }
 
   function handleMoveAll() {
+    for (const prod of items) {
+      dispatch(
+        addCartItem({
+          id: prod.id,
+          title: prod.title,
+          brand: prod.brand,
+          price: prod.price,
+          originalPrice: prod.originalPrice,
+          image: prod.image,
+          href: prod.href,
+        }),
+      );
+    }
     setAddedIds(items.map((item) => item.id));
     setMovedAll(true);
     setTimeout(() => setMovedAll(false), 2500);

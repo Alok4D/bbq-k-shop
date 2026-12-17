@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useDispatch } from "react-redux";
 import { Check, Layers, ShoppingBag, Sparkles } from "lucide-react";
+import { addCartItem } from "@/store/cartSlice";
 import { CATALOG_PRODUCTS } from "@/app/products/_components/productsData";
 
 interface ComboBundle {
@@ -118,6 +120,7 @@ const FILTERS = [
 ] as const;
 
 export default function ComboPageView() {
+  const dispatch = useDispatch();
   const [activeFilter, setActiveFilter] = useState<(typeof FILTERS)[number]>(
     "All Combos",
   );
@@ -129,6 +132,21 @@ export default function ComboPageView() {
       : COMBO_BUNDLES.filter((combo) => combo.concern === activeFilter);
 
   function handleAddCombo(id: string) {
+    const combo = COMBO_BUNDLES.find((item) => item.id === id);
+    if (combo) {
+      dispatch(
+        addCartItem({
+          id: combo.id,
+          title: combo.title,
+          brand: `${combo.stepsCount}-Step Combo`,
+          price: combo.comboPrice,
+          originalPrice: combo.originalPrice,
+          image: combo.products[0]?.image ?? "/images/best-seller/product-1.png",
+          href: "/combo",
+          variantName: combo.tag,
+        }),
+      );
+    }
     setAddedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
     setTimeout(() => {
       setAddedIds((prev) => prev.filter((item) => item !== id));

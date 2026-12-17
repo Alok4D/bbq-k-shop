@@ -2,7 +2,10 @@
 
 import { useState, FormEvent } from "react";
 import Link from "next/link";
+import { useDispatch, useSelector } from "react-redux";
 import { ChevronDown, Heart, Menu, ShoppingBag, X } from "lucide-react";
+import type { RootState } from "@/store";
+import { setCartDrawerOpen } from "@/store/cartSlice";
 import { DROPDOWN_DATA, type DropdownKey } from "./navData";
 
 const MOBILE_QUICK_LINKS = [
@@ -18,6 +21,12 @@ const MOBILE_QUICK_LINKS = [
 ];
 
 export default function MainHeader() {
+  const dispatch = useDispatch();
+  const cartItems = useSelector((state: RootState) => state.cart.items);
+  const cartSubtotal = cartItems.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0,
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<DropdownKey | null>(
@@ -109,15 +118,16 @@ export default function MainHeader() {
               <span className="hidden lg:inline">Wishlist</span>
             </Link>
 
-            <Link
-              href="/checkout"
+            <button
+              type="button"
+              onClick={() => dispatch(setCartDrawerOpen(true))}
               aria-label="Cart"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-[#FF0080]"
+              className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap transition-colors hover:text-[#FF0080]"
             >
               <ShoppingBag className="h-5 w-5 lg:hidden" strokeWidth={1.7} />
               <span className="hidden lg:inline">Cart</span>
-              <span>৳0</span>
-            </Link>
+              <span>৳{cartSubtotal.toLocaleString()}</span>
+            </button>
 
             <Link
               href="/login"

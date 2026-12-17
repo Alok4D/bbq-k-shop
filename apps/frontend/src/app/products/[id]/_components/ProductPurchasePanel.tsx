@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useDispatch } from "react-redux";
+import { addCartItem } from "@/store/cartSlice";
 import {
   Check,
   Heart,
@@ -41,6 +43,7 @@ export default function ProductPurchasePanel({
   product,
   variants,
 }: ProductPurchasePanelProps) {
+  const dispatch = useDispatch();
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>(
     variants[0]!,
   );
@@ -60,6 +63,19 @@ export default function ProductPurchasePanel({
   const savings = Math.max(0, selectedVariant.originalPrice - selectedVariant.price);
 
   const handleAddToCart = () => {
+    dispatch(
+      addCartItem({
+        id: product.id,
+        title: product.title,
+        brand: product.brand,
+        price: selectedVariant.price,
+        originalPrice: selectedVariant.originalPrice,
+        image: selectedVariant.image,
+        href: product.href,
+        variantName: selectedVariant.name,
+        quantity,
+      }),
+    );
     setAddedToCart(true);
     setTimeout(() => setAddedToCart(false), 1800);
   };
