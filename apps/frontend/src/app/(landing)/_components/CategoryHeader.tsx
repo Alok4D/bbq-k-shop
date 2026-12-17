@@ -8,6 +8,7 @@ import {
   DROPDOWN_TITLES,
   type DropdownKey,
 } from "./navData";
+import SubCategoryMegaMenu from "./SubCategoryMegaMenu";
 
 function SolidCaret({ isOpen }: { isOpen?: boolean }) {
   return (
@@ -26,6 +27,7 @@ function SolidCaret({ isOpen }: { isOpen?: boolean }) {
 }
 
 export default function CategoryNavbar() {
+  
   const [openDropdown, setOpenDropdown] = useState<DropdownKey | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
@@ -35,8 +37,17 @@ export default function CategoryNavbar() {
         setOpenDropdown(null);
       }
     };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenDropdown(null);
+      }
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   const toggleDropdown = (key: DropdownKey) => {
@@ -65,22 +76,6 @@ export default function CategoryNavbar() {
             <span>Category</span>
             <SolidCaret isOpen={openDropdown === "category"} />
           </button>
-
-          {/* Desktop Category Dropdown */}
-          {openDropdown === "category" && (
-            <div className="absolute left-0 top-full z-50 mt-2 hidden w-48 rounded-lg border border-gray-200 bg-white py-1.5 shadow-lg lg:block">
-              {DROPDOWN_DATA.category.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpenDropdown(null)}
-                  className="block px-4 py-2 text-[14px] text-[#262626] hover:bg-[#FFE6F2]/60 hover:text-[#FF1E8E]"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          )}
         </div>
 
         {/* Subtle Vertical Divider on Mobile */}
@@ -260,8 +255,13 @@ export default function CategoryNavbar() {
         </div>
       </div>
 
-      {/* Unclipped Mobile/Tablet Floating Dropdown Panel */}
-      {openDropdown && (
+      {/* Category / SubCategory Mega Menu matching Figma 476:1465 */}
+      {openDropdown === "category" && (
+        <SubCategoryMegaMenu onSelect={() => setOpenDropdown(null)} />
+      )}
+
+      {/* Unclipped Mobile/Tablet Floating Dropdown Panel (Brands / Skin Care) */}
+      {openDropdown && openDropdown !== "category" && (
         <div className="absolute inset-x-4 top-full z-50 mt-1.5 rounded-xl border border-[#FF0080]/20 bg-white p-3 shadow-lg sm:inset-x-6 lg:hidden">
           <p className="mb-2 px-1 text-[11.5px] font-medium uppercase tracking-wider text-[#FF0080]">
             {DROPDOWN_TITLES[openDropdown]}
