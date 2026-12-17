@@ -1,162 +1,135 @@
-import { CATALOG_PRODUCTS } from "@/app/products/_components/productsData";
-
-export interface MainCategoryEntry {
+export interface TopCategoryCardItem {
   id: string;
   name: string;
-  slug: string;
   href: string;
   image: string;
-  description: string;
-  highlights: string[];
-  productCount: number;
 }
 
-export interface SubCategoryEntry {
-  id: string;
-  name: string;
-  slug: string;
-  href: string;
-  stepTag: string;
-  description: string;
-  productCount: number;
-}
-
-function countByMainCategory(label: string, fallback: number): number {
-  const matched = CATALOG_PRODUCTS.filter(
-    (p) => p.mainCategory.toLowerCase() === label.toLowerCase(),
-  ).length;
-  return matched > 0 ? matched : fallback;
-}
-
-function countBySubCategory(label: string, fallback: number): number {
-  const matched = CATALOG_PRODUCTS.filter(
-    (p) => p.category.toLowerCase() === label.toLowerCase(),
-  ).length;
-  return matched > 0 ? matched : fallback;
-}
-
-export const MAIN_CATEGORY_ENTRIES: MainCategoryEntry[] = [
+export const ALL_TOP_CATEGORIES: TopCategoryCardItem[] = [
   {
-    id: "skin-care",
+    id: "cat-skin-care",
     name: "Skin Care",
-    slug: "skin-care",
     href: "/category/skin-care",
     image: "/images/categories/skin-care.jpg",
-    description:
-      "Cleansers, hydrating toners, targeted serums, barrier creams, and broad-spectrum Korean sunscreens.",
-    highlights: ["Cleansers", "Serums", "Sunscreens", "Moisturizers"],
-    productCount: countByMainCategory("Skin care", 20),
   },
   {
-    id: "make-up",
+    id: "cat-make-up",
     name: "Make Up",
-    slug: "make-up",
     href: "/category/make-up",
     image: "/images/categories/make-up.jpg",
-    description:
-      "Lightweight K-beauty cushions, dewy lip tints, BB creams, and breathable colour essentials.",
-    highlights: ["Lip Tints", "Cushion Foundations", "BB Creams", "Blush"],
-    productCount: countByMainCategory("Make Up", 12),
   },
   {
-    id: "hair-care",
+    id: "cat-hair-care",
     name: "Hair Care",
-    slug: "hair-care",
     href: "/category/hair-care",
     image: "/images/categories/hair-care.jpg",
-    description:
-      "Nourishing botanical shampoos, protein treatments, scalp tonics, and silky hair serums.",
-    highlights: ["Shampoos", "Conditioners", "Scalp Care", "Hair Masks"],
-    productCount: countByMainCategory("Hair Care", 10),
   },
   {
-    id: "bath-and-body",
+    id: "cat-bath-body",
     name: "Bath & Body Care",
-    slug: "bath-and-body",
     href: "/category/bath-and-body",
     image: "/images/categories/bath-body.jpg",
-    description:
-      "White musk body lotions, gentle exfoliating scrubs, shower gels, and hand creams.",
-    highlights: ["Body Lotions", "Body Wash", "Hand Care", "Scrubs"],
-    productCount: countByMainCategory("Bath & Body Care", 8),
   },
   {
-    id: "mom-and-baby",
+    id: "cat-mom-baby",
     name: "Mom & Baby Care",
-    slug: "mom-and-baby",
     href: "/category/mom-and-baby",
     image: "/images/categories/mom-baby.jpg",
-    description:
-      "Dermatologist-tested, ultra-mild cleansers and fragrance-free barrier balms for delicate skin.",
-    highlights: ["Baby Wash", "Soothing Lotions", "Gentle Balms"],
-    productCount: countByMainCategory("Mom & Baby Care", 6),
   },
   {
-    id: "accessories",
+    id: "cat-accessories",
     name: "Accessories",
-    slug: "accessories",
     href: "/category/accessories",
     image: "/images/categories/accessories.jpg",
-    description:
-      "Silky cotton pads, pimple patches, gua sha rollers, travel bottles, and skincare headbands.",
-    highlights: ["Pimple Patches", "Cotton Pads", "Jade Rollers", "Tools"],
-    productCount: countByMainCategory("Accessories", 9),
   },
-];
-
-export const SUB_CATEGORY_ENTRIES: SubCategoryEntry[] = [
   {
-    id: "cleansers",
+    id: "cat-cleansers",
     name: "Cleansers",
-    slug: "cleansers",
     href: "/category/cleansers",
-    stepTag: "Step 01 · Cleanse",
-    description: "Oil cleansers and pH-balanced foams for fresh, clear pores.",
-    productCount: countBySubCategory("Cleanser", 4),
+    image: "/images/categories/skin-care.jpg",
   },
   {
-    id: "toners",
-    name: "Toners & Mists",
-    slug: "toners",
+    id: "cat-toners",
+    name: "Toners",
     href: "/category/toners",
-    stepTag: "Step 02 · Balance",
-    description: "Soothing Heartleaf, Centella, and hydrating watery essences.",
-    productCount: countBySubCategory("Toner", 4),
+    image: "/images/categories/skin-care.jpg",
   },
   {
-    id: "serums",
-    name: "Serums & Ampoules",
-    slug: "serums",
+    id: "cat-serums",
+    name: "Serums",
     href: "/category/serums",
-    stepTag: "Step 03 · Treat",
-    description: "Niacinamide, Vitamin C, Snail Mucin, and anti-blemish actives.",
-    productCount: countBySubCategory("Serum", 8),
+    image: "/images/categories/make-up.jpg",
   },
   {
-    id: "moisturizers",
+    id: "cat-moisturizers",
     name: "Moisturizers",
-    slug: "moisturizers",
     href: "/category/moisturizers",
-    stepTag: "Step 04 · Lock In",
-    description: "Ceramide creams, gel-creams, and rich overnight barriers.",
-    productCount: countBySubCategory("Moisturizer", 4),
+    image: "/images/categories/hair-care.jpg",
   },
   {
-    id: "sunscreens",
+    id: "cat-sunscreens",
     name: "Sunscreens",
-    slug: "sunscreens",
     href: "/category/sunscreens",
-    stepTag: "Step 05 · Protect",
-    description: "No-white-cast SPF 50+ PA++++ sunscreens built for BD weather.",
-    productCount: countBySubCategory("Sunscreen", 4),
+    image: "/images/categories/bath-body.jpg",
   },
   {
-    id: "eye-cream",
-    name: "Eye & Lip Care",
-    slug: "eye-cream",
+    id: "cat-eye-cream",
+    name: "Eye Cream",
     href: "/category/eye-cream",
-    stepTag: "Step 06 · Target",
-    description: "Retinal eye creams and peptide overnight lip masks.",
-    productCount: countBySubCategory("Eye Cream", 4),
+    image: "/images/categories/mom-baby.jpg",
+  },
+  {
+    id: "cat-lip-care",
+    name: "Lip Care",
+    href: "/category/eye-cream",
+    image: "/images/categories/accessories.jpg",
+  },
+  {
+    id: "cat-sheet-masks",
+    name: "Sheet Masks",
+    href: "/category/skin-care",
+    image: "/images/categories/skin-care.jpg",
+  },
+  {
+    id: "cat-sleeping-masks",
+    name: "Sleeping Masks",
+    href: "/category/skin-care",
+    image: "/images/categories/skin-care.jpg",
+  },
+  {
+    id: "cat-exfoliators",
+    name: "Exfoliators",
+    href: "/category/skin-care",
+    image: "/images/categories/make-up.jpg",
+  },
+  {
+    id: "cat-hair-serum",
+    name: "Hair Serum",
+    href: "/category/hair-care",
+    image: "/images/categories/hair-care.jpg",
+  },
+  {
+    id: "cat-body-lotion",
+    name: "Body Lotion",
+    href: "/category/bath-and-body",
+    image: "/images/categories/bath-body.jpg",
+  },
+  {
+    id: "cat-gentle-baby",
+    name: "Baby Care",
+    href: "/category/mom-and-baby",
+    image: "/images/categories/mom-baby.jpg",
+  },
+  {
+    id: "cat-beauty-tools",
+    name: "Beauty Tools",
+    href: "/category/accessories",
+    image: "/images/categories/accessories.jpg",
+  },
+  {
+    id: "cat-combo-sets",
+    name: "Combo Sets",
+    href: "/combo",
+    image: "/images/categories/skin-care.jpg",
   },
 ];
