@@ -72,9 +72,9 @@ export default function TopCategories({
             <h2 className="text-[20px] sm:text-[32px] lg:text-[40px] font-medium leading-[1.3] sm:leading-normal tracking-normal text-[#333333]">
               Top <span className="font-medium text-[#FF0080]">Categories</span>
             </h2>
-            <p className="hidden sm:block mt-1 sm:mt-2 text-[12px] sm:text-[18px] font-normal leading-[1.35] sm:leading-none tracking-normal text-[#333333]">
+            {/* <p className="hidden sm:block mt-1 sm:mt-2 text-[12px] sm:text-[18px] font-normal leading-[1.35] sm:leading-none tracking-normal text-[#333333]">
               Shop by category everything your skin, hair and body needs
-            </p>
+            </p> */}
           </div>
 
           <Link
