@@ -279,6 +279,8 @@ export default function Footer() {
               <p className="text-[14px] font-medium text-white">Newsletter</p>
               <form onSubmit={handleSubscribe} className="flex items-center gap-2">
                 <input
+                  id="footer-newsletter-email"
+                  name="email"
                   type="email"
                   value={email}
                   onChange={(e) => {
