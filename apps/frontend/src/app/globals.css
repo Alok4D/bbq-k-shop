@@ -142,3 +142,37 @@ button, a{
 .animate-marquee-slide:active {
   animation-play-state: paused;
 }
+
+@keyframes cart-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.cart-pulse-ring {
+  position: relative;
+}
+
+.cart-pulse-ring::before,
+.cart-pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: rgba(255, 0, 128, 0.45);
+  pointer-events: none;
+  animation: cart-pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.cart-pulse-ring::after {
+  animation-delay: 0.9s;
+}
