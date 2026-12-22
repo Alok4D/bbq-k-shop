@@ -7,6 +7,7 @@ import { useDispatch } from "react-redux";
 import { addCartItem } from "@/store/cartSlice";
 import {
   Check,
+  Clock,
   Heart,
   Link2,
   MessageCircle,
@@ -111,8 +112,8 @@ export default function ProductPurchasePanel({
         {product.title}
       </h1>
 
-      {/* Price & In Stock Badge */}
-      <div className="flex flex-wrap items-center gap-3">
+      {/* Price, In Stock & Mobile Save Badge */}
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
         <span className="text-[24px] font-medium leading-none text-[#FF0080] sm:text-[28px]">
           ৳{selectedVariant.price}
         </span>
@@ -127,10 +128,29 @@ export default function ProductPurchasePanel({
         >
           {product.inStock ? "In Stock" : "Out of Stock"}
         </span>
+        {savings > 0 && (
+          <span className="rounded-[6px] border border-[#16A34A]/30 bg-[#E8F8EE] px-2.5 py-1 text-[12px] font-medium leading-none text-[#16A34A] sm:hidden">
+            Save ৳{savings}
+          </span>
+        )}
       </div>
 
-      {/* Savings & Countdown Pills */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      {/* Mobile: Slim Single-Line Countdown Info Strip (no button-like pills) */}
+      <div className="flex items-center justify-between gap-2 rounded-[8px] border border-[#FF0080]/20 bg-[#FFF5FA] px-3 py-2 sm:hidden">
+        <div className="flex items-center gap-1.5 text-[12px] font-medium text-[#FF0080]">
+          <Clock className="size-[13.5px] shrink-0" strokeWidth={2} />
+          <span>Winter Mega Sale</span>
+        </div>
+        <div className="flex items-center gap-1 text-[11.5px] font-medium tabular-nums text-[#333333]">
+          <span className="text-[#333333]/70">Ends in</span>
+          <span className="rounded-[4px] bg-white px-1.5 py-0.5 text-[#FF0080] shadow-2xs ring-1 ring-[#FF0080]/15">
+            {formatTime(secondsLeft)}
+          </span>
+        </div>
+      </div>
+
+      {/* Tablet / Desktop: Original Two-Column Savings & Countdown Pills */}
+      <div className="hidden sm:grid sm:grid-cols-2 sm:gap-3">
         <div className="rounded-[40px] bg-[#E8F8EE] px-4 py-2.5 text-center text-[13px] font-medium text-[#16A34A]">
           You save ৳{savings}
         </div>
