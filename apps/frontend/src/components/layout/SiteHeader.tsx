@@ -70,7 +70,7 @@ export default function SiteHeader() {
           ? { transform: `translateY(-${topBarHeight}px)` }
           : undefined
       }
-      className="pointer-events-none sticky top-0 z-40 w-full transition-transform duration-300 ease-out motion-reduce:transition-none lg:pointer-events-auto lg:static lg:translate-y-0"
+      className="pointer-events-none sticky top-0 z-40 w-full transition-transform duration-300 ease-out motion-reduce:transition-none lg:pointer-events-auto lg:relative lg:z-40 lg:translate-y-0"
     >
       {/* Top Promo / Track Order Bar: scrolls up off-screen on mobile scroll-down */}
       <div ref={topBarRef} className="pointer-events-auto relative z-10">
@@ -90,7 +90,7 @@ export default function SiteHeader() {
 
       {/* Category Pill Strip: collapses behind Main Navbar on scroll-down, reveals on scroll-up */}
       <div
-        className={`relative z-10 transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none lg:pointer-events-auto lg:translate-y-0 lg:opacity-100 ${
+        className={`relative z-10 transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none lg:pointer-events-auto lg:z-30 lg:translate-y-0 lg:opacity-100 ${
           compactOnMobile
             ? "pointer-events-none -translate-y-full opacity-0"
             : "pointer-events-auto translate-y-0 opacity-100"
