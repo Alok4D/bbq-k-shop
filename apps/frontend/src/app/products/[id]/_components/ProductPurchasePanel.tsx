@@ -11,7 +11,6 @@ import {
   Link2,
   MessageCircle,
   Minus,
-  Phone,
   Plus,
   ShoppingBag,
 } from "lucide-react";
@@ -247,26 +246,69 @@ export default function ProductPurchasePanel({
         </button>
       </div>
 
-      {/* Call to Order & WhatsApp Order */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <a
-          href="tel:01723914141"
-          className="flex h-[44px] items-center justify-center gap-2 rounded-[40px] bg-[#1FA84F] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#199142]"
-        >
-          <Phone className="size-4" />
-          <span>Call to Order: 01320-750443</span>
-        </a>
-        <a
-          href={`https://wa.me/8801723914141?text=${encodeURIComponent(
-            `Hello, I want to order: ${product.title} (${selectedVariant.name}) x${quantity}`,
-          )}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex h-[44px] items-center justify-center gap-2 rounded-[40px] bg-[#1FA84F] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#199142]"
-        >
-          <MessageCircle className="size-4" />
-          <span>Order in whatsapp</span>
-        </a>
+      {/* Order by Phone or Chat (Desktop Figma 976:2012, Mobile Figma 977:2076) */}
+      <div className="flex flex-nowrap items-center justify-between gap-2 sm:justify-start sm:gap-[24px]">
+        <span className="whitespace-nowrap text-[14.5px] font-normal leading-[1.4] text-[#333333] min-[370px]:text-[16px]">
+          Order by phone or chat:
+        </span>
+
+        <div className="flex shrink-0 items-center gap-[12px] sm:gap-[16px]">
+          <a
+            href="tel:01723914141"
+            aria-label="Call 01723-914141"
+            className="inline-flex size-[48px] shrink-0 items-center justify-center rounded-[60px] border border-[#19A659] bg-white text-[16px] font-medium leading-[1.4] text-[#19A659] transition-colors hover:bg-[#19A659]/8 sm:h-[48px] sm:w-auto sm:gap-[9px] sm:px-[22px] sm:py-[11px]"
+          >
+            <span className="flex size-[24px] shrink-0 items-center justify-center">
+              <img
+                src="/images/products/order-call-mobile.svg"
+                alt=""
+                width={21}
+                height={21}
+                className="size-[20.5px] shrink-0 object-contain sm:hidden"
+              />
+              <img
+                src="/images/products/order-call.svg"
+                alt=""
+                width={21}
+                height={21}
+                className="hidden size-[20.5px] shrink-0 object-contain sm:block"
+              />
+            </span>
+            <span className="hidden whitespace-nowrap sm:inline">
+              01723-914141
+            </span>
+          </a>
+
+          <a
+            href={`https://wa.me/8801723914141?text=${encodeURIComponent(
+              `Hello, I want to order: ${product.title} (${selectedVariant.name}) x${quantity}`,
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Order via WhatsApp"
+            className="inline-flex size-[48px] shrink-0 items-center justify-center rounded-[60px] border border-[#19A659] bg-white text-[16px] font-medium leading-[1.4] text-[#19A659] transition-colors hover:bg-[#19A659]/8 sm:h-[48px] sm:w-auto sm:gap-[9px] sm:px-[22px] sm:py-[11px]"
+          >
+            <span className="flex size-[24px] shrink-0 items-center justify-center">
+              <img
+                src="/images/products/order-whatsapp-mobile.svg"
+                alt=""
+                width={24}
+                height={24}
+                className="size-[24px] shrink-0 object-contain sm:hidden"
+              />
+              <img
+                src="/images/products/order-whatsapp.svg"
+                alt=""
+                width={24}
+                height={24}
+                className="hidden size-[24px] shrink-0 object-contain sm:block"
+              />
+            </span>
+            <span className="hidden whitespace-nowrap sm:inline">
+              WhatsApp
+            </span>
+          </a>
+        </div>
       </div>
 
       {/* Specs Metadata Strip */}
