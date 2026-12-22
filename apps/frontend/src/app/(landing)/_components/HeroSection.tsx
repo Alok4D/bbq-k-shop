@@ -20,7 +20,7 @@ export default function HeroSection({
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
         <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
           {/* Left Main Banner */}
-          <div className="relative flex min-h-[300px] sm:min-h-[420px] lg:col-span-7 lg:min-h-[470px] items-center overflow-hidden rounded-[16px] sm:rounded-[20px] bg-gradient-to-br from-[#FCD6E8] via-[#F9B8D8] to-[#D9388A]">
+          <div className="relative flex min-h-[185px] sm:min-h-[380px] lg:col-span-7 lg:min-h-[470px] items-center overflow-hidden rounded-[16px] sm:rounded-[20px] bg-gradient-to-br from-[#FCD6E8] via-[#F9B8D8] to-[#D9388A]">
             {/* Background Image */}
             <Image
               src={mainBannerImg}
@@ -28,7 +28,7 @@ export default function HeroSection({
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 60vw"
-              className="object-cover object-right-bottom"
+              className="object-cover object-[75%_bottom] sm:object-right-bottom"
             />
 
             {/* Subtle left readability overlay */}
