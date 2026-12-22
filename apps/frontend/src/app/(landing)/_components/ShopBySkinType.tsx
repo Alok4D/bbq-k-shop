@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { MobileSkinTypeDualSlider } from "./MobileSkinTypeDualSlider";
 
 export interface SkinTypeItem {
   id: string;
@@ -84,8 +85,11 @@ export default function ShopBySkinType({
           </Link>
         </div>
 
-        {/* Skin Type Cards: Horizontal Slider on Mobile/Tablet, 5-Column Grid on Desktop */}
-        <div className="flex gap-[16px] overflow-x-auto pb-1 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-5 lg:gap-[20px] lg:overflow-visible lg:pb-0">
+        {/* Mobile/Tablet: 2-Row Staggered Auto-Slider (2 cards per row on mobile) */}
+        <MobileSkinTypeDualSlider skinTypes={skinTypes} />
+
+        {/* Desktop: 5-Column Grid */}
+        <div className="hidden lg:grid lg:grid-cols-5 lg:gap-[20px]">
           {skinTypes.map((item) => (
             <Link
               key={item.id}
