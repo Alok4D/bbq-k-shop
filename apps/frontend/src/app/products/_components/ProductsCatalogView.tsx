@@ -19,18 +19,21 @@ const ITEMS_PER_PAGE = 9;
 interface ProductsCatalogViewProps {
   initialMainCategory?: string;
   initialCategory?: string;
+  initialSkinConcerns?: string[];
   products?: CatalogProduct[];
 }
 
 export default function ProductsCatalogView({
   initialMainCategory,
   initialCategory,
+  initialSkinConcerns,
   products = CATALOG_PRODUCTS,
 }: ProductsCatalogViewProps) {
   const initialFilters: FilterState = {
     ...DEFAULT_FILTERS,
     mainCategories: initialMainCategory ? [initialMainCategory] : [],
     categories: initialCategory ? [initialCategory] : [],
+    skinConcerns: initialSkinConcerns ?? [],
   };
 
   const [draftFilters, setDraftFilters] = useState<FilterState>(initialFilters);
