@@ -1,7 +1,5 @@
 import Image from "next/image";
-import TopHeader from "../../(landing)/_components/TopHeader";
-import MainHeader from "../../(landing)/_components/MainHeader";
-import CategoryNavbar from "../../(landing)/_components/CategoryHeader";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Footer from "../../(landing)/_components/Footer";
 import { BLOG_POSTS, resolveBlogBySlug } from "../_components/blogsData";
 import BlogDetailHeader from "./_components/BlogDetailHeader";
@@ -23,9 +21,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
   return (
     <div className="min-h-screen bg-white">
-      <TopHeader />
-      <MainHeader />
-      <CategoryNavbar />
+      <SiteHeader />
 
       <main className="w-full bg-white py-6 sm:py-10">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">

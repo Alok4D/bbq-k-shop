@@ -1,6 +1,4 @@
-import TopHeader from "../../(landing)/_components/TopHeader";
-import MainHeader from "../../(landing)/_components/MainHeader";
-import CategoryNavbar from "../../(landing)/_components/CategoryHeader";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Footer from "../../(landing)/_components/Footer";
 import ProductsBanner from "../../products/_components/ProductsBanner";
 import ProductsCatalogView from "../../products/_components/ProductsCatalogView";
@@ -43,9 +41,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   return (
     <div className="min-h-screen bg-white">
-      <TopHeader />
-      <MainHeader />
-      <CategoryNavbar />
+      <SiteHeader />
       <main>
         <ProductsBanner />
         <ProductsCatalogView

@@ -1,7 +1,5 @@
 import Link from "next/link";
-import TopHeader from "../../(landing)/_components/TopHeader";
-import MainHeader from "../../(landing)/_components/MainHeader";
-import CategoryNavbar from "../../(landing)/_components/CategoryHeader";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Footer from "../../(landing)/_components/Footer";
 import ProductsCatalogView from "../../products/_components/ProductsCatalogView";
 import { CATALOG_PRODUCTS } from "../../products/_components/productsData";
@@ -28,9 +26,7 @@ export default async function BrandDetailPage({ params }: BrandDetailPageProps) 
 
   return (
     <div className="min-h-screen bg-white">
-      <TopHeader />
-      <MainHeader />
-      <CategoryNavbar />
+      <SiteHeader />
       <main>
         <section className="mx-auto w-full max-w-[1440px] px-4 pt-6 sm:px-6 lg:px-12 xl:px-16">
           <div className="flex flex-col justify-between gap-6 rounded-[20px] border border-[#FF0080]/15 bg-gradient-to-r from-[#FFE6F2] via-[#FFF5FA] to-[#FDEFF6] px-5 py-6 sm:flex-row sm:items-center sm:px-8 sm:py-8">

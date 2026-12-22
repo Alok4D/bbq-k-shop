@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import TopHeader from "../(landing)/_components/TopHeader";
-import MainHeader from "../(landing)/_components/MainHeader";
-import CategoryNavbar from "../(landing)/_components/CategoryHeader";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Footer from "../(landing)/_components/Footer";
 import ReviewsPageView from "../reviews/_components/ReviewsPageView";
 
@@ -14,9 +12,7 @@ export const metadata: Metadata = {
 export default function CustomerReviewsPage() {
   return (
     <div className="min-h-screen bg-white">
-      <TopHeader />
-      <MainHeader />
-      <CategoryNavbar />
+      <SiteHeader />
       <main>
         <ReviewsPageView />
       </main>

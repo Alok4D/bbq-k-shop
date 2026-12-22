@@ -1,6 +1,4 @@
-import TopHeader from "../../(landing)/_components/TopHeader";
-import MainHeader from "../../(landing)/_components/MainHeader";
-import CategoryNavbar from "../../(landing)/_components/CategoryHeader";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Footer from "../../(landing)/_components/Footer";
 import { DEFAULT_SHOWCASE_PRODUCTS } from "../../(landing)/_components/ProductGridSection";
 import {
@@ -57,9 +55,7 @@ export default async function ProductDetailPage({
 
   return (
     <div className="min-h-screen bg-white">
-      <TopHeader />
-      <MainHeader />
-      <CategoryNavbar />
+      <SiteHeader />
       <main>
         <ProductDetailView
           product={product}

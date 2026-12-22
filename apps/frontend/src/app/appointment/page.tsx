@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import TopHeader from "../(landing)/_components/TopHeader";
-import MainHeader from "../(landing)/_components/MainHeader";
-import CategoryNavbar from "../(landing)/_components/CategoryHeader";
+import SiteHeader from "@/components/layout/SiteHeader";
 import Footer from "../(landing)/_components/Footer";
 import AppointmentPageView from "./_components/AppointmentPageView";
 
@@ -14,9 +12,7 @@ export const metadata: Metadata = {
 export default function AppointmentPage() {
   return (
     <div className="min-h-screen bg-[#FDF8FA]">
-      <TopHeader />
-      <MainHeader />
-      <CategoryNavbar />
+      <SiteHeader />
       <main>
         <AppointmentPageView />
       </main>

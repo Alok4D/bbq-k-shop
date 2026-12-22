@@ -2,11 +2,13 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Sparkle,
   GraduationCap,
   ArrowLeftRight,
   ChevronDown,
+  LayoutGrid,
 } from "lucide-react";
 import {
   DROPDOWN_DATA,
@@ -28,9 +30,22 @@ function DropdownChevron({ isOpen }: { isOpen?: boolean }) {
 }
 
 export default function CategoryNavbar() {
+  const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState<DropdownKey | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const mobilePillClass = (href: string, highlighted = false) => {
+    const isActive =
+      href === "/" ? pathname === "/" : pathname?.startsWith(href);
+    if (isActive) {
+      return "my-[6px] inline-flex items-center gap-1.5 rounded-full bg-[#FFE6F2] px-3 py-1.5 text-[12px] font-semibold text-[#FF0080] transition-colors lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[14px] lg:font-normal lg:hover:text-[#FF1E8E]";
+    }
+    if (highlighted) {
+      return "my-[6px] inline-flex items-center gap-1.5 rounded-full bg-[#FF0080]/10 px-3 py-1.5 text-[12px] font-semibold text-[#FF0080] transition-colors hover:bg-[#FFE6F2] lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[14px] lg:font-normal lg:text-[#262626] lg:hover:bg-transparent lg:hover:text-[#FF1E8E]";
+    }
+    return "my-[6px] inline-flex items-center gap-1.5 rounded-full bg-[#FDF2F7] px-3 py-1.5 text-[12px] font-medium text-[#333333] transition-colors hover:bg-[#FFE6F2] hover:text-[#FF0080] lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[14px] lg:font-normal lg:text-[#262626] lg:hover:bg-transparent lg:hover:text-[#FF1E8E]";
+  };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -86,53 +101,42 @@ export default function CategoryNavbar() {
       aria-label="Category navigation"
       className="relative w-full border-y border-[#E5E7EB] bg-white"
     >
-      <div className="mx-auto flex min-h-[48px] max-w-[1440px] items-center gap-3 px-4 sm:min-h-[53px] sm:gap-5 sm:px-6 lg:gap-7 lg:px-12 xl:px-16">
-        {/* Pinned Left Sub Category Pill */}
-        <div
-          className="relative z-10 shrink-0 pr-1 lg:pr-0"
-          onMouseEnter={() => openOnHover("category")}
-          onMouseLeave={scheduleClose}
-        >
-          <button
-            type="button"
-            onClick={() => toggleDropdown("category")}
-            aria-expanded={openDropdown === "category"}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#FF1E8E] px-3.5 py-[6px] text-[13px] font-normal leading-none transition-colors sm:gap-2 sm:px-4 sm:py-[7px] sm:text-[14px] ${
-              openDropdown === "category"
-                ? "bg-[#FF0080] text-white"
-                : "bg-[#FFE6F2] text-[#FF0080] hover:bg-[#FFD6EA] sm:text-[#262626]"
-            }`}
-          >
-            <span>Sub Category</span>
-            <DropdownChevron isOpen={openDropdown === "category"} />
-          </button>
-        </div>
-
-        {/* Subtle Vertical Divider on Mobile */}
-        <span
-          className="h-5 w-[1px] shrink-0 bg-[#E5E7EB] lg:hidden"
-          aria-hidden="true"
-        />
-
-        {/* Scrollable Navigation Links + Right Edge Fade on Mobile/Tablet */}
+      <div className="mx-auto flex min-h-[42px] max-w-[1440px] items-center gap-2 px-2.5 sm:px-6 lg:min-h-[53px] lg:gap-7 lg:px-12 xl:px-16">
+        {/* Mobile + Desktop Horizontal Nav Strip */}
         <div className="relative min-w-0 flex-1">
-          <ul className="flex w-full items-center gap-4 overflow-x-auto py-[8px] pr-6 text-[13px] font-normal whitespace-nowrap text-[#262626] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6 sm:text-[14px] lg:gap-7 lg:overflow-visible lg:pr-0">
+          <ul className="flex w-full items-center gap-1.5 overflow-x-auto pr-6 text-[12px] font-medium whitespace-nowrap text-[#262626] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-7 lg:overflow-visible lg:py-[8px] lg:pr-0 lg:text-[14px] lg:font-normal">
+            {/* Sub Category Pill */}
+            <li
+              className="relative z-10 shrink-0"
+              onMouseEnter={() => openOnHover("category")}
+              onMouseLeave={scheduleClose}
+            >
+              <button
+                type="button"
+                onClick={() => toggleDropdown("category")}
+                aria-expanded={openDropdown === "category"}
+                className={`my-[6px] inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold leading-none transition-colors lg:my-0 lg:gap-2 lg:border-[#FF1E8E] lg:px-4 lg:py-[7px] lg:text-[14px] lg:font-normal ${
+                  openDropdown === "category"
+                    ? "border-[#E00070] bg-[#E00070] text-white lg:border-[#FF1E8E] lg:bg-[#FF0080]"
+                    : "border-[#FF0080] bg-[#FF0080] text-white hover:bg-[#E00070] lg:border-[#FF1E8E] lg:bg-[#FFE6F2] lg:text-[#262626] lg:hover:bg-[#FFD6EA]"
+                }`}
+              >
+                <LayoutGrid className="h-[13px] w-[13px] lg:hidden" strokeWidth={2} />
+                <span>Sub Category</span>
+                <DropdownChevron isOpen={openDropdown === "category"} />
+              </button>
+            </li>
+
             {/* Home */}
             <li className="shrink-0">
-              <Link
-                href="/"
-                className="text-[#FF0080] transition-colors hover:text-[#FF1E8E] sm:text-[#262626]"
-              >
+              <Link href="/" className={mobilePillClass("/")}>
                 Home
               </Link>
             </li>
 
             {/* Products */}
             <li className="shrink-0">
-              <Link
-                href="/products"
-                className="transition-colors hover:text-[#FF1E8E]"
-              >
+              <Link href="/products" className={mobilePillClass("/products")}>
                 Products
               </Link>
             </li>
@@ -147,8 +151,10 @@ export default function CategoryNavbar() {
                 type="button"
                 onClick={() => toggleDropdown("brands")}
                 aria-expanded={openDropdown === "brands"}
-                className={`inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-[#FF1E8E] ${
-                  openDropdown === "brands" ? "text-[#FF0080]" : ""
+                className={`my-[6px] inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[14px] lg:font-normal lg:hover:text-[#FF1E8E] ${
+                  openDropdown === "brands"
+                    ? "bg-[#FFE6F2] text-[#FF0080] lg:text-[#FF0080]"
+                    : "bg-[#FDF2F7] text-[#333333] hover:bg-[#FFE6F2] hover:text-[#FF0080]"
                 }`}
               >
                 <span>Brands</span>
@@ -188,8 +194,10 @@ export default function CategoryNavbar() {
                 type="button"
                 onClick={() => toggleDropdown("skincare")}
                 aria-expanded={openDropdown === "skincare"}
-                className={`inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-[#FF1E8E] ${
-                  openDropdown === "skincare" ? "text-[#FF0080]" : ""
+                className={`my-[6px] inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[14px] lg:font-normal lg:hover:text-[#FF1E8E] ${
+                  openDropdown === "skincare"
+                    ? "bg-[#FFE6F2] text-[#FF0080] lg:text-[#FF0080]"
+                    : "bg-[#FDF2F7] text-[#333333] hover:bg-[#FFE6F2] hover:text-[#FF0080]"
                 }`}
               >
                 <span>Skin Care</span>
@@ -223,10 +231,10 @@ export default function CategoryNavbar() {
             <li className="shrink-0">
               <Link
                 href="/glow-ai"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-[#FF1E8E]"
+                className={mobilePillClass("/glow-ai", true)}
               >
                 <Sparkle
-                  className="h-[14px] w-[14px] fill-current text-[#FF0080] sm:text-current"
+                  className="h-[13px] w-[13px] fill-current text-[#FF0080] lg:h-[14px] lg:w-[14px] lg:text-current"
                   strokeWidth={1.5}
                 />
                 <span>Glow Ai</span>
@@ -237,21 +245,21 @@ export default function CategoryNavbar() {
             <li className="shrink-0">
               <Link
                 href="/skin-school"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-[#FF1E8E]"
+                className={mobilePillClass("/skin-school")}
               >
-                <GraduationCap className="h-[17px] w-[17px]" strokeWidth={1.6} />
+                <GraduationCap
+                  className="h-[15px] w-[15px] lg:h-[17px] lg:w-[17px]"
+                  strokeWidth={1.6}
+                />
                 <span>Skin School</span>
               </Link>
             </li>
 
             {/* Compare */}
             <li className="shrink-0">
-              <Link
-                href="/compare"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-[#FF1E8E]"
-              >
+              <Link href="/compare" className={mobilePillClass("/compare")}>
                 <ArrowLeftRight
-                  className="h-[15px] w-[15px]"
+                  className="h-[13px] w-[13px] lg:h-[15px] lg:w-[15px]"
                   strokeWidth={1.7}
                 />
                 <span>Compare</span>
@@ -260,20 +268,14 @@ export default function CategoryNavbar() {
 
             {/* Combo */}
             <li className="shrink-0">
-              <Link
-                href="/combo"
-                className="transition-colors hover:text-[#FF1E8E]"
-              >
+              <Link href="/combo" className={mobilePillClass("/combo")}>
                 Combo
               </Link>
             </li>
 
             {/* Offers */}
             <li className="shrink-0">
-              <Link
-                href="/offers"
-                className="transition-colors hover:text-[#FF1E8E]"
-              >
+              <Link href="/offers" className={mobilePillClass("/offers")}>
                 Offers
               </Link>
             </li>
@@ -282,7 +284,7 @@ export default function CategoryNavbar() {
             <li className="shrink-0">
               <Link
                 href="/refer-and-earn"
-                className="transition-colors hover:text-[#FF1E8E]"
+                className={mobilePillClass("/refer-and-earn", true)}
               >
                 Refer &amp; Earn
               </Link>
@@ -292,7 +294,7 @@ export default function CategoryNavbar() {
             <li className="shrink-0">
               <Link
                 href="/best-seller"
-                className="transition-colors hover:text-[#FF1E8E]"
+                className={mobilePillClass("/best-seller")}
               >
                 Best Seller
               </Link>
