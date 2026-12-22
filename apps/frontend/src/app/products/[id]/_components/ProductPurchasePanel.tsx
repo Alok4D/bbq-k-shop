@@ -163,37 +163,39 @@ export default function ProductPurchasePanel({
           </Link>
         </div>
 
-        <div className="flex gap-2.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex gap-2.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-3">
           {variants.map((variant) => {
             const active = variant.id === selectedVariant.id;
             return (
               <button
                 key={variant.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setSelectedVariant(variant)}
-                className={`flex shrink-0 items-center gap-2.5 rounded-[10px] border px-2.5 py-2 text-left transition-all ${active
-                    ? "border-[#FF0080] bg-[#FF0080]/5"
-                    : "border-[#333333]/16 bg-white hover:border-[#FF0080]/50"
-                  }`}
+                className={`flex shrink-0 items-center gap-[7px] rounded-[8px] border bg-white px-[9px] py-[6px] text-left transition-all ${
+                  active
+                    ? "border-[#FF0080]/70 ring-1 ring-[#FF0080]/30"
+                    : "border-[#333333]/16 hover:border-[#FF0080]/50"
+                }`}
               >
-                <div className="relative size-[36px] shrink-0 overflow-hidden rounded-[6px] bg-[#F2E5EB]">
+                <div className="relative flex size-[40px] shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-[#F2E5EB]">
                   <Image
                     src={variant.image}
                     alt={variant.name}
-                    fill
-                    sizes="36px"
-                    className="object-contain p-1"
+                    width={30}
+                    height={33}
+                    className="h-[33px] w-[30px] object-contain drop-shadow-[0_9px_16px_rgba(0,0,0,0.25)]"
                   />
                 </div>
-                <div className="min-w-0">
-                  <p className="whitespace-nowrap text-[12px] font-medium text-[#333333]">
+                <div className="flex min-w-0 flex-col items-start gap-[3px]">
+                  <p className="whitespace-nowrap text-[14px] font-normal leading-[1.4] text-[#333333]">
                     {variant.name}
                   </p>
-                  <div className="mt-0.5 flex items-center gap-1.5 text-[11px]">
-                    <span className="font-medium text-[#FF0080]">
+                  <div className="flex items-center gap-[10px]">
+                    <span className="whitespace-nowrap text-[14px] font-medium leading-[1.3] text-[#FF0080]">
                       ৳{variant.price}
                     </span>
-                    <span className="text-[#333333]/50 line-through">
+                    <span className="whitespace-nowrap text-[12px] font-normal leading-[1.3] text-[#333333]/80 line-through decoration-[#5C5C5C]">
                       ৳{variant.originalPrice}
                     </span>
                   </div>
