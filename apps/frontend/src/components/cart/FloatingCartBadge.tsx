@@ -22,26 +22,20 @@ export function FloatingCartBadge({
         {/* Solid Pink Circle over pulse halo */}
         <span className="absolute inset-0 z-10 rounded-full bg-[#FF0080]" />
 
-        {/* Clean Tote / Shopping Bag Icon matching reference */}
+        {/* Handbag Shopping Icon */}
         <svg
-          viewBox="0 0 34 34"
-          fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="relative z-20 size-[24px] text-white md:size-[28px]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="white"
+          strokeWidth="1.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="relative z-20 size-[22px] md:size-[25px]"
           aria-hidden="true"
         >
-          <path
-            d="M11.5 12.5V10.5C11.5 7.46243 13.9624 5 17 5C20.0376 5 22.5 7.46243 22.5 10.5V12.5"
-            stroke="white"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M8.4 12.5H25.6L27.2 26.5H6.8L8.4 12.5Z"
-            stroke="white"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
+          <path d="M2.048 18.566A2 2 0 0 0 4 21h16a2 2 0 0 0 1.952-2.434l-2-9A2 2 0 0 0 18 8H6a2 2 0 0 0-1.952 1.566z" />
+          <path d="M8 11V6a4 4 0 0 1 8 0v5" />
         </svg>
 
         {/* Top-Right Item Count Badge */}
