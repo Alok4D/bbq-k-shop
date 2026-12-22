@@ -2,7 +2,12 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { Sparkle, GraduationCap, ArrowLeftRight } from "lucide-react";
+import {
+  Sparkle,
+  GraduationCap,
+  ArrowLeftRight,
+  ChevronDown,
+} from "lucide-react";
 import {
   DROPDOWN_DATA,
   DROPDOWN_TITLES,
@@ -10,26 +15,22 @@ import {
 } from "./navData";
 import SubCategoryMegaMenu from "./SubCategoryMegaMenu";
 
-function SolidCaret({ isOpen }: { isOpen?: boolean }) {
+function DropdownChevron({ isOpen }: { isOpen?: boolean }) {
   return (
-    <svg
-      width="8"
-      height="5"
-      viewBox="0 0 8 5"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={`transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`}
+    <ChevronDown
+      className={`size-[15px] shrink-0 transition-transform duration-150 ${
+        isOpen ? "rotate-180" : ""
+      }`}
+      strokeWidth={1.4}
       aria-hidden="true"
-    >
-      <path d="M4 5L0.535898 0.5L7.4641 0.5L4 5Z" fill="currentColor" />
-    </svg>
+    />
   );
 }
 
 export default function CategoryNavbar() {
-  
   const [openDropdown, setOpenDropdown] = useState<DropdownKey | null>(null);
   const navRef = useRef<HTMLElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -47,10 +48,35 @@ export default function CategoryNavbar() {
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleEscape);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     };
   }, []);
 
+  const cancelCloseTimer = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const openOnHover = (key: DropdownKey) => {
+    cancelCloseTimer();
+    if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+      setOpenDropdown(key);
+    }
+  };
+
+  const scheduleClose = () => {
+    cancelCloseTimer();
+    if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+      closeTimerRef.current = setTimeout(() => {
+        setOpenDropdown(null);
+      }, 140);
+    }
+  };
+
   const toggleDropdown = (key: DropdownKey) => {
+    cancelCloseTimer();
     setOpenDropdown((prev) => (prev === key ? null : key));
   };
 
@@ -61,8 +87,12 @@ export default function CategoryNavbar() {
       className="relative w-full border-y border-[#E5E7EB] bg-white"
     >
       <div className="mx-auto flex min-h-[48px] max-w-[1440px] items-center gap-3 px-4 sm:min-h-[53px] sm:gap-5 sm:px-6 lg:gap-7 lg:px-12 xl:px-16">
-        {/* Pinned Left Category Pill */}
-        <div className="relative z-10 shrink-0 pr-1 lg:pr-0">
+        {/* Pinned Left Sub Category Pill */}
+        <div
+          className="relative z-10 shrink-0 pr-1 lg:pr-0"
+          onMouseEnter={() => openOnHover("category")}
+          onMouseLeave={scheduleClose}
+        >
           <button
             type="button"
             onClick={() => toggleDropdown("category")}
@@ -73,8 +103,8 @@ export default function CategoryNavbar() {
                 : "bg-[#FFE6F2] text-[#FF0080] hover:bg-[#FFD6EA] sm:text-[#262626]"
             }`}
           >
-            <span>Category</span>
-            <SolidCaret isOpen={openDropdown === "category"} />
+            <span>Sub Category</span>
+            <DropdownChevron isOpen={openDropdown === "category"} />
           </button>
         </div>
 
@@ -108,7 +138,11 @@ export default function CategoryNavbar() {
             </li>
 
             {/* Brands Dropdown */}
-            <li className="relative shrink-0">
+            <li
+              className="relative shrink-0"
+              onMouseEnter={() => openOnHover("brands")}
+              onMouseLeave={scheduleClose}
+            >
               <button
                 type="button"
                 onClick={() => toggleDropdown("brands")}
@@ -118,27 +152,38 @@ export default function CategoryNavbar() {
                 }`}
               >
                 <span>Brands</span>
-                <SolidCaret isOpen={openDropdown === "brands"} />
+                <DropdownChevron isOpen={openDropdown === "brands"} />
               </button>
 
-              {openDropdown === "brands" && (
-                <div className="absolute left-0 top-full z-50 mt-2 hidden w-44 rounded-lg border border-gray-200 bg-white py-1.5 shadow-lg lg:block">
+              <div
+                className={`absolute left-0 top-full z-50 hidden w-44 pt-2 transition-all duration-200 ease-out lg:block ${
+                  openDropdown === "brands"
+                    ? "pointer-events-auto translate-y-0 opacity-100"
+                    : "pointer-events-none -translate-y-1.5 opacity-0"
+                }`}
+              >
+                <div className="rounded-lg border border-gray-200 bg-white py-1.5 shadow-lg">
                   {DROPDOWN_DATA.brands.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
                       onClick={() => setOpenDropdown(null)}
+                      tabIndex={openDropdown === "brands" ? 0 : -1}
                       className="block px-4 py-2 text-[14px] text-[#262626] hover:bg-[#FFE6F2]/60 hover:text-[#FF1E8E]"
                     >
                       {item.label}
                     </Link>
                   ))}
                 </div>
-              )}
+              </div>
             </li>
 
             {/* Skin Care Dropdown */}
-            <li className="relative shrink-0">
+            <li
+              className="relative shrink-0"
+              onMouseEnter={() => openOnHover("skincare")}
+              onMouseLeave={scheduleClose}
+            >
               <button
                 type="button"
                 onClick={() => toggleDropdown("skincare")}
@@ -148,23 +193,30 @@ export default function CategoryNavbar() {
                 }`}
               >
                 <span>Skin Care</span>
-                <SolidCaret isOpen={openDropdown === "skincare"} />
+                <DropdownChevron isOpen={openDropdown === "skincare"} />
               </button>
 
-              {openDropdown === "skincare" && (
-                <div className="absolute left-0 top-full z-50 mt-2 hidden w-48 rounded-lg border border-gray-200 bg-white py-1.5 shadow-lg lg:block">
+              <div
+                className={`absolute left-0 top-full z-50 hidden w-48 pt-2 transition-all duration-200 ease-out lg:block ${
+                  openDropdown === "skincare"
+                    ? "pointer-events-auto translate-y-0 opacity-100"
+                    : "pointer-events-none -translate-y-1.5 opacity-0"
+                }`}
+              >
+                <div className="rounded-lg border border-gray-200 bg-white py-1.5 shadow-lg">
                   {DROPDOWN_DATA.skincare.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
                       onClick={() => setOpenDropdown(null)}
+                      tabIndex={openDropdown === "skincare" ? 0 : -1}
                       className="block px-4 py-2 text-[14px] text-[#262626] hover:bg-[#FFE6F2]/60 hover:text-[#FF1E8E]"
                     >
                       {item.label}
                     </Link>
                   ))}
                 </div>
-              )}
+              </div>
             </li>
 
             {/* Glow Ai */}
@@ -256,9 +308,12 @@ export default function CategoryNavbar() {
       </div>
 
       {/* Category / SubCategory Mega Menu matching Figma 476:1465 */}
-      {openDropdown === "category" && (
-        <SubCategoryMegaMenu onSelect={() => setOpenDropdown(null)} />
-      )}
+      <SubCategoryMegaMenu
+        isOpen={openDropdown === "category"}
+        onSelect={() => setOpenDropdown(null)}
+        onMouseEnter={cancelCloseTimer}
+        onMouseLeave={scheduleClose}
+      />
 
       {/* Unclipped Mobile/Tablet Floating Dropdown Panel (Brands / Skin Care) */}
       {openDropdown && openDropdown !== "category" && (
