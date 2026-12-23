@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -63,37 +66,93 @@ export default function TopCategories({
   categories = DEFAULT_CATEGORIES,
   viewAllHref = "/categories",
 }: TopCategoriesProps) {
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const loopedCategories = [...categories, ...categories];
+
+  useEffect(() => {
+    if (paused || categories.length === 0) return;
+
+    const timer = setInterval(() => {
+      const container = sliderRef.current;
+      if (!container) return;
+
+      const firstCard = container.firstElementChild as HTMLElement | null;
+      if (!firstCard) return;
+
+      const styles = window.getComputedStyle(container);
+      const gap = parseFloat(styles.columnGap || styles.gap || "10") || 10;
+      const step = firstCard.offsetWidth + gap;
+      const halfWidth = container.scrollWidth / 2;
+
+      if (container.scrollLeft + step >= halfWidth - 4) {
+        container.scrollTo({ left: 0, behavior: "auto" });
+        setActiveIndex(0);
+        requestAnimationFrame(() => {
+          container.scrollBy({ left: step, behavior: "smooth" });
+          setActiveIndex(1 % categories.length);
+        });
+      } else {
+        container.scrollBy({ left: step, behavior: "smooth" });
+        setActiveIndex((prev) => (prev + 1) % categories.length);
+      }
+    }, 2800);
+
+    return () => clearInterval(timer);
+  }, [paused, categories.length]);
+
+  const handleSlideTo = (index: number) => {
+    const container = sliderRef.current;
+    if (!container) return;
+    const firstCard = container.firstElementChild as HTMLElement | null;
+    if (!firstCard) return;
+
+    const styles = window.getComputedStyle(container);
+    const gap = parseFloat(styles.columnGap || styles.gap || "10") || 10;
+    const step = firstCard.offsetWidth + gap;
+    container.scrollTo({ left: index * step, behavior: "smooth" });
+    setActiveIndex(index);
+  };
+
   return (
     <section className="w-full bg-white py-6 sm:py-10">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
         {/* Header Row */}
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-[20px] sm:text-[32px] lg:text-[40px] font-medium leading-[1.3] sm:leading-normal tracking-normal text-[#333333]">
+            <h2 className="text-[20px] font-medium leading-[1.3] tracking-normal text-[#333333] sm:text-[32px] sm:leading-normal lg:text-[40px]">
               Top <span className="font-medium text-[#FF0080]">Categories</span>
             </h2>
-            {/* <p className="hidden sm:block mt-1 sm:mt-2 text-[12px] sm:text-[18px] font-normal leading-[1.35] sm:leading-none tracking-normal text-[#333333]">
-              Shop by category everything your skin, hair and body needs
-            </p> */}
           </div>
 
           <Link
             href={viewAllHref}
-            className="inline-flex shrink-0 items-center gap-[6px] rounded-[50px] border border-[#FF0080] bg-[#FF0080]/16 px-[16px] py-[8px] sm:px-[24px] sm:py-[12px] text-[14px] sm:text-[16px] font-medium leading-none text-[#FF0080] transition-colors hover:bg-[#FF0080]/25"
+            className="inline-flex shrink-0 items-center gap-[6px] rounded-[50px] border border-[#FF0080] bg-[#FF0080]/16 px-[16px] py-[8px] text-[14px] font-medium leading-none text-[#FF0080] transition-colors hover:bg-[#FF0080]/25 sm:px-[24px] sm:py-[12px] sm:text-[16px]"
           >
             <span>View all</span>
             <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2} />
           </Link>
         </div>
 
-        {/* Mobile & Tablet Auto-Sliding Marquee: 3 Cards Clearly Visible on Mobile */}
-        <div className="mt-4 w-full overflow-hidden pb-2 [container-type:inline-size] sm:mt-7 lg:hidden">
-          <div className="animate-marquee-slide flex w-max gap-[10px] pr-[10px] sm:gap-[20px] sm:pr-[20px]">
-            {[...categories, ...categories].map((category, idx) => (
+        {/* Mobile & Tablet Stepped Horizontal Auto-Slider (3 cards visible cleanly on mobile) */}
+        <div
+          className="mt-4 lg:hidden sm:mt-7"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onTouchStart={() => setPaused(true)}
+          onTouchEnd={() => setPaused(false)}
+        >
+          <div
+            ref={sliderRef}
+            className="flex gap-[10px] overflow-x-auto pb-2 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-[20px]"
+          >
+            {loopedCategories.map((category, idx) => (
               <Link
                 key={`${category.id}-slide-${idx}`}
                 href={category.href}
-                className="group flex w-[calc((100cqw-20px)/3)] shrink-0 flex-col items-center rounded-t-[200px] rounded-b-[8px] bg-[#F2E5EB] p-[8px] pb-3 transition-all duration-200 hover:-translate-y-1 hover:bg-[#ECD9E3] hover:shadow-sm sm:w-[155px] sm:p-[12px] sm:pb-[16px]"
+                className="group flex w-[calc((100%-20px)/3)] shrink-0 snap-start flex-col items-center rounded-t-[200px] rounded-b-[8px] bg-[#F2E5EB] p-[8px] pb-3 transition-all duration-200 hover:-translate-y-1 hover:bg-[#ECD9E3] hover:shadow-sm sm:w-[calc((100%-60px)/4)] sm:p-[12px] sm:pb-[16px]"
               >
                 {/* Circular Thumbnail */}
                 <div className="relative aspect-square w-full overflow-hidden rounded-full border-[1.5px] border-[#FFB3DB] bg-[#F2D5E4]">
@@ -101,7 +160,7 @@ export default function TopCategories({
                     src={category.image}
                     alt={category.name}
                     fill
-                    sizes="(max-width: 640px) 30vw, 155px"
+                    sizes="(max-width: 640px) 30vw, 24vw"
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
@@ -115,6 +174,24 @@ export default function TopCategories({
                 </span>
               </Link>
             ))}
+          </div>
+
+          {/* Slider Dot Indicators */}
+          <div className="mt-2.5 flex items-center justify-center gap-1.5">
+            {categories.map((cat, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <button
+                  key={`${cat.id}-dot-${idx}`}
+                  type="button"
+                  onClick={() => handleSlideTo(idx)}
+                  aria-label={`Show category slide ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    active ? "w-5 bg-[#FF0080]" : "w-1.5 bg-[#FF0080]/25"
+                  }`}
+                />
+              );
+            })}
           </div>
         </div>
 
