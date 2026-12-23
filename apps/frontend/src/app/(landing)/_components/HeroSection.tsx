@@ -210,35 +210,37 @@ export default function HeroSection({
             </div>
           </div>
 
-          {/* Right Stacked Banners (Aligned with page padding & auto-sliding on mobile with 2nd card peeking) */}
-          <div
-            ref={bottomSliderRef}
-            onMouseEnter={() => setBottomPaused(true)}
-            onMouseLeave={() => setBottomPaused(false)}
-            onTouchStart={() => setBottomPaused(true)}
-            onTouchEnd={() => setBottomPaused(false)}
-            className="flex flex-row gap-3 overflow-x-auto px-4 scroll-pl-4 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:px-0 sm:scroll-pl-0 lg:col-span-5 lg:flex-col lg:gap-5 lg:overflow-visible"
-          >
-            {loopedRightBanners.map((banner, idx) => (
-              <Link
-                key={`${banner.id}-${idx}`}
-                href={banner.href}
-                className={`relative flex h-[125px] w-[68%] shrink-0 snap-start items-start overflow-hidden rounded-[8px] bg-gradient-to-br p-4 transition-transform duration-200 hover:scale-[1.01] min-[400px]:h-[135px] sm:h-auto sm:min-h-[215px] sm:w-[360px] sm:rounded-[20px] sm:p-6 lg:w-full lg:flex-1 ${
-                  banner.bgClass
-                } ${idx >= 2 ? "lg:hidden" : ""}`}
-              >
-                <Image
-                  src={banner.src}
-                  alt={banner.alt}
-                  fill
-                  sizes="(max-width: 1024px) 68vw, 40vw"
-                  className="object-cover object-right"
-                />
-                <div
-                  className={`pointer-events-none absolute inset-0 bg-gradient-to-r ${banner.overlayClass} to-transparent sm:via-transparent`}
-                />
-              </Link>
-            ))}
+          {/* Right Stacked Banners (Wrapped in px-4 on mobile so overflow clips cleanly at 16px margin like TopCategories) */}
+          <div className="px-4 sm:px-0 lg:col-span-5">
+            <div
+              ref={bottomSliderRef}
+              onMouseEnter={() => setBottomPaused(true)}
+              onMouseLeave={() => setBottomPaused(false)}
+              onTouchStart={() => setBottomPaused(true)}
+              onTouchEnd={() => setBottomPaused(false)}
+              className="flex flex-row gap-3 overflow-x-auto snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:gap-5 lg:overflow-visible"
+            >
+              {loopedRightBanners.map((banner, idx) => (
+                <Link
+                  key={`${banner.id}-${idx}`}
+                  href={banner.href}
+                  className={`relative flex h-[125px] w-[68%] shrink-0 snap-start items-start overflow-hidden rounded-[8px] bg-gradient-to-br p-4 transition-transform duration-200 hover:scale-[1.01] min-[400px]:h-[135px] sm:h-auto sm:min-h-[215px] sm:w-[360px] sm:rounded-[20px] sm:p-6 lg:w-full lg:flex-1 ${
+                    banner.bgClass
+                  } ${idx >= 2 ? "lg:hidden" : ""}`}
+                >
+                  <Image
+                    src={banner.src}
+                    alt={banner.alt}
+                    fill
+                    sizes="(max-width: 1024px) 68vw, 40vw"
+                    className="object-cover object-right"
+                  />
+                  <div
+                    className={`pointer-events-none absolute inset-0 bg-gradient-to-r ${banner.overlayClass} to-transparent sm:via-transparent`}
+                  />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </div>
