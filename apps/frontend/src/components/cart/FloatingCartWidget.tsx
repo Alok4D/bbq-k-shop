@@ -109,7 +109,7 @@ export default function FloatingCartWidget() {
 
       {/* Bottom-Right Pill Toast matching Elegance */}
       <div
-        className={`pointer-events-none fixed bottom-5 right-5 z-[60] flex max-w-[330px] items-center gap-2 rounded-[140px] bg-[#290D1A] px-5 py-3 text-[13.5px] font-medium text-white shadow-[0_9px_16px_rgba(0,0,0,0.28)] transition-all duration-300 ${
+        className={`pointer-events-none fixed bottom-[76px] right-4 z-[60] flex max-w-[330px] items-center gap-2 rounded-[140px] bg-[#290D1A] px-5 py-3 text-[13.5px] font-medium text-white shadow-[0_9px_16px_rgba(0,0,0,0.28)] transition-all duration-300 md:bottom-5 md:right-5 ${
           toastMessage
             ? "translate-y-0 opacity-100"
             : "translate-y-full opacity-0"

@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { Provider } from "react-redux";
 import { makeStore, type AppStore } from "@/store";
 import FloatingCartWidget from "@/components/cart/FloatingCartWidget";
+import MobileBottomNav from "@/components/layout/MobileBottomNav";
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const storeRef = useRef<AppStore | undefined>(undefined);
@@ -15,6 +16,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     <Provider store={storeRef.current}>
       {children}
       <FloatingCartWidget />
+      <MobileBottomNav />
     </Provider>
   );
 }

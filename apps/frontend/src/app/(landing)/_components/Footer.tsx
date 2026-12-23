@@ -314,7 +314,7 @@ export default function Footer() {
       </div>
 
       {/* Full-Width Bottom Decorative Pattern Strip matching Figma 802:3100 */}
-      <div className="grid w-full grid-cols-1 overflow-hidden sm:grid-cols-2">
+      <div className="grid w-full grid-cols-1 overflow-hidden pb-[66px] sm:grid-cols-2 md:pb-0">
         <div className="relative aspect-[820/145] w-full">
           <Image
             src="/images/footer/payment-banner-1.png"
