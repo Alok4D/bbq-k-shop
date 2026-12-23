@@ -166,23 +166,23 @@ export default function HeroSection({
               ))}
             </div>
 
-            {/* Prev / Next Controls (Visible on Hover on Desktop) */}
+            {/* Prev / Next Controls (Clean large thin arrows flush near outer edges on banner hover) */}
             <button
               type="button"
               onClick={goToPrev}
               aria-label="Previous slide"
-              className="absolute top-1/2 left-3 z-10 hidden size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-[#292129] shadow-md backdrop-blur-xs transition-all duration-200 hover:bg-white hover:text-[#FF0080] lg:flex lg:opacity-0 lg:group-hover:opacity-100"
+              className="absolute top-1/2 left-0 z-10 hidden -translate-y-1/2 cursor-pointer items-center justify-center p-0 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] transition-all duration-200 hover:scale-110 hover:text-[#FF0080] focus-visible:opacity-100 sm:left-0.5 lg:flex lg:opacity-0 lg:group-hover:opacity-100"
             >
-              <ChevronLeft className="size-5" strokeWidth={2} />
+              <ChevronLeft className="size-10 sm:size-11" strokeWidth={1} />
             </button>
 
             <button
               type="button"
               onClick={goToNext}
               aria-label="Next slide"
-              className="absolute top-1/2 right-3 z-10 hidden size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-[#292129] shadow-md backdrop-blur-xs transition-all duration-200 hover:bg-white hover:text-[#FF0080] lg:flex lg:opacity-0 lg:group-hover:opacity-100"
+              className="absolute top-1/2 right-0 z-10 hidden -translate-y-1/2 cursor-pointer items-center justify-center p-0 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] transition-all duration-200 hover:scale-110 hover:text-[#FF0080] focus-visible:opacity-100 sm:right-0.5 lg:flex lg:opacity-0 lg:group-hover:opacity-100"
             >
-              <ChevronRight className="size-5" strokeWidth={2} />
+              <ChevronRight className="size-10 sm:size-11" strokeWidth={1} />
             </button>
 
             {/* Pagination Dots */}
