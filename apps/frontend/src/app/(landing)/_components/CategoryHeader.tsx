@@ -16,6 +16,9 @@ import {
   type DropdownKey,
 } from "./navData";
 import SubCategoryMegaMenu from "./SubCategoryMegaMenu";
+import CategoryMegaMenu from "./CategoryMegaMenu";
+
+type NavDropdownKey = DropdownKey | "main-category";
 
 function DropdownChevron({ isOpen }: { isOpen?: boolean }) {
   return (
@@ -31,7 +34,7 @@ function DropdownChevron({ isOpen }: { isOpen?: boolean }) {
 
 export default function CategoryNavbar() {
   const pathname = usePathname();
-  const [openDropdown, setOpenDropdown] = useState<DropdownKey | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<NavDropdownKey | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -74,7 +77,7 @@ export default function CategoryNavbar() {
     }
   };
 
-  const openOnHover = (key: DropdownKey) => {
+  const openOnHover = (key: NavDropdownKey) => {
     cancelCloseTimer();
     if (typeof window !== "undefined" && window.innerWidth >= 1024) {
       setOpenDropdown(key);
@@ -90,7 +93,7 @@ export default function CategoryNavbar() {
     }
   };
 
-  const toggleDropdown = (key: DropdownKey) => {
+  const toggleDropdown = (key: NavDropdownKey) => {
     cancelCloseTimer();
     setOpenDropdown((prev) => (prev === key ? null : key));
   };
@@ -101,10 +104,10 @@ export default function CategoryNavbar() {
       aria-label="Category navigation"
       className="relative w-full border-y border-[#E5E7EB] bg-white"
     >
-      <div className="mx-auto flex min-h-[42px] max-w-[1440px] items-center gap-2 px-2.5 sm:px-6 lg:min-h-[53px] lg:gap-7 lg:px-12 xl:px-16">
+      <div className="mx-auto flex min-h-[42px] max-w-[1440px] items-center gap-2 px-2.5 sm:px-6 lg:min-h-[53px] lg:gap-5 lg:px-12 xl:px-16">
         {/* Mobile + Desktop Horizontal Nav Strip */}
         <div className="relative min-w-0 flex-1">
-          <ul className="flex w-full items-center gap-1.5 overflow-x-auto pr-6 text-[12px] font-medium whitespace-nowrap text-[#262626] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-7 lg:overflow-visible lg:py-[8px] lg:pr-0 lg:text-[14px] lg:font-normal">
+          <ul className="flex w-full items-center gap-1.5 overflow-x-auto pr-6 text-[12px] font-medium whitespace-nowrap text-[#262626] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-4 lg:overflow-visible lg:py-[8px] lg:pr-0 lg:text-[14px] lg:font-normal xl:gap-6">
             {/* Sub Category Pill */}
             <li
               className="relative z-10 shrink-0"
@@ -124,6 +127,28 @@ export default function CategoryNavbar() {
                 <LayoutGrid className="h-[13px] w-[13px] lg:hidden" strokeWidth={2} />
                 <span>Sub Category</span>
                 <DropdownChevron isOpen={openDropdown === "category"} />
+              </button>
+            </li>
+
+            {/* Category Pill with Circular Category Mega Menu */}
+            <li
+              className="relative z-10 shrink-0"
+              onMouseEnter={() => openOnHover("main-category")}
+              onMouseLeave={scheduleClose}
+            >
+              <button
+                type="button"
+                onClick={() => toggleDropdown("main-category")}
+                aria-expanded={openDropdown === "main-category"}
+                className={`my-[6px] inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold leading-none transition-colors lg:my-0 lg:gap-2 lg:border-[#FF1E8E] lg:px-4 lg:py-[7px] lg:text-[14px] lg:font-normal ${
+                  openDropdown === "main-category"
+                    ? "border-[#E00070] bg-[#E00070] text-white lg:border-[#FF1E8E] lg:bg-[#FF0080]"
+                    : "border-[#FF1E8E]/55 bg-[#FFE6F2] text-[#FF0080] hover:bg-[#FFD6EA] lg:border-[#FF1E8E] lg:text-[#262626]"
+                }`}
+              >
+                <LayoutGrid className="h-[13px] w-[13px] shrink-0" strokeWidth={1.9} />
+                <span>Category</span>
+                <DropdownChevron isOpen={openDropdown === "main-category"} />
               </button>
             </li>
 
@@ -309,7 +334,7 @@ export default function CategoryNavbar() {
         </div>
       </div>
 
-      {/* Category / SubCategory Mega Menu matching Figma 476:1465 */}
+      {/* SubCategory Mega Menu matching Figma 476:1465 */}
       <SubCategoryMegaMenu
         isOpen={openDropdown === "category"}
         onSelect={() => setOpenDropdown(null)}
@@ -317,8 +342,18 @@ export default function CategoryNavbar() {
         onMouseLeave={scheduleClose}
       />
 
+      {/* Category Mega Menu with circular category thumbnails */}
+      <CategoryMegaMenu
+        isOpen={openDropdown === "main-category"}
+        onSelect={() => setOpenDropdown(null)}
+        onMouseEnter={cancelCloseTimer}
+        onMouseLeave={scheduleClose}
+      />
+
       {/* Unclipped Mobile/Tablet Floating Dropdown Panel (Brands / Skin Care) */}
-      {openDropdown && openDropdown !== "category" && (
+      {openDropdown &&
+        openDropdown !== "category" &&
+        openDropdown !== "main-category" && (
         <div className="absolute inset-x-4 top-full z-50 mt-1.5 rounded-xl border border-[#FF0080]/20 bg-white p-3 shadow-lg sm:inset-x-6 lg:hidden">
           <p className="mb-2 px-1 text-[11.5px] font-medium uppercase tracking-wider text-[#FF0080]">
             {DROPDOWN_TITLES[openDropdown]}
