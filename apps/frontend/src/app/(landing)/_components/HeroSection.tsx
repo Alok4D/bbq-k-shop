@@ -13,50 +13,48 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({
-  mainBannerImg = "/images/banner-img/left-banner.png",
-  sunscreenBannerImg = "/images/banner-img/right-top-banner.png",
-  serumBannerImg = "/images/banner-img/right-buttom-banner.png",
+  mainBannerImg = "/images/banner-img/Gemini_Generated_Image_76d5c75f5b3448c0.jpeg",
+  sunscreenBannerImg = "/images/banner-img/rightsite-top-banner-1.jpeg",
+  serumBannerImg = "/images/banner-img/rightsite-buttom-banner-2.jpeg",
 }: HeroSectionProps) {
   const slides = [
     {
-      id: "k-beauty-essentials",
+      id: "winter-glow-1",
       src: mainBannerImg,
-      alt: "Authentic K-Beauty Skincare Products",
-      href: "/products",
-      bgClass: "from-[#FCD6E8] via-[#F9B8D8] to-[#D9388A]",
+      alt: "Winter Glow Festival — New Year, New Glow Upto 55% OFF",
+      href: "/offers",
+      bgClass: "from-[#17304C] via-[#1E3B5C] to-[#12263D]",
     },
     {
-      id: "sunscreen-hydration",
-      src: sunscreenBannerImg,
-      alt: "Korean Hydrating Cleansers & Sunscreens",
-      href: "/category/sunscreens",
-      bgClass: "from-[#89C2E8] via-[#C9E3F5] to-[#F3F8FC]",
+      id: "winter-glow-2",
+      src: "/images/banner-img/left-big-banner-2.jpeg",
+      alt: "Winter Glow Festival — Up to 55% OFF Shop Now",
+      href: "/offers",
+      bgClass: "from-[#A9D6F7] via-[#CAE7FC] to-[#E6F4FE]",
     },
     {
-      id: "serum-glow",
-      src: serumBannerImg,
-      alt: "Brightening & Barrier Repair Serums",
-      href: "/category/serums",
-      bgClass: "from-[#F7D7CE] via-[#F2C3B5] to-[#D99B87]",
+      id: "winter-glow-3",
+      src: "/images/banner-img/Gemini_Generated_Image_238a89192726019f.jpeg",
+      alt: "Winter Glow Festival — Upto 55% OFF Holiday Deals",
+      href: "/offers",
+      bgClass: "from-[#7B1FA2] via-[#9C27B0] to-[#BA68C8]",
     },
   ];
 
   const rightBanners = [
     {
-      id: "sunscreen-card",
+      id: "right-promo-1",
       src: sunscreenBannerImg,
-      alt: "Sunscreen Essentials",
-      href: "/category/sunscreens",
-      bgClass: "from-[#89C2E8] via-[#C9E3F5] to-[#F3F8FC]",
-      overlayClass: "from-[#A5D1EE]/80 via-[#C9E3F5]/35",
+      alt: "Winter Glow Festival — Up to 55% OFF",
+      href: "/offers",
+      bgClass: "from-[#A9D6F7] via-[#CAE7FC] to-[#E6F4FE]",
     },
     {
-      id: "serum-card",
+      id: "right-promo-2",
       src: serumBannerImg,
-      alt: "New Serum Arrivals",
-      href: "/category/serums",
-      bgClass: "from-[#F7D7CE] via-[#F2C3B5] to-[#D99B87]",
-      overlayClass: "from-[#F6DDD6]/85 via-[#F6DDD6]/35",
+      alt: "Winter Glow Festival — New Year, New Glow",
+      href: "/combo",
+      bgClass: "from-[#7B1FA2] via-[#9C27B0] to-[#BA68C8]",
     },
   ];
 
@@ -135,9 +133,9 @@ export default function HeroSection({
     <section className="w-full bg-white pb-3 pt-0 sm:py-5">
       <div className="mx-auto max-w-[1440px] px-0 sm:px-6 lg:px-12 xl:px-16">
         <div className="grid grid-cols-1 gap-3 sm:gap-5 lg:grid-cols-12">
-          {/* Left Main Auto-Sliding Hero Carousel (Edge-to-edge & taller on mobile) */}
+          {/* Left Main Auto-Sliding Hero Carousel */}
           <div
-            className="group relative min-h-[230px] overflow-hidden rounded-none bg-[#FCE1EE] min-[400px]:min-h-[250px] sm:min-h-[380px] sm:rounded-[20px] lg:col-span-7 lg:min-h-[470px]"
+            className="group relative min-h-[230px] overflow-hidden rounded-none bg-[#17304C] min-[400px]:min-h-[250px] sm:min-h-[380px] sm:rounded-[20px] lg:col-span-7 lg:min-h-[470px]"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             onTouchStart={handleTouchStart}
@@ -162,9 +160,8 @@ export default function HeroSection({
                     fill
                     priority={index === 0}
                     sizes="(max-width: 1024px) 100vw, 60vw"
-                    className="object-cover object-[75%_bottom] sm:object-right-bottom"
+                    className="object-cover object-center"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FCE1EE]/60 via-transparent to-transparent sm:via-transparent" />
                 </Link>
               ))}
             </div>
@@ -189,7 +186,7 @@ export default function HeroSection({
             </button>
 
             {/* Pagination Dots */}
-            <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/15 px-2.5 py-1 backdrop-blur-[2px] sm:bottom-4 sm:gap-2 sm:px-3 sm:py-1.5">
+            <div className="absolute bottom-2.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/25 px-2.5 py-1 backdrop-blur-[2px] sm:bottom-4 sm:gap-2 sm:px-3 sm:py-1.5">
               {slides.map((slide, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -210,7 +207,7 @@ export default function HeroSection({
             </div>
           </div>
 
-          {/* Right Stacked Banners (Wrapped in px-4 on mobile; exact original lg:col-span-5 full-height stack on desktop) */}
+          {/* Right Stacked Banners */}
           <div className="px-4 sm:px-0 lg:col-span-5 lg:h-full">
             <div
               ref={bottomSliderRef}
@@ -224,7 +221,7 @@ export default function HeroSection({
                 <Link
                   key={`${banner.id}-${idx}`}
                   href={banner.href}
-                  className={`relative flex h-[125px] w-[68%] shrink-0 snap-start items-start overflow-hidden rounded-[8px] bg-gradient-to-br p-4 transition-transform duration-200 hover:scale-[1.01] min-[400px]:h-[135px] sm:h-auto sm:min-h-[215px] sm:w-[360px] sm:rounded-[20px] sm:p-6 lg:min-h-0 lg:w-full lg:flex-1 ${
+                  className={`relative flex h-[125px] w-[68%] shrink-0 snap-start items-start overflow-hidden rounded-[8px] bg-gradient-to-br transition-transform duration-200 hover:scale-[1.01] min-[400px]:h-[135px] sm:h-auto sm:min-h-[215px] sm:w-[360px] sm:rounded-[20px] lg:min-h-0 lg:w-full lg:flex-1 ${
                     banner.bgClass
                   } ${idx >= 2 ? "lg:hidden" : ""}`}
                 >
@@ -233,10 +230,7 @@ export default function HeroSection({
                     alt={banner.alt}
                     fill
                     sizes="(max-width: 1024px) 68vw, 40vw"
-                    className="object-cover object-right"
-                  />
-                  <div
-                    className={`pointer-events-none absolute inset-0 bg-gradient-to-r ${banner.overlayClass} to-transparent sm:via-transparent`}
+                    className="object-cover object-center"
                   />
                 </Link>
               ))}

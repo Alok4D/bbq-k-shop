@@ -10,8 +10,8 @@ export default function ConsultExpert({
 }: ConsultExpertProps) {
   return (
     <section className="w-full bg-white py-4 sm:py-8 lg:py-10">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
-        <div className="relative overflow-hidden rounded-[16px] bg-white lg:min-h-[340px] lg:bg-[#f9e2e2]">
+      <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-12 xl:px-16">
+        <div className="relative overflow-hidden rounded-2xl bg-white lg:min-h-85 lg:bg-[#f9e2e2]">
           {/* Background Wave Texture */}
           <Image
             src="/images/consult-expert/consult-bg.png"
