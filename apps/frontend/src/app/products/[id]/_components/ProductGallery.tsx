@@ -210,56 +210,29 @@ export default function ProductGallery({
         </div>
       </div>
 
-      {/* Thumbnail Carousel Strip with Prev / Next Controls */}
-      <div className="relative flex items-center">
-        {thumbCount > 1 && (
-          <button
-            type="button"
-            onClick={goPrev}
-            aria-label="Previous thumbnail"
-            className="hidden size-[30px] shrink-0 cursor-pointer items-center justify-center text-[#333333] transition-colors hover:text-[#FF0080] sm:flex"
-          >
-            <ChevronLeft className="size-4.5" strokeWidth={1.6} />
-          </button>
-        )}
-
-        <div className="grid flex-1 grid-cols-3 gap-3 sm:gap-4">
-          {galleryImages.slice(0, 3).map((imgSrc, idx) => {
-            const isActive = idx === selectedIndex;
-            return (
-              <button
-                key={`${imgSrc}-${idx}`}
-                type="button"
-                onClick={() => setSelectedIndex(idx)}
-                aria-label={`View product image ${idx + 1}`}
-                className={`relative flex aspect-[1.2/1] cursor-pointer items-center justify-center overflow-hidden rounded-[12px] border transition-all ${imageBgClass} ${
-                  isActive
-                    ? "border-[#FF0080] opacity-100 ring-2 ring-[#FF0080]/20"
-                    : "border-transparent opacity-75 hover:border-[#FF0080]/50 hover:opacity-100"
-                }`}
-              >
-                <Image
-                  src={imgSrc}
-                  alt={`${title} thumbnail ${idx + 1}`}
-                  fill
-                  sizes="(max-width: 1024px) 33vw, 180px"
-                  className="object-contain p-2.5 sm:p-3.5"
-                />
-              </button>
-            );
-          })}
-        </div>
-
-        {thumbCount > 1 && (
-          <button
-            type="button"
-            onClick={goNext}
-            aria-label="Next thumbnail"
-            className="hidden size-[30px] shrink-0 cursor-pointer items-center justify-center text-[#333333] transition-colors hover:text-[#FF0080] sm:flex"
-          >
-            <ChevronRight className="size-4.5" strokeWidth={1.6} />
-          </button>
-        )}
+      {/* Thumbnail Strip */}
+      <div className="grid grid-cols-3 gap-3 sm:gap-4">
+        {galleryImages.slice(0, 3).map((imgSrc, idx) => {
+          const isActive = idx === selectedIndex;
+          return (
+            <button
+              key={`${imgSrc}-${idx}`}
+              type="button"
+              onClick={() => setSelectedIndex(idx)}
+              aria-label={`View product image ${idx + 1}`}
+              aria-current={isActive ? "true" : undefined}
+              className={`relative flex aspect-[1.2/1] cursor-pointer items-center justify-center overflow-hidden rounded-[12px] ${imageBgClass}`}
+            >
+              <Image
+                src={imgSrc}
+                alt={`${title} thumbnail ${idx + 1}`}
+                fill
+                sizes="(max-width: 1024px) 33vw, 180px"
+                className="object-contain p-2.5 sm:p-3.5"
+              />
+            </button>
+          );
+        })}
       </div>
 
       {/* Fullscreen Lightbox Modal with 1:1 Click-to-Zoom & Thumbnail Sidebar */}
