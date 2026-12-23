@@ -41,10 +41,32 @@ export default function HeroSection({
     },
   ];
 
+  const rightBanners = [
+    {
+      id: "sunscreen-card",
+      src: sunscreenBannerImg,
+      alt: "Sunscreen Essentials",
+      href: "/category/sunscreens",
+      bgClass: "from-[#89C2E8] via-[#C9E3F5] to-[#F3F8FC]",
+      overlayClass: "from-[#A5D1EE]/80 via-[#C9E3F5]/35",
+    },
+    {
+      id: "serum-card",
+      src: serumBannerImg,
+      alt: "New Serum Arrivals",
+      href: "/category/serums",
+      bgClass: "from-[#F7D7CE] via-[#F2C3B5] to-[#D99B87]",
+      overlayClass: "from-[#F6DDD6]/85 via-[#F6DDD6]/35",
+    },
+  ];
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [bottomPaused, setBottomPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
+  const bottomSliderRef = useRef<HTMLDivElement>(null);
 
+  // Main left banner auto-slide
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
@@ -52,6 +74,34 @@ export default function HeroSection({
     }, 4500);
     return () => clearInterval(timer);
   }, [isPaused, slides.length]);
+
+  // Mobile/Tablet bottom cards smooth auto-slide (< lg)
+  useEffect(() => {
+    if (bottomPaused) return;
+    const timer = setInterval(() => {
+      if (typeof window === "undefined" || window.innerWidth >= 1024) return;
+      const container = bottomSliderRef.current;
+      if (!container) return;
+      const firstCard = container.firstElementChild as HTMLElement | null;
+      if (!firstCard) return;
+
+      const styles = window.getComputedStyle(container);
+      const gap = parseFloat(styles.columnGap || styles.gap || "12") || 12;
+      const step = firstCard.offsetWidth + gap;
+      const halfWidth = container.scrollWidth / 2;
+
+      if (container.scrollLeft + step >= halfWidth - 4) {
+        container.scrollTo({ left: 0, behavior: "auto" });
+        requestAnimationFrame(() => {
+          container.scrollBy({ left: step, behavior: "smooth" });
+        });
+      } else {
+        container.scrollBy({ left: step, behavior: "smooth" });
+      }
+    }, 3400);
+
+    return () => clearInterval(timer);
+  }, [bottomPaused]);
 
   const goToPrev = () => {
     setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
@@ -79,13 +129,15 @@ export default function HeroSection({
     }
   };
 
+  const loopedRightBanners = [...rightBanners, ...rightBanners];
+
   return (
     <section className="w-full bg-white py-3 sm:py-5">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
-        <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
-          {/* Left Main Auto-Sliding Hero Carousel */}
+        <div className="grid grid-cols-1 gap-3 sm:gap-5 lg:grid-cols-12">
+          {/* Left Main Auto-Sliding Hero Carousel (Taller on mobile) */}
           <div
-            className="group relative min-h-[185px] overflow-hidden rounded-[16px] bg-[#FCE1EE] sm:min-h-[380px] sm:rounded-[20px] lg:col-span-7 lg:min-h-[470px]"
+            className="group relative min-h-[230px] overflow-hidden rounded-[16px] bg-[#FCE1EE] min-[400px]:min-h-[250px] sm:min-h-[380px] sm:rounded-[20px] lg:col-span-7 lg:min-h-[470px]"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             onTouchStart={handleTouchStart}
@@ -95,14 +147,14 @@ export default function HeroSection({
           >
             {/* Sliding Track */}
             <div
-              className="flex h-full min-h-[185px] w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:min-h-[380px] lg:min-h-[470px]"
+              className="flex h-full min-h-[230px] w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] min-[400px]:min-h-[250px] sm:min-h-[380px] lg:min-h-[470px]"
               style={{ transform: `translateX(-${activeIndex * 100}%)` }}
             >
               {slides.map((slide, index) => (
                 <Link
                   key={slide.id}
                   href={slide.href}
-                  className={`relative block min-h-[185px] w-full shrink-0 bg-gradient-to-br sm:min-h-[380px] lg:min-h-[470px] ${slide.bgClass}`}
+                  className={`relative block min-h-[230px] w-full shrink-0 bg-gradient-to-br min-[400px]:min-h-[250px] sm:min-h-[380px] lg:min-h-[470px] ${slide.bgClass}`}
                 >
                   <Image
                     src={slide.src}
@@ -158,37 +210,35 @@ export default function HeroSection({
             </div>
           </div>
 
-          {/* Right Stacked Banners */}
-          <div className="flex flex-row gap-3.5 overflow-x-auto snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:col-span-5 lg:flex-col lg:gap-5 lg:overflow-visible">
-            {/* Top Right: Sunscreen Essentials */}
-            <Link
-              href="/category/sunscreens"
-              className="relative flex min-h-[185px] min-w-[84%] flex-1 snap-start items-start overflow-hidden rounded-[16px] bg-gradient-to-br from-[#89C2E8] via-[#C9E3F5] to-[#F3F8FC] p-5 transition-transform duration-200 hover:scale-[1.01] sm:min-h-[215px] sm:min-w-[360px] sm:rounded-[20px] sm:p-6 lg:min-w-0"
-            >
-              <Image
-                src={sunscreenBannerImg}
-                alt="Sunscreen Essentials"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-right"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#A5D1EE]/80 via-[#C9E3F5]/35 to-transparent sm:via-transparent" />
-            </Link>
-
-            {/* Bottom Right: New Serum Arrivals */}
-            <Link
-              href="/category/serums"
-              className="relative flex min-h-[185px] min-w-[84%] flex-1 snap-start items-start overflow-hidden rounded-[16px] bg-gradient-to-br from-[#F7D7CE] via-[#F2C3B5] to-[#D99B87] p-5 transition-transform duration-200 hover:scale-[1.01] sm:min-h-[215px] sm:min-w-[360px] sm:rounded-[20px] sm:p-6 lg:min-w-0"
-            >
-              <Image
-                src={serumBannerImg}
-                alt="New Serum Arrivals"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-right"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F6DDD6]/85 via-[#F6DDD6]/35 to-transparent sm:via-transparent" />
-            </Link>
+          {/* Right Stacked Banners (Shorter + auto-sliding on mobile with 2nd card clearly peeking) */}
+          <div
+            ref={bottomSliderRef}
+            onMouseEnter={() => setBottomPaused(true)}
+            onMouseLeave={() => setBottomPaused(false)}
+            onTouchStart={() => setBottomPaused(true)}
+            onTouchEnd={() => setBottomPaused(false)}
+            className="flex flex-row gap-3 overflow-x-auto snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:col-span-5 lg:flex-col lg:gap-5 lg:overflow-visible"
+          >
+            {loopedRightBanners.map((banner, idx) => (
+              <Link
+                key={`${banner.id}-${idx}`}
+                href={banner.href}
+                className={`relative flex h-[125px] w-[68%] shrink-0 snap-start items-start overflow-hidden rounded-[14px] bg-gradient-to-br p-4 transition-transform duration-200 hover:scale-[1.01] min-[400px]:h-[135px] sm:h-auto sm:min-h-[215px] sm:w-[360px] sm:rounded-[20px] sm:p-6 lg:w-full lg:flex-1 ${
+                  banner.bgClass
+                } ${idx >= 2 ? "lg:hidden" : ""}`}
+              >
+                <Image
+                  src={banner.src}
+                  alt={banner.alt}
+                  fill
+                  sizes="(max-width: 1024px) 68vw, 40vw"
+                  className="object-cover object-right"
+                />
+                <div
+                  className={`pointer-events-none absolute inset-0 bg-gradient-to-r ${banner.overlayClass} to-transparent sm:via-transparent`}
+                />
+              </Link>
+            ))}
           </div>
         </div>
       </div>
