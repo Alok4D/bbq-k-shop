@@ -86,7 +86,7 @@ export function FloatingCartDrawer({
               href="/products"
               onClick={onClose}
               tabIndex={open ? 0 : -1}
-              className="mt-[42px] flex h-[48px] w-full items-center justify-center rounded-full bg-[#290D1A] px-4 text-[15px] font-semibold text-white transition hover:bg-[#3B1929]"
+              className="mt-[42px] flex h-[48px] w-full items-center justify-center rounded-full bg-[#FF0080] px-4 text-[15px] font-semibold text-white transition hover:bg-[#E00874]"
             >
               Explore Products!
             </Link>
