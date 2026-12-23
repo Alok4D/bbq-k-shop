@@ -132,12 +132,12 @@ export default function HeroSection({
   const loopedRightBanners = [...rightBanners, ...rightBanners];
 
   return (
-    <section className="w-full bg-white py-3 sm:py-5">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 xl:px-16">
+    <section className="w-full bg-white pb-3 pt-0 sm:py-5">
+      <div className="mx-auto max-w-[1440px] px-0 sm:px-6 lg:px-12 xl:px-16">
         <div className="grid grid-cols-1 gap-3 sm:gap-5 lg:grid-cols-12">
-          {/* Left Main Auto-Sliding Hero Carousel (Taller on mobile) */}
+          {/* Left Main Auto-Sliding Hero Carousel (Edge-to-edge & taller on mobile) */}
           <div
-            className="group relative min-h-[230px] overflow-hidden rounded-[16px] bg-[#FCE1EE] min-[400px]:min-h-[250px] sm:min-h-[380px] sm:rounded-[20px] lg:col-span-7 lg:min-h-[470px]"
+            className="group relative min-h-[230px] overflow-hidden rounded-none bg-[#FCE1EE] min-[400px]:min-h-[250px] sm:min-h-[380px] sm:rounded-[20px] lg:col-span-7 lg:min-h-[470px]"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             onTouchStart={handleTouchStart}
@@ -223,7 +223,7 @@ export default function HeroSection({
               <Link
                 key={`${banner.id}-${idx}`}
                 href={banner.href}
-                className={`relative flex h-[125px] w-[68%] shrink-0 snap-start items-start overflow-hidden rounded-[14px] bg-gradient-to-br p-4 transition-transform duration-200 hover:scale-[1.01] min-[400px]:h-[135px] sm:h-auto sm:min-h-[215px] sm:w-[360px] sm:rounded-[20px] sm:p-6 lg:w-full lg:flex-1 ${
+                className={`relative flex h-[125px] w-[68%] shrink-0 snap-start items-start overflow-hidden rounded-[6px] first:rounded-l-none bg-gradient-to-br p-4 transition-transform duration-200 hover:scale-[1.01] min-[400px]:h-[135px] sm:h-auto sm:min-h-[215px] sm:w-[360px] sm:rounded-[20px] sm:first:rounded-l-[20px] sm:p-6 lg:w-full lg:flex-1 ${
                   banner.bgClass
                 } ${idx >= 2 ? "lg:hidden" : ""}`}
               >
