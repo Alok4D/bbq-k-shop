@@ -45,14 +45,23 @@ export default function ProductGallery({
     typeof window !== "undefined" &&
     window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  const isOverControlButton = (target: EventTarget | null) =>
+    target instanceof Element && Boolean(target.closest("button"));
+
   const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!isFinePointer()) return;
+    if (!isFinePointer() || isOverControlButton(e.target)) {
+      setCursorVisible(false);
+      return;
+    }
     setCursorPos({ x: e.clientX, y: e.clientY });
     setCursorVisible(true);
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!isFinePointer()) return;
+    if (!isFinePointer() || isOverControlButton(e.target)) {
+      if (cursorVisible) setCursorVisible(false);
+      return;
+    }
     setCursorPos({ x: e.clientX, y: e.clientY });
     if (!cursorVisible) setCursorVisible(true);
   };
