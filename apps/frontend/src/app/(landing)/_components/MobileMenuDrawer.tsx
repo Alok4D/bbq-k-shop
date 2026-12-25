@@ -243,7 +243,7 @@ export default function MobileMenuDrawer({
           </div>
         </div>
 
-        {/* Drawer Footer: Login / Signup + Follow Us */}
+        {/* Drawer Footer: Login / Signup */}
         <div className="shrink-0 border-t border-[#F3ECF0] bg-[#FFF9FC] px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
           <p className="text-center text-[14px] font-medium text-[#52454D]">
             <Link
@@ -262,59 +262,6 @@ export default function MobileMenuDrawer({
               Sign Up
             </Link>
           </p>
-
-          <div className="mt-3 flex flex-col items-center gap-2">
-            <span className="text-[12px] font-medium text-[#52454D]">
-              Follow Us
-            </span>
-            <div className="flex items-center gap-3">
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="flex size-8 items-center justify-center rounded-full bg-white text-[#292129] shadow-2xs ring-1 ring-[#E7DEE3] transition-colors hover:bg-[#FFE6F2] hover:ring-[#FF0080]/30"
-              >
-                <img
-                  src="/images/contact/facebook.svg"
-                  alt=""
-                  width={16}
-                  height={16}
-                  className="size-4 object-contain"
-                />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="flex size-8 items-center justify-center rounded-full bg-white text-[#292129] shadow-2xs ring-1 ring-[#E7DEE3] transition-colors hover:bg-[#FFE6F2] hover:ring-[#FF0080]/30"
-              >
-                <img
-                  src="/images/contact/instagram.svg"
-                  alt=""
-                  width={16}
-                  height={16}
-                  className="size-4 object-contain"
-                />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                className="flex size-8 items-center justify-center rounded-full bg-white text-[#292129] shadow-2xs ring-1 ring-[#E7DEE3] transition-colors hover:bg-[#FFE6F2] hover:ring-[#FF0080]/30"
-              >
-                <img
-                  src="/images/contact/youtube.svg"
-                  alt=""
-                  width={16}
-                  height={16}
-                  className="size-4 object-contain"
-                />
-              </a>
-            </div>
-          </div>
         </div>
       </aside>
     </div>,
