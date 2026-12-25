@@ -1,47 +1,47 @@
-import { CheckCircle2, CreditCard, Info } from "lucide-react";
-
 const TRUST_ITEMS = [
   {
-    icon: CheckCircle2,
     title: "100% Authentic",
     subtitle: "Genuine products",
   },
   {
-    icon: CreditCard,
     title: "Secure Payment",
     subtitle: "Cash on delivery",
   },
   {
-    icon: Info,
     title: "Help Center",
-    subtitle: "01320-750443",
+    subtitle: "01723-914141",
   },
 ] as const;
 
 export default function ProductTrustBadges() {
   return (
-    <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-5">
-      {TRUST_ITEMS.map((item) => {
-        const Icon = item.icon;
-        return (
-          <div
-            key={item.title}
-            className="flex items-center gap-3.5 rounded-[12px] bg-[#FDECF4] px-5 py-4"
-          >
-            <div className="flex size-[42px] shrink-0 items-center justify-center rounded-[10px] bg-white text-[#FF0080] shadow-xs">
-              <Icon className="size-5" strokeWidth={1.8} />
+    <div className="mt-6 grid grid-cols-3 gap-[8px] min-[390px]:gap-[12px] sm:mt-8 sm:gap-5">
+      {TRUST_ITEMS.map((item) => (
+        <div
+          key={item.title}
+          className="flex flex-col items-center rounded-[8px] bg-[#FF0080]/10 px-[6px] py-[8px] text-center min-[390px]:px-[10px] sm:px-5 sm:py-4"
+        >
+          <div className="flex flex-col items-center gap-[8px]">
+            <div className="flex size-[30px] shrink-0 items-center justify-center rounded-[8px] bg-white sm:size-[36px]">
+              <img
+                src="/images/products/trust-badge-check.svg"
+                alt=""
+                width={20}
+                height={20}
+                className="block size-[20px] shrink-0"
+              />
             </div>
-            <div className="min-w-0">
-              <p className="text-[15px] font-medium leading-[1.3] text-[#333333]">
+            <div className="flex flex-col items-center gap-[4px] leading-[1.4]">
+              <p className="whitespace-nowrap text-[12px] font-normal text-[#333333] sm:text-[14px]">
                 {item.title}
               </p>
-              <p className="mt-0.5 text-[13px] font-normal leading-[1.3] text-[#333333]/70">
+              <p className="whitespace-nowrap text-[10px] font-normal text-[#333333]/80 sm:text-[12px]">
                 {item.subtitle}
               </p>
             </div>
           </div>
-        );
-      })}
+        </div>
+      ))}
     </div>
   );
 }

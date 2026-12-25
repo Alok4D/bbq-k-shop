@@ -9,8 +9,6 @@ import {
   Check,
   Clock,
   Heart,
-  Link2,
-  MessageCircle,
   Minus,
   Plus,
   ShoppingBag,
@@ -372,53 +370,98 @@ export default function ProductPurchasePanel({
         </div>
       </div>
 
-      {/* Wishlist & Share */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+      {/* Wishlist & Share (Figma node 200:1476) */}
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-1 sm:justify-start sm:gap-[86px]">
         <button
           type="button"
           onClick={() => setWishlisted((prev) => !prev)}
-          className="inline-flex items-center gap-2 text-[14px] font-normal text-[#333333] transition-colors hover:text-[#FF0080]"
+          className="inline-flex cursor-pointer items-center justify-center gap-[8px] text-[14px] font-normal leading-[1.4] text-[#333333] transition-colors hover:text-[#FF0080]"
         >
-          <Heart
-            className={`size-4 ${wishlisted ? "fill-[#FF0080] text-[#FF0080]" : "text-[#333333]/70"
-              }`}
-          />
-          <span>{wishlisted ? "Added to wishlist" : "Add to wishlist"}</span>
+          <span className="relative flex size-[20px] shrink-0 items-center justify-center">
+            {wishlisted ? (
+              <Heart className="size-[18px] fill-[#FF0080] text-[#FF0080]" />
+            ) : (
+              <img
+                src="/images/products/wishlist-heart.svg"
+                alt=""
+                width={17.3242}
+                height={16.4986}
+                className="block shrink-0"
+              />
+            )}
+          </span>
+          <span className="whitespace-nowrap">
+            {wishlisted ? "Added to wishlist" : "Add to wishlist"}
+          </span>
         </button>
 
-        <div className="flex items-center gap-2">
-          <span className="text-[13px] font-normal text-[#333333]/75">
-            Share This Product:
-          </span>
+        <div className="flex shrink-0 items-center gap-[8px]">
           <button
             type="button"
             onClick={handleCopyLink}
             aria-label="Copy product link"
-            className="flex size-8 items-center justify-center rounded-[8px] border border-[#333333]/16 text-[#333333] transition-colors hover:border-[#FF0080] hover:text-[#FF0080]"
+            className="flex size-[30px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] bg-[#FFD6EA]/50 transition-colors hover:bg-[#FFD6EA]"
           >
             {copiedLink ? (
-              <Check className="size-3.5 text-[#16A34A]" />
+              <Check className="size-[15px] text-[#16A34A]" />
             ) : (
-              <Link2 className="size-3.5" />
+              <img
+                src="/images/products/share-link.svg"
+                alt=""
+                width={16}
+                height={16}
+                className="block size-[16px] shrink-0"
+              />
             )}
           </button>
           <a
-            href="https://wa.me/8801723914141"
+            href={`https://wa.me/8801723914141?text=${encodeURIComponent(
+              `Check out ${product.title} at BBQ K Shop!`,
+            )}`}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Share on WhatsApp"
-            className="flex size-8 items-center justify-center rounded-[8px] border border-[#333333]/16 text-[#333333] transition-colors hover:border-[#FF0080] hover:text-[#FF0080]"
+            className="flex size-[30px] shrink-0 items-center justify-center rounded-[4px] bg-[#FFD6EA]/50 transition-colors hover:bg-[#FFD6EA]"
           >
-            <MessageCircle className="size-3.5" />
+            <img
+              src="/images/products/share-whatsapp.svg"
+              alt=""
+              width={16}
+              height={16}
+              className="block size-[16px] shrink-0"
+            />
           </a>
           <a
             href="https://facebook.com"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Share on Facebook"
-            className="flex size-8 items-center justify-center rounded-[8px] border border-[#333333]/16 text-[13px] font-medium text-[#333333] transition-colors hover:border-[#FF0080] hover:text-[#FF0080]"
+            className="flex size-[30px] shrink-0 items-center justify-center rounded-[4px] bg-[#FFD6EA]/50 transition-colors hover:bg-[#FFD6EA]"
           >
-            f
+            <span className="inline-flex size-[16px] -scale-y-100 items-center justify-center">
+              <img
+                src="/images/products/share-facebook.svg"
+                alt=""
+                width={16}
+                height={16}
+                className="block size-[16px] shrink-0"
+              />
+            </span>
+          </a>
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share on Instagram"
+            className="flex size-[30px] shrink-0 items-center justify-center rounded-[4px] bg-[#FFD6EA]/50 transition-colors hover:bg-[#FFD6EA]"
+          >
+            <img
+              src="/images/products/share-instagram.svg"
+              alt=""
+              width={16}
+              height={16}
+              className="block size-[16px] shrink-0"
+            />
           </a>
         </div>
       </div>
