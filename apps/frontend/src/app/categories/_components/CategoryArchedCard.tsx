@@ -10,10 +10,10 @@ export function CategoryArchedCard({ category }: CategoryArchedCardProps) {
   return (
     <Link
       href={category.href}
-      className="group flex h-[176px] w-full flex-col items-center rounded-t-[200px] rounded-b-[8px] bg-[#F2E5EB] p-[10px] pb-3.5 transition-all duration-200 hover:-translate-y-1 hover:bg-[#ECD9E3] hover:shadow-sm sm:h-[196px] sm:p-[12px] sm:pb-4 lg:h-[209px]"
+      className="group flex w-full flex-col items-center p-[8px] transition-transform duration-200 hover:-translate-y-1 sm:p-[10px]"
     >
       {/* Circular Thumbnail */}
-      <div className="relative size-[112px] shrink-0 overflow-hidden rounded-full border-[1.5px] border-[#FFB3DB] bg-[#F2D5E4] sm:size-[128px] lg:size-[142px]">
+      <div className="relative size-[112px] shrink-0 overflow-hidden rounded-full border-[1.5px] border-[#FFB3DB] bg-[#F2D5E4] transition-colors group-hover:border-[#FF0080] sm:size-[128px] lg:size-[142px]">
         <Image
           src={category.image}
           alt={category.name}

@@ -60,10 +60,10 @@ export default function SubCategoryMegaMenu({
                   href={item.href}
                   onClick={onSelect}
                   tabIndex={isOpen ? 0 : -1}
-                  className="group flex flex-col items-center gap-[8px] rounded-[12px] border border-[#E7DEE3] bg-white px-[8px] pb-[12px] pt-[12px] shadow-[0_8px_12px_rgba(41,13,26,0.07)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#FF0080]/55 hover:shadow-[0_10px_16px_rgba(255,0,128,0.12)] sm:gap-[10px] sm:px-[10px] sm:pb-[14px] sm:pt-[16px]"
+                  className="group flex flex-col items-center gap-[8px] px-[4px] py-[8px] transition-transform duration-150 hover:-translate-y-0.5 sm:gap-[10px] sm:py-[10px]"
                 >
                   {item.icon ? (
-                    <div className="relative size-[52px] shrink-0 overflow-hidden rounded-full sm:size-[62px] xl:size-[72px]">
+                    <div className="relative size-[52px] shrink-0 overflow-hidden rounded-full border border-[#E7DEE3] transition-colors group-hover:border-[#FF0080] sm:size-[62px] xl:size-[72px]">
                       <img
                         src={item.icon}
                         alt={item.label}
@@ -71,7 +71,7 @@ export default function SubCategoryMegaMenu({
                       />
                     </div>
                   ) : (
-                    <div className="flex size-[52px] shrink-0 items-center justify-center rounded-full bg-[#F7F2E9] sm:size-[62px] xl:size-[72px]">
+                    <div className="flex size-[52px] shrink-0 items-center justify-center rounded-full border border-[#E7DEE3] bg-[#F7F2E9] transition-colors group-hover:border-[#FF0080] sm:size-[62px] xl:size-[72px]">
                       <span className="text-[22px] font-semibold leading-none text-[#A98A5B] sm:text-[26px] xl:text-[30px]">
                         {item.letterFallback ?? item.label.charAt(0)}
                       </span>
