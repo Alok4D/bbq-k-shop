@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={playfair.variable}>
-      <body className="min-h-screen antialiased">
+      <body className="min-h-screen pb-[72px] antialiased md:pb-0">
         <StoreProvider>{children}</StoreProvider>
       </body>
     </html>
