@@ -9,6 +9,7 @@ import {
   ArrowLeftRight,
   ChevronDown,
   LayoutGrid,
+  BadgePercent,
 } from "lucide-react";
 import {
   DROPDOWN_DATA,
@@ -300,8 +301,24 @@ export default function CategoryNavbar() {
 
             {/* Offers */}
             <li className="shrink-0">
-              <Link href="/offers" className={mobilePillClass("/offers")}>
-                Offers
+              <Link
+                href="/offers"
+                className={`my-[6px] inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold leading-none text-white transition-all duration-200 lg:my-0 lg:px-3.5 lg:py-[7px] lg:text-[13.5px] ${
+                  pathname?.startsWith("/offers")
+                    ? "bg-[#D6006B] shadow-[0_3px_12px_rgba(255,0,128,0.45)] ring-2 ring-[#FF0080]/35 ring-offset-1"
+                    : "bg-gradient-to-r from-[#FF0080] to-[#FF3B9A] shadow-[0_2px_10px_rgba(255,0,128,0.32)] hover:from-[#E00070] hover:to-[#FF1E8E] hover:shadow-[0_4px_14px_rgba(255,0,128,0.45)]"
+                }`}
+              >
+                <BadgePercent
+                  className="h-[13.5px] w-[13.5px] shrink-0 lg:h-[15px] lg:w-[15px]"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+                <span>Offers</span>
+                <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-80" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#FFE600]" />
+                </span>
               </Link>
             </li>
 
