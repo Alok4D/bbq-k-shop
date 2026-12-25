@@ -69,9 +69,9 @@ export default function CategoryMegaMenu({
                   href={category.href}
                   onClick={onSelect}
                   tabIndex={isOpen ? 0 : -1}
-                  className="group flex flex-col items-center rounded-t-[160px] rounded-b-[10px] bg-[#F2E5EB] p-[8px] pb-[10px] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ECD9E3] hover:shadow-sm sm:p-[10px] sm:pb-[12px]"
+                  className="group flex flex-col items-center p-[6px] transition-transform duration-200 hover:-translate-y-0.5 sm:p-[8px]"
                 >
-                  <div className="relative size-[56px] shrink-0 overflow-hidden rounded-full border-[1.5px] border-[#FFB3DB] bg-[#F2D5E4] sm:size-[64px] lg:size-[70px]">
+                  <div className="relative size-[56px] shrink-0 overflow-hidden rounded-full border-[1.5px] border-[#FFB3DB] bg-[#F2D5E4] transition-colors group-hover:border-[#FF0080] sm:size-[64px] lg:size-[70px]">
                     <Image
                       src={category.image}
                       alt={category.name}
