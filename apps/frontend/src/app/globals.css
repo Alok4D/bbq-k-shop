@@ -176,3 +176,25 @@ button, a{
 .cart-pulse-ring::after {
   animation-delay: 0.9s;
 }
+
+.coupon-ticket {
+  -webkit-mask-image:
+    radial-gradient(circle 10px at 0 calc(100% - 73px), transparent 9.5px, #000 10px),
+    radial-gradient(circle 10px at 100% calc(100% - 73px), transparent 9.5px, #000 10px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 10px at 0 calc(100% - 73px), transparent 9.5px, #000 10px),
+    radial-gradient(circle 10px at 100% calc(100% - 73px), transparent 9.5px, #000 10px);
+  mask-composite: intersect;
+}
+
+@media (min-width: 640px) {
+  .coupon-ticket {
+    -webkit-mask-image:
+      radial-gradient(circle 11px at calc(100% - 115px) 0, transparent 10.5px, #000 11px),
+      radial-gradient(circle 11px at calc(100% - 115px) 100%, transparent 10.5px, #000 11px);
+    mask-image:
+      radial-gradient(circle 11px at calc(100% - 115px) 0, transparent 10.5px, #000 11px),
+      radial-gradient(circle 11px at calc(100% - 115px) 100%, transparent 10.5px, #000 11px);
+  }
+}

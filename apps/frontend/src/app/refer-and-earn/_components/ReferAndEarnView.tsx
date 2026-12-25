@@ -85,7 +85,7 @@ export default function ReferAndEarnView() {
       {/* Hero Banner */}
       <section className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#FF0080] via-[#E50073] to-[#9E0B52] p-6 text-white sm:p-10 lg:p-12">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6 xl:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-4 py-1.5 text-[12px] font-medium backdrop-blur-xs">
               <Sparkles className="h-3.5 w-3.5" />
               BBQ K Shop Rewards Program
@@ -121,53 +121,95 @@ export default function ReferAndEarnView() {
             </div>
           </div>
 
-          {/* Code Card */}
-          <div className="lg:col-span-5">
-            <div className="rounded-[20px] bg-white p-5 text-[#292129] shadow-lg sm:p-6">
-              <p className="text-[12px] font-medium uppercase tracking-wider text-[#FF0080]">
-                Your Personal Invite Code
-              </p>
+          {/* Promo Voucher Ticket Card */}
+          <div className="lg:col-span-6 xl:col-span-5">
+            <div className="drop-shadow-[0_14px_28px_rgba(120,0,58,0.28)] transition-transform duration-200 hover:-translate-y-0.5">
+              <div className="coupon-ticket flex flex-col overflow-hidden rounded-[18px] bg-white text-[#292129] sm:flex-row">
+                {/* Main Coupon Body */}
+                <div className="min-w-0 flex-1 p-5 xl:p-6">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FF0080]">
+                      Your Personal Invite Code
+                    </p>
+                    <span className="inline-flex shrink-0 items-center rounded-full bg-[#FFE6F2] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#FF0080]">
+                      Active
+                    </span>
+                  </div>
 
-              <div className="mt-3 flex items-center justify-between rounded-[12px] border border-dashed border-[#FF0080]/50 bg-[#FFF5FA] px-4 py-3">
-                <span className="font-mono text-[20px] font-bold tracking-widest text-[#292129] sm:text-[22px]">
-                  {REFERRAL_CODE}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => copyValue("code")}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#FF0080] px-4 py-1.5 text-[12.5px] font-medium text-white transition hover:bg-[#e50073]"
-                >
-                  {copiedType === "code" ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" />
-                      <span>Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copy Code</span>
-                    </>
-                  )}
-                </button>
+                  <div className="mt-3 flex items-center justify-between gap-2 rounded-[12px] border border-dashed border-[#FF0080]/45 bg-[#FFF5FA] px-3 py-2.5 xl:px-4 xl:py-3">
+                    <span className="truncate font-mono text-[17px] font-bold tracking-[0.08em] text-[#292129] xl:text-[20px] xl:tracking-[0.1em]">
+                      {REFERRAL_CODE}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => copyValue("code")}
+                      className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FF0080] px-3 py-1.5 text-[12px] font-medium text-white transition hover:bg-[#e50073] xl:px-3.5"
+                    >
+                      {copiedType === "code" ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" />
+                          <span>Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => copyValue("link")}
+                    className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-[10px] border border-[#E7DEE3] bg-white py-2.5 text-[13px] font-medium text-[#333333] transition hover:border-[#FF0080] hover:bg-[#FFF9FC] hover:text-[#FF0080]"
+                  >
+                    {copiedType === "link" ? (
+                      <>
+                        <Check className="h-4 w-4 text-[#22A06B]" />
+                        <span className="text-[#22A06B]">
+                          Invite Link Copied!
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copy Shareable Invite Link</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* Perforated Ticket Stub */}
+                <div className="relative flex h-[74px] shrink-0 items-center justify-between border-t-2 border-dashed border-[#FF0080]/35 bg-gradient-to-br from-[#FFF1F8] to-[#FFE2F0] px-6 sm:h-auto sm:w-[116px] sm:flex-col sm:justify-center sm:border-l-2 sm:border-t-0 sm:px-3 sm:py-5 sm:text-center">
+                  <div className="flex items-center gap-2.5 sm:flex-col sm:gap-1.5">
+                    <span className="flex size-9 items-center justify-center rounded-full bg-white text-[#FF0080] shadow-xs sm:size-10">
+                      <Gift className="h-4.5 w-4.5" strokeWidth={2} />
+                    </span>
+                    <div className="leading-tight">
+                      <p className="text-[22px] font-extrabold tracking-tight text-[#FF0080] sm:text-[26px]">
+                        ৳200
+                      </p>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7A3558]">
+                        Give &amp; Get
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Subtle Ticket Stub Perforation Dots */}
+                  <div
+                    className="flex items-center gap-1.5 sm:mt-3 sm:gap-1"
+                    aria-hidden="true"
+                  >
+                    {Array.from({ length: 5 }).map((_, idx) => (
+                      <span
+                        key={idx}
+                        className="size-1.5 rounded-full bg-[#FF0080]/25"
+                      />
+                    ))}
+                  </div>
+                </div>
               </div>
-
-              <button
-                type="button"
-                onClick={() => copyValue("link")}
-                className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-[12px] border border-[#333333]/18 bg-white py-2.5 text-[13.5px] font-medium text-[#333333] transition hover:border-[#FF0080] hover:text-[#FF0080]"
-              >
-                {copiedType === "link" ? (
-                  <>
-                    <Check className="h-4 w-4 text-[#22A06B]" />
-                    <span className="text-[#22A06B]">Invite Link Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-4 w-4" />
-                    <span>Copy Shareable Invite Link</span>
-                  </>
-                )}
-              </button>
             </div>
           </div>
         </div>
