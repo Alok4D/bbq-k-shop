@@ -5,12 +5,11 @@ import {
   INITIAL_APPOINTMENT_FORM,
   type AppointmentFormState,
 } from "./appointmentData";
-import { AppointmentStepOne } from "./AppointmentStepOne";
-import { AppointmentStepTwo } from "./AppointmentStepTwo";
+import { AppointmentForm } from "./AppointmentForm";
 import { AppointmentSuccessView } from "./AppointmentSuccessView";
 
 export default function AppointmentPageView() {
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState<AppointmentFormState>(
     INITIAL_APPOINTMENT_FORM,
   );
@@ -22,17 +21,15 @@ export default function AppointmentPageView() {
 
   function handleClear() {
     setFormData(INITIAL_APPOINTMENT_FORM);
-    setStep(1);
+    setSubmitted(false);
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
 
-  function goToStep(next: 1 | 2 | 3) {
-    if (next === 3) {
-      setBookingId(`CON-${Math.floor(100000 + Math.random() * 900000)}`);
-    }
-    setStep(next);
+  function handleSubmit() {
+    setBookingId(`CON-${Math.floor(100000 + Math.random() * 900000)}`);
+    setSubmitted(true);
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -41,26 +38,14 @@ export default function AppointmentPageView() {
   return (
     <div className="bg-[#FDF8FA] py-6 sm:py-10">
       <div className="mx-auto w-full max-w-[740px] px-4 sm:px-6">
-        {step === 1 && (
-          <AppointmentStepOne
+        {!submitted ? (
+          <AppointmentForm
             formData={formData}
             onUpdate={handleUpdate}
-            onNext={() => goToStep(2)}
+            onSubmit={handleSubmit}
             onClear={handleClear}
           />
-        )}
-
-        {step === 2 && (
-          <AppointmentStepTwo
-            formData={formData}
-            onUpdate={handleUpdate}
-            onBack={() => goToStep(1)}
-            onSubmit={() => goToStep(3)}
-            onClear={handleClear}
-          />
-        )}
-
-        {step === 3 && (
+        ) : (
           <AppointmentSuccessView
             formData={formData}
             bookingId={bookingId}
