@@ -111,7 +111,7 @@ export default function CategoryNavbar() {
             {/* Sub Category Pill */}
             <li
               className="relative z-10 shrink-0"
-              onMouseEnter={() => openOnHover("category")}
+              onMouseEnter={cancelCloseTimer}
               onMouseLeave={scheduleClose}
             >
               <button
@@ -133,7 +133,7 @@ export default function CategoryNavbar() {
             {/* Category Pill with Circular Category Mega Menu */}
             <li
               className="relative z-10 shrink-0"
-              onMouseEnter={() => openOnHover("main-category")}
+              onMouseEnter={cancelCloseTimer}
               onMouseLeave={scheduleClose}
             >
               <button
