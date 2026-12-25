@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Check, Clock, Copy, Sparkles, Tag, X, Zap } from "lucide-react";
 import ProductCard from "@/app/products/_components/ProductCard";
@@ -279,40 +280,87 @@ export default function OffersPageView() {
   return (
     <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 sm:py-10 lg:px-12 xl:px-16">
       {/* Winter Mega Sale Hero */}
-      <section className="mb-8 rounded-[22px] bg-gradient-to-r from-[#FF0080] via-[#E52766] to-[#F86B21] p-6 text-white sm:p-10">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-          <div className="max-w-[660px]">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3.5 py-1 text-[12px] font-medium backdrop-blur-xs">
+      <section className="relative mb-8 overflow-hidden rounded-[22px] bg-gradient-to-r from-[#FF0080] via-[#E50073] to-[#C80064] p-6 text-white shadow-[0_14px_36px_rgba(229,0,115,0.18)] sm:p-10">
+        {/* Beauty Parlor / Skincare Salon Background Image (alpha-masked for zero seam) */}
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 w-full sm:w-[70%] lg:right-[200px] lg:w-[580px] xl:right-[210px] xl:w-[620px]"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent 0%, #000 28%, #000 72%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to right, transparent 0%, #000 28%, #000 72%, transparent 100%)",
+          }}
+          aria-hidden="true"
+        >
+          <Image
+            src="/images/categories/make-up.jpg"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 70vw, 620px"
+            className="object-cover object-[center_18%] opacity-90"
+          />
+          <div className="absolute inset-0 bg-[#E50073]/15 mix-blend-multiply" />
+        </div>
+
+        {/* Left Gradient Guard for Mobile Text Contrast */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FF0080] via-[#E50073]/80 to-transparent lg:hidden"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="max-w-[540px]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/18 px-3.5 py-1 text-[12px] font-medium backdrop-blur-xs">
               <Zap className="h-3.5 w-3.5 fill-current" />
               Winter Mega Sale · Limited Time
             </span>
-            <h1 className="mt-3 text-[28px] font-semibold leading-tight sm:text-[40px]">
+            <h1 className="mt-3 text-[26px] font-semibold leading-tight tracking-[-0.01em] sm:text-[38px] lg:text-[40px]">
               Flat Deals &amp; Mega Savings Up to 50% Off
             </h1>
-            <p className="mt-2 text-[14px] text-white/90 sm:text-[16px]">
+            <p className="mt-2.5 max-w-[480px] text-[13.5px] leading-relaxed text-white/92 sm:text-[15.5px]">
               Claim an instant voucher code below or grab marked-down authentic
               Korean skincare before stock sells out.
             </p>
           </div>
 
-          {/* Countdown */}
-          <div className="flex flex-col items-start gap-2 rounded-[16px] bg-white/15 px-5 py-4 backdrop-blur-xs lg:items-end">
-            <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-white/90">
-              <Clock className="h-3.5 w-3.5" />
-              Offer ends in
-            </span>
-            <div className="flex items-center gap-2 text-[22px] font-bold tracking-wide sm:text-[26px]">
-              <span className="rounded-lg bg-white px-2.5 py-1 text-[#FF0080]">
-                {hrs}
-              </span>
-              <span>:</span>
-              <span className="rounded-lg bg-white px-2.5 py-1 text-[#FF0080]">
-                {mins}
-              </span>
-              <span>:</span>
-              <span className="rounded-lg bg-white px-2.5 py-1 text-[#FF0080]">
-                {secs}
-              </span>
+          {/* Clean High-Contrast Countdown Card */}
+          <div className="w-full shrink-0 rounded-[20px] bg-white p-4 text-[#292129] shadow-[0_16px_38px_rgba(110,0,52,0.24)] sm:w-auto sm:p-5">
+            <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FF0080]">
+              <Clock className="h-3.5 w-3.5 shrink-0" />
+              <span>Offer ends in</span>
+            </div>
+
+            <div className="mt-3 flex items-center justify-center gap-2">
+              {[
+                { value: hrs, label: "HRS" },
+                { value: mins, label: "MIN" },
+                { value: secs, label: "SEC" },
+              ].map((unit, idx) => (
+                <div key={unit.label} className="flex items-center gap-2">
+                  <div className="flex h-[62px] w-[62px] flex-col items-center justify-center rounded-[14px] border border-[#FF0080]/15 bg-[#FFF5FA] sm:h-[68px] sm:w-[68px]">
+                    <span className="font-mono text-[24px] font-extrabold leading-none tabular-nums text-[#FF0080] sm:text-[26px]">
+                      {unit.value}
+                    </span>
+                    <span className="mt-1 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#7A3558]">
+                      {unit.label}
+                    </span>
+                  </div>
+                  {idx < 2 && (
+                    <span
+                      className="text-[20px] font-bold leading-none text-[#FF0080]/55"
+                      aria-hidden="true"
+                    >
+                      :
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-3 flex items-center justify-center gap-1.5 border-t border-[#F3ECF0] pt-2.5 text-[11px] font-medium text-[#6B5A64]">
+              <Sparkles className="h-3 w-3 shrink-0 text-[#FF0080]" />
+              <span>Limited stock · Hurry before it&apos;s gone</span>
             </div>
           </div>
         </div>
