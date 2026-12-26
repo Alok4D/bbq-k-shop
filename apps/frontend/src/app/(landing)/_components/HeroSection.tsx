@@ -33,68 +33,58 @@ function MiniBannerCarousel({
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     if (paused || slides.length <= 1) return;
     const timer = setInterval(() => {
-      if (typeof document !== "undefined" && document.hidden) return;
+      if (
+        typeof window === "undefined" ||
+        window.innerWidth < 1024 ||
+        document.hidden
+      ) {
+        return;
+      }
       setActiveIndex((prev) => (prev + 1) % slides.length);
     }, intervalMs);
     return () => clearInterval(timer);
   }, [paused, slides.length, intervalMs]);
-
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    touchStartX.current = e.touches[0]?.clientX ?? null;
-    setPaused(true);
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    const startX = touchStartX.current;
-    const endX = e.changedTouches[0]?.clientX ?? null;
-    touchStartX.current = null;
-    setPaused(false);
-    if (startX === null || endX === null) return;
-    const diff = startX - endX;
-    if (Math.abs(diff) > 35) {
-      if (diff > 0) {
-        setActiveIndex((prev) => (prev + 1) % slides.length);
-      } else {
-        setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
-      }
-    }
-  };
 
   return (
     <div
       className={`group relative overflow-hidden rounded-[10px] sm:rounded-[20px] ${className}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
       aria-roledescription="carousel"
       aria-label={ariaLabel}
     >
-      {/* Sliding Track */}
-      <div
-        className="flex h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-        style={{ transform: `translateX(-${activeIndex * 100}%)` }}
-      >
-        {slides.map((slide) => (
-          <Link
-            key={slide.id}
-            href={slide.href}
-            className={`relative block h-full w-full shrink-0 bg-linear-to-br ${slide.bgClass}`}
-          >
-            <Image
-              src={slide.src}
-              alt={slide.alt}
-              fill
-              sizes="(max-width: 1024px) 50vw, 40vw"
-              className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]"
-            />
-          </Link>
-        ))}
+      {/* Cross-Fade Stack (Desktop) */}
+      <div className="relative h-full w-full">
+        {slides.map((slide, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <Link
+              key={slide.id}
+              href={slide.href}
+              aria-hidden={!isActive}
+              tabIndex={isActive ? 0 : -1}
+              className={`absolute inset-0 block bg-linear-to-br transition-opacity duration-1000 ease-in-out ${
+                slide.bgClass
+              } ${
+                isActive
+                  ? "z-[1] opacity-100"
+                  : "pointer-events-none z-0 opacity-0"
+              }`}
+            >
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                fill
+                sizes="(max-width: 1024px) 50vw, 40vw"
+                className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]"
+              />
+            </Link>
+          );
+        })}
       </div>
 
       {/* Pagination Dots */}
