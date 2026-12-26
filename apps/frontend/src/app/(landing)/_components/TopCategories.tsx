@@ -67,15 +67,41 @@ export default function TopCategories({
   viewAllHref = "/categories",
 }: TopCategoriesProps) {
   const sliderRef = useRef<HTMLDivElement>(null);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const loopedCategories = [...categories, ...categories];
 
   useEffect(() => {
-    if (paused || categories.length === 0) return;
+    const node = sliderRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.2 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (paused || !inView || categories.length === 0) return;
 
     const timer = setInterval(() => {
+      if (
+        typeof window === "undefined" ||
+        window.innerWidth >= 1024 ||
+        document.hidden
+      ) {
+        return;
+      }
       const container = sliderRef.current;
       if (!container) return;
 
@@ -88,20 +114,26 @@ export default function TopCategories({
       const halfWidth = container.scrollWidth / 2;
 
       if (container.scrollLeft + step >= halfWidth - 4) {
-        container.scrollTo({ left: 0, behavior: "auto" });
+        container.scrollLeft = 0;
         setActiveIndex(0);
-        requestAnimationFrame(() => {
-          container.scrollBy({ left: step, behavior: "smooth" });
-          setActiveIndex(1 % categories.length);
-        });
       } else {
         container.scrollBy({ left: step, behavior: "smooth" });
         setActiveIndex((prev) => (prev + 1) % categories.length);
       }
-    }, 2800);
+    }, 3000);
 
     return () => clearInterval(timer);
-  }, [paused, categories.length]);
+  }, [paused, inView, categories.length]);
+
+  const handlePauseTouch = () => {
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    setPaused(true);
+  };
+
+  const handleResumeTouch = () => {
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => setPaused(false), 2500);
+  };
 
   const handleSlideTo = (index: number) => {
     const container = sliderRef.current;
@@ -139,14 +171,15 @@ export default function TopCategories({
         {/* Mobile & Tablet Stepped Horizontal Auto-Slider (3 cards visible cleanly on mobile) */}
         <div
           className="mt-4 lg:hidden sm:mt-7"
-          onMouseEnter={() => setPaused(true)}
+          onMouseEnter={handlePauseTouch}
           onMouseLeave={() => setPaused(false)}
-          onTouchStart={() => setPaused(true)}
-          onTouchEnd={() => setPaused(false)}
+          onTouchStart={handlePauseTouch}
+          onTouchEnd={handleResumeTouch}
+          onTouchCancel={handleResumeTouch}
         >
           <div
             ref={sliderRef}
-            className="flex gap-[10px] overflow-x-auto pb-2 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-[20px]"
+            className="flex gap-[10px] overflow-x-auto overscroll-x-contain pb-2 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-[20px]"
           >
             {loopedCategories.map((category, idx) => (
               <Link

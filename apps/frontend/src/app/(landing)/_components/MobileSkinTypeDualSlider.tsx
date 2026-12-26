@@ -63,7 +63,27 @@ export function MobileSkinTypeDualSlider({
 }: MobileSkinTypeDualSliderProps) {
   const rowOneRef = useRef<HTMLDivElement>(null);
   const rowTwoRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const node = wrapperRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.2 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    };
+  }, []);
 
   // Offset Row 2 so initial 2x2 grid displays 4 distinct skin types
   const rowTwoBase =
@@ -75,7 +95,7 @@ export function MobileSkinTypeDualSlider({
   const rowTwoLoop = [...rowTwoBase, ...rowTwoBase];
 
   useEffect(() => {
-    if (paused || skinTypes.length === 0) return;
+    if (paused || !inView || skinTypes.length === 0) return;
 
     let turn = 0; // 0 = Row 1 slides, 1 = Row 2 slides
 
@@ -90,7 +110,6 @@ export function MobileSkinTypeDualSlider({
       const halfWidth = container.scrollWidth / 2;
 
       if (container.scrollLeft + step >= halfWidth) {
-        // Wrap seamlessly back to start before advancing one step
         container.scrollLeft = Math.max(0, container.scrollLeft - halfWidth);
       }
 
@@ -98,29 +117,48 @@ export function MobileSkinTypeDualSlider({
     };
 
     const timer = setInterval(() => {
+      if (
+        typeof window === "undefined" ||
+        window.innerWidth >= 1024 ||
+        document.hidden
+      ) {
+        return;
+      }
       if (turn % 2 === 0) {
         advanceRow(rowOneRef.current);
       } else {
         advanceRow(rowTwoRef.current);
       }
       turn += 1;
-    }, 1800);
+    }, 2200);
 
     return () => clearInterval(timer);
-  }, [paused, skinTypes.length]);
+  }, [paused, inView, skinTypes.length]);
+
+  const handlePauseTouch = () => {
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    setPaused(true);
+  };
+
+  const handleResumeTouch = () => {
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => setPaused(false), 2500);
+  };
 
   return (
     <div
+      ref={wrapperRef}
       className="flex flex-col gap-3.5 sm:gap-4 lg:hidden"
-      onMouseEnter={() => setPaused(true)}
+      onMouseEnter={handlePauseTouch}
       onMouseLeave={() => setPaused(false)}
-      onTouchStart={() => setPaused(true)}
-      onTouchEnd={() => setPaused(false)}
+      onTouchStart={handlePauseTouch}
+      onTouchEnd={handleResumeTouch}
+      onTouchCancel={handleResumeTouch}
     >
       {/* Row 1 (slides first) */}
       <div
         ref={rowOneRef}
-        className="flex gap-[12px] overflow-x-auto pb-0.5 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-[16px]"
+        className="flex gap-[12px] overflow-x-auto overscroll-x-contain pb-0.5 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-[16px]"
       >
         {rowOneLoop.map((item, idx) => (
           <MobileSkinTypeCard key={`r1-${item.id}-${idx}`} item={item} />
@@ -130,7 +168,7 @@ export function MobileSkinTypeDualSlider({
       {/* Row 2 (slides second below Row 1) */}
       <div
         ref={rowTwoRef}
-        className="flex gap-[12px] overflow-x-auto pb-0.5 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-[16px]"
+        className="flex gap-[12px] overflow-x-auto overscroll-x-contain pb-0.5 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-[16px]"
       >
         {rowTwoLoop.map((item, idx) => (
           <MobileSkinTypeCard key={`r2-${item.id}-${idx}`} item={item} />

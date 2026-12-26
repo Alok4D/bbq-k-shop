@@ -77,7 +77,13 @@ export default function HeroSection({
   useEffect(() => {
     if (bottomPaused) return;
     const timer = setInterval(() => {
-      if (typeof window === "undefined" || window.innerWidth >= 1024) return;
+      if (
+        typeof window === "undefined" ||
+        window.innerWidth >= 1024 ||
+        document.hidden
+      ) {
+        return;
+      }
       const container = bottomSliderRef.current;
       if (!container) return;
       const firstCard = container.firstElementChild as HTMLElement | null;
@@ -89,10 +95,7 @@ export default function HeroSection({
       const halfWidth = container.scrollWidth / 2;
 
       if (container.scrollLeft + step >= halfWidth - 4) {
-        container.scrollTo({ left: 0, behavior: "auto" });
-        requestAnimationFrame(() => {
-          container.scrollBy({ left: step, behavior: "smooth" });
-        });
+        container.scrollLeft = 0;
       } else {
         container.scrollBy({ left: step, behavior: "smooth" });
       }
@@ -215,7 +218,7 @@ export default function HeroSection({
               onMouseLeave={() => setBottomPaused(false)}
               onTouchStart={() => setBottomPaused(true)}
               onTouchEnd={() => setBottomPaused(false)}
-              className="flex flex-row gap-3 overflow-x-auto snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:h-full lg:flex-col lg:gap-5 lg:overflow-visible"
+              className="flex flex-row gap-3 overflow-x-auto overscroll-x-contain snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:h-full lg:flex-col lg:gap-5 lg:overflow-visible"
             >
               {loopedRightBanners.map((banner, idx) => (
                 <Link

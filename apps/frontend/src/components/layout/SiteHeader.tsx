@@ -24,19 +24,29 @@ export default function SiteHeader() {
     let ticking = false;
     const updateOnScroll = () => {
       const currentY = window.scrollY;
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      // Ignore iOS/Android elastic overscroll bounce at top or bottom
+      if (currentY < 0 || (maxScroll > 0 && currentY > maxScroll)) {
+        ticking = false;
+        return;
+      }
 
       if (currentY <= 40) {
         setCompactOnScroll(false);
+        lastScrollY.current = currentY;
       } else if (!mobileMenuOpen) {
         const delta = currentY - lastScrollY.current;
-        if (delta > 6 && currentY > 90) {
+        if (delta > 18 && currentY > 120) {
           setCompactOnScroll(true);
-        } else if (delta < -6) {
+          lastScrollY.current = currentY;
+        } else if (delta < -18) {
           setCompactOnScroll(false);
+          lastScrollY.current = currentY;
         }
       }
 
-      lastScrollY.current = currentY;
       ticking = false;
     };
 
