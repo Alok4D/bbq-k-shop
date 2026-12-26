@@ -84,7 +84,7 @@ function MiniBannerCarousel({
           <Link
             key={slide.id}
             href={slide.href}
-            className={`relative block h-full w-full shrink-0 bg-gradient-to-br ${slide.bgClass}`}
+            className={`relative block h-full w-full shrink-0 bg-linear-to-br ${slide.bgClass}`}
           >
             <Image
               src={slide.src}
@@ -112,11 +112,10 @@ function MiniBannerCarousel({
                 }}
                 aria-label={`Show ${ariaLabel} slide ${idx + 1}`}
                 aria-current={isActive ? "true" : undefined}
-                className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
-                  isActive
+                className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${isActive
                     ? "w-4 bg-[#FF0080]"
                     : "w-1.5 bg-white/80 hover:bg-white"
-                }`}
+                  }`}
               />
             );
           })}
@@ -375,11 +374,10 @@ export default function HeroSection({
                     onClick={() => setActiveIndex(idx)}
                     aria-label={`Go to slide ${idx + 1}`}
                     aria-current={isActive ? "true" : undefined}
-                    className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
-                      isActive
+                    className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${isActive
                         ? "w-6 bg-[#FF0080]"
                         : "w-2 bg-white/80 hover:bg-white"
-                    }`}
+                      }`}
                   />
                 );
               })}

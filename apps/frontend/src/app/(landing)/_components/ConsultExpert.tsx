@@ -32,11 +32,13 @@ export default function ConsultExpert({
           />
 
           {/* Mobile & Tablet Portrait Anchored Bottom-Right */}
-          <div className="pointer-events-none absolute bottom-0 right-0 z-10 h-[166px] w-[152px] overflow-hidden min-[390px]:h-[179px] min-[390px]:w-[164px] sm:right-2 sm:h-[248px] sm:w-[227px] lg:hidden">
-            <img
-              src="/images/consult-expert/expert-portrait-mobile.png"
-              alt="Farzana Rahman - Beauty Expert"
-              className="absolute left-[-6.97%] top-[-23.98%] h-[123.98%] w-[117.83%] max-w-none"
+          <div className="pointer-events-none absolute bottom-0 right-0.5 z-10 h-[178px] w-[145px] min-[390px]:h-[192px] min-[390px]:w-[156px] sm:right-3 sm:h-[256px] sm:w-[208px] lg:hidden">
+            <Image
+              src="/images/consult-expert/expert-portrait-mobile-leja.png"
+              alt="Nusratun Nahar Leja - Beauty Expert"
+              fill
+              sizes="(max-width: 640px) 156px, 208px"
+              className="object-contain object-bottom drop-shadow-[0_6px_14px_rgba(41,13,26,0.1)]"
             />
           </div>
 
@@ -59,7 +61,7 @@ export default function ConsultExpert({
                     />
                     <div className="flex flex-col gap-[2px] leading-[1.25] sm:gap-[4px] lg:gap-[6px] lg:leading-[1.3]">
                       <p className="text-[13px] font-medium text-[#FF0080] min-[390px]:text-[14px] sm:text-[22px] lg:text-[28px]">
-                        FARZANA RAHMAN
+                        Nusratun Nahar Leja
                       </p>
                       <p className="text-[10.5px] font-normal text-[#333333] min-[390px]:text-[11.5px] sm:text-[14px] lg:text-[16px]">
                         Managing Director, BBQ K Shop
@@ -158,7 +160,7 @@ export default function ConsultExpert({
           <div className="pointer-events-none hidden lg:block lg:absolute lg:right-[20px] lg:top-[-14px] lg:h-[353px] lg:w-[372px] xl:right-[40px]">
             <Image
               src="/images/consult-expert/expert-portrait.png"
-              alt="Farzana Rahman - Beauty Expert"
+              alt="Nusratun Nahar Leja - Beauty Expert"
               fill
               sizes="372px"
               className="object-cover"
