@@ -24,18 +24,24 @@ type NavDropdownKey = DropdownKey | "main-category";
 function DropdownChevron({ isOpen }: { isOpen?: boolean }) {
   return (
     <ChevronDown
-      className={`size-[15px] shrink-0 transition-transform duration-150 ${
-        isOpen ? "rotate-180" : ""
-      }`}
+      className={`size-[15px] shrink-0 transition-transform duration-150 ${isOpen ? "rotate-180" : ""
+        }`}
       strokeWidth={1.4}
       aria-hidden="true"
     />
   );
 }
 
-export default function CategoryNavbar() {
+interface CategoryNavbarProps {
+  onDropdownOpenChange?: (open: boolean) => void;
+}
+
+export default function CategoryNavbar({
+  onDropdownOpenChange,
+}: CategoryNavbarProps = {}) {
   const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState<NavDropdownKey | null>(null);
+  const [menuMaxHeight, setMenuMaxHeight] = useState<number | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -70,6 +76,41 @@ export default function CategoryNavbar() {
       if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     };
   }, []);
+
+  // Keep SiteHeader pinned & calculate exact menu height — do NOT lock body scroll,
+  // so once the mega menu scroll reaches its end, scrolling naturally continues on the landing page.
+  useEffect(() => {
+    const isMegaOpen =
+      openDropdown === "category" || openDropdown === "main-category";
+    onDropdownOpenChange?.(openDropdown !== null);
+
+    if (!isMegaOpen) {
+      setMenuMaxHeight(null);
+      return;
+    }
+
+    const updateMaxHeight = () => {
+      const bottom = navRef.current?.getBoundingClientRect().bottom ?? 150;
+      const available = Math.max(
+        240,
+        Math.floor(window.innerHeight - bottom - 16),
+      );
+      setMenuMaxHeight(available);
+    };
+
+    updateMaxHeight();
+    window.addEventListener("resize", updateMaxHeight);
+
+    return () => {
+      window.removeEventListener("resize", updateMaxHeight);
+    };
+  }, [openDropdown, onDropdownOpenChange]);
+
+  useEffect(() => {
+    return () => {
+      onDropdownOpenChange?.(false);
+    };
+  }, [onDropdownOpenChange]);
 
   const cancelCloseTimer = () => {
     if (closeTimerRef.current) {
@@ -119,11 +160,10 @@ export default function CategoryNavbar() {
                 type="button"
                 onClick={() => toggleDropdown("category")}
                 aria-expanded={openDropdown === "category"}
-                className={`my-[6px] inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold leading-none transition-colors lg:my-0 lg:gap-2 lg:border-[#FF1E8E] lg:px-4 lg:py-[7px] lg:text-[14px] lg:font-normal ${
-                  openDropdown === "category"
-                    ? "border-[#E00070] bg-[#E00070] text-white lg:border-[#FF1E8E] lg:bg-[#FF0080]"
-                    : "border-[#FF0080] bg-[#FF0080] text-white hover:bg-[#E00070] lg:border-[#FF1E8E] lg:bg-[#FFE6F2] lg:text-[#262626] lg:hover:bg-[#FFD6EA]"
-                }`}
+                className={`my-[6px] inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold leading-none transition-colors lg:my-0 lg:gap-2 lg:border-[#FF1E8E] lg:px-4 lg:py-[7px] lg:text-[14px] lg:font-normal ${openDropdown === "category"
+                  ? "border-[#E00070] bg-[#E00070] text-white lg:border-[#FF1E8E] lg:bg-[#FF0080]"
+                  : "border-[#FF0080] bg-[#FF0080] text-white hover:bg-[#E00070] lg:border-[#FF1E8E] lg:bg-[#FFE6F2] lg:text-[#262626] lg:hover:bg-[#FFD6EA]"
+                  }`}
               >
                 <LayoutGrid className="h-[13px] w-[13px] lg:hidden" strokeWidth={2} />
                 <span>Sub Category</span>
@@ -141,11 +181,10 @@ export default function CategoryNavbar() {
                 type="button"
                 onClick={() => toggleDropdown("main-category")}
                 aria-expanded={openDropdown === "main-category"}
-                className={`my-[6px] inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold leading-none transition-colors lg:my-0 lg:gap-2 lg:border-[#FF1E8E] lg:px-4 lg:py-[7px] lg:text-[14px] lg:font-normal ${
-                  openDropdown === "main-category"
-                    ? "border-[#E00070] bg-[#E00070] text-white lg:border-[#FF1E8E] lg:bg-[#FF0080]"
-                    : "border-[#FF1E8E]/55 bg-[#FFE6F2] text-[#FF0080] hover:bg-[#FFD6EA] lg:border-[#FF1E8E] lg:text-[#262626]"
-                }`}
+                className={`my-[6px] inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold leading-none transition-colors lg:my-0 lg:gap-2 lg:border-[#FF1E8E] lg:px-4 lg:py-[7px] lg:text-[14px] lg:font-normal ${openDropdown === "main-category"
+                  ? "border-[#E00070] bg-[#E00070] text-white lg:border-[#FF1E8E] lg:bg-[#FF0080]"
+                  : "border-[#FF1E8E]/55 bg-[#FFE6F2] text-[#FF0080] hover:bg-[#FFD6EA] lg:border-[#FF1E8E] lg:text-[#262626]"
+                  }`}
               >
                 <LayoutGrid className="h-[13px] w-[13px] shrink-0" strokeWidth={1.9} />
                 <span>Category</span>
@@ -177,22 +216,20 @@ export default function CategoryNavbar() {
                 type="button"
                 onClick={() => toggleDropdown("brands")}
                 aria-expanded={openDropdown === "brands"}
-                className={`my-[6px] inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[14px] lg:font-normal lg:hover:text-[#FF1E8E] ${
-                  openDropdown === "brands"
-                    ? "bg-[#FFE6F2] text-[#FF0080] lg:text-[#FF0080]"
-                    : "bg-[#FDF2F7] text-[#333333] hover:bg-[#FFE6F2] hover:text-[#FF0080]"
-                }`}
+                className={`my-[6px] inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[14px] lg:font-normal lg:hover:text-[#FF1E8E] ${openDropdown === "brands"
+                  ? "bg-[#FFE6F2] text-[#FF0080] lg:text-[#FF0080]"
+                  : "bg-[#FDF2F7] text-[#333333] hover:bg-[#FFE6F2] hover:text-[#FF0080]"
+                  }`}
               >
                 <span>Brands</span>
                 <DropdownChevron isOpen={openDropdown === "brands"} />
               </button>
 
               <div
-                className={`absolute left-0 top-full z-50 hidden w-44 pt-2 transition-all duration-200 ease-out lg:block ${
-                  openDropdown === "brands"
-                    ? "pointer-events-auto translate-y-0 opacity-100"
-                    : "pointer-events-none -translate-y-1.5 opacity-0"
-                }`}
+                className={`absolute left-0 top-full z-50 hidden w-44 pt-2 transition-all duration-200 ease-out lg:block ${openDropdown === "brands"
+                  ? "pointer-events-auto translate-y-0 opacity-100"
+                  : "pointer-events-none -translate-y-1.5 opacity-0"
+                  }`}
               >
                 <div className="rounded-lg border border-gray-200 bg-white py-1.5 shadow-lg">
                   {DROPDOWN_DATA.brands.map((item) => (
@@ -220,22 +257,20 @@ export default function CategoryNavbar() {
                 type="button"
                 onClick={() => toggleDropdown("skincare")}
                 aria-expanded={openDropdown === "skincare"}
-                className={`my-[6px] inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[14px] lg:font-normal lg:hover:text-[#FF1E8E] ${
-                  openDropdown === "skincare"
-                    ? "bg-[#FFE6F2] text-[#FF0080] lg:text-[#FF0080]"
-                    : "bg-[#FDF2F7] text-[#333333] hover:bg-[#FFE6F2] hover:text-[#FF0080]"
-                }`}
+                className={`my-[6px] inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[14px] lg:font-normal lg:hover:text-[#FF1E8E] ${openDropdown === "skincare"
+                  ? "bg-[#FFE6F2] text-[#FF0080] lg:text-[#FF0080]"
+                  : "bg-[#FDF2F7] text-[#333333] hover:bg-[#FFE6F2] hover:text-[#FF0080]"
+                  }`}
               >
                 <span>Skin Care</span>
                 <DropdownChevron isOpen={openDropdown === "skincare"} />
               </button>
 
               <div
-                className={`absolute left-0 top-full z-50 hidden w-48 pt-2 transition-all duration-200 ease-out lg:block ${
-                  openDropdown === "skincare"
-                    ? "pointer-events-auto translate-y-0 opacity-100"
-                    : "pointer-events-none -translate-y-1.5 opacity-0"
-                }`}
+                className={`absolute left-0 top-full z-50 hidden w-48 pt-2 transition-all duration-200 ease-out lg:block ${openDropdown === "skincare"
+                  ? "pointer-events-auto translate-y-0 opacity-100"
+                  : "pointer-events-none -translate-y-1.5 opacity-0"
+                  }`}
               >
                 <div className="rounded-lg border border-gray-200 bg-white py-1.5 shadow-lg">
                   {DROPDOWN_DATA.skincare.map((item) => (
@@ -303,11 +338,10 @@ export default function CategoryNavbar() {
             <li className="shrink-0">
               <Link
                 href="/offers"
-                className={`my-[6px] inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold leading-none text-white transition-all duration-200 lg:my-0 lg:px-3.5 lg:py-[7px] lg:text-[13.5px] ${
-                  pathname?.startsWith("/offers")
-                    ? "bg-[#D6006B] shadow-[0_3px_12px_rgba(255,0,128,0.45)] ring-2 ring-[#FF0080]/35 ring-offset-1"
-                    : "bg-gradient-to-r from-[#FF0080] to-[#FF3B9A] shadow-[0_2px_10px_rgba(255,0,128,0.32)] hover:from-[#E00070] hover:to-[#FF1E8E] hover:shadow-[0_4px_14px_rgba(255,0,128,0.45)]"
-                }`}
+                className={`my-[6px] inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold leading-none text-white transition-all duration-200 lg:my-0 lg:px-3.5 lg:py-[7px] lg:text-[13.5px] ${pathname?.startsWith("/offers")
+                  ? "bg-[#D6006B] shadow-[0_3px_12px_rgba(255,0,128,0.45)] ring-2 ring-[#FF0080]/35 ring-offset-1"
+                  : "bg-gradient-to-r from-[#FF0080] to-[#FF3B9A] shadow-[0_2px_10px_rgba(255,0,128,0.32)] hover:from-[#E00070] hover:to-[#FF1E8E] hover:shadow-[0_4px_14px_rgba(255,0,128,0.45)]"
+                  }`}
               >
                 <BadgePercent
                   className="h-[13.5px] w-[13.5px] shrink-0 lg:h-[15px] lg:w-[15px]"
@@ -357,6 +391,7 @@ export default function CategoryNavbar() {
         onSelect={() => setOpenDropdown(null)}
         onMouseEnter={cancelCloseTimer}
         onMouseLeave={scheduleClose}
+        maxHeightPx={menuMaxHeight}
       />
 
       {/* Category Mega Menu with circular category thumbnails */}
@@ -365,30 +400,31 @@ export default function CategoryNavbar() {
         onSelect={() => setOpenDropdown(null)}
         onMouseEnter={cancelCloseTimer}
         onMouseLeave={scheduleClose}
+        maxHeightPx={menuMaxHeight}
       />
 
       {/* Unclipped Mobile/Tablet Floating Dropdown Panel (Brands / Skin Care) */}
       {openDropdown &&
         openDropdown !== "category" &&
         openDropdown !== "main-category" && (
-        <div className="absolute inset-x-4 top-full z-50 mt-1.5 rounded-xl border border-[#FF0080]/20 bg-white p-3 shadow-lg sm:inset-x-6 lg:hidden">
-          <p className="mb-2 px-1 text-[11.5px] font-medium uppercase tracking-wider text-[#FF0080]">
-            {DROPDOWN_TITLES[openDropdown]}
-          </p>
-          <div className="grid grid-cols-2 gap-1.5">
-            {DROPDOWN_DATA[openDropdown].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpenDropdown(null)}
-                className="rounded-lg bg-[#FFF5FA] px-3 py-2 text-[13px] font-normal text-[#262626] transition-colors hover:bg-[#FFE6F2] hover:text-[#FF0080]"
-              >
-                {item.label}
-              </Link>
-            ))}
+          <div className="absolute inset-x-4 top-full z-50 mt-1.5 rounded-xl border border-[#FF0080]/20 bg-white p-3 shadow-lg sm:inset-x-6 lg:hidden">
+            <p className="mb-2 px-1 text-[11.5px] font-medium uppercase tracking-wider text-[#FF0080]">
+              {DROPDOWN_TITLES[openDropdown]}
+            </p>
+            <div className="grid grid-cols-2 gap-1.5">
+              {DROPDOWN_DATA[openDropdown].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpenDropdown(null)}
+                  className="rounded-lg bg-[#FFF5FA] px-3 py-2 text-[13px] font-normal text-[#262626] transition-colors hover:bg-[#FFE6F2] hover:text-[#FF0080]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      )}
+        )}
     </nav>
   );
 }

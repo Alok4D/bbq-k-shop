@@ -8,6 +8,7 @@ interface SubCategoryMegaMenuProps {
   onSelect: () => void;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
+  maxHeightPx?: number | null;
 }
 
 export default function SubCategoryMegaMenu({
@@ -15,6 +16,7 @@ export default function SubCategoryMegaMenu({
   onSelect,
   onMouseEnter,
   onMouseLeave,
+  maxHeightPx,
 }: SubCategoryMegaMenuProps) {
   return (
     <>
@@ -22,19 +24,17 @@ export default function SubCategoryMegaMenu({
       <div
         onClick={onSelect}
         aria-hidden="true"
-        className={`absolute inset-x-0 top-full z-40 h-screen bg-[#290D1A]/20 backdrop-blur-[1px] transition-opacity duration-200 ease-out ${
-          isOpen
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
-        }`}
+        className={`absolute inset-x-0 top-full z-40 h-screen bg-[#290D1A]/20 backdrop-blur-[1px] transition-opacity duration-200 ease-out ${isOpen
+          ? "pointer-events-auto opacity-100"
+          : "pointer-events-none opacity-0"
+          }`}
       />
 
       <div
-        className={`absolute inset-x-0 top-full z-50 transition-[visibility] duration-250 ${
-          isOpen
-            ? "pointer-events-auto visible"
-            : "pointer-events-none invisible"
-        }`}
+        className={`absolute inset-x-0 top-full z-50 transition-[visibility] duration-250 ${isOpen
+          ? "pointer-events-auto visible"
+          : "pointer-events-none invisible"
+          }`}
       >
         <div
           onClick={onSelect}
@@ -47,7 +47,12 @@ export default function SubCategoryMegaMenu({
             onClick={(e) => e.stopPropagation()}
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
-            className={`max-h-[72vh] origin-top transform-gpu overflow-y-auto rounded-b-[16px] border border-t-0 border-[#E7DEE3] bg-white p-3.5 shadow-[0_18px_18px_rgba(41,13,26,0.14)] transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-5 lg:max-h-[78vh] lg:p-[24px] ${
+            style={{
+              maxHeight: maxHeightPx
+                ? `${maxHeightPx}px`
+                : "calc(100dvh - 165px)",
+            }}
+            className={`origin-top transform-gpu overflow-y-auto overscroll-auto rounded-b-[16px] border border-t-0 border-[#E7DEE3] bg-white p-3.5 shadow-[0_18px_18px_rgba(41,13,26,0.14)] transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-5 lg:p-[24px] ${
               isOpen
                 ? "translate-y-0 scale-100 opacity-100"
                 : "-translate-y-2.5 scale-[0.985] opacity-0"

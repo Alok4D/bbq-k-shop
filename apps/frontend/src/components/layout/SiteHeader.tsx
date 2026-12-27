@@ -8,6 +8,7 @@ import CategoryNavbar from "@/app/(landing)/_components/CategoryHeader";
 export default function SiteHeader() {
   const [compactOnScroll, setCompactOnScroll] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [topBarHeight, setTopBarHeight] = useState(32);
   const lastScrollY = useRef(0);
   const topBarRef = useRef<HTMLDivElement>(null);
@@ -36,7 +37,7 @@ export default function SiteHeader() {
       if (currentY <= 40) {
         setCompactOnScroll(false);
         lastScrollY.current = currentY;
-      } else if (!mobileMenuOpen) {
+      } else if (!mobileMenuOpen && !megaMenuOpen) {
         const delta = currentY - lastScrollY.current;
         if (delta > 18 && currentY > 120) {
           setCompactOnScroll(true);
@@ -67,12 +68,14 @@ export default function SiteHeader() {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
     };
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, megaMenuOpen]);
+
+  const isCollapsed = compactOnScroll && !megaMenuOpen && !mobileMenuOpen;
 
   return (
     <div
       style={
-        compactOnScroll
+        isCollapsed
           ? { transform: `translateY(-${topBarHeight}px)` }
           : undefined
       }
@@ -86,7 +89,7 @@ export default function SiteHeader() {
       {/* Main Navbar: stays pinned right at top of viewport on both mobile and desktop scroll */}
       <div
         className={`pointer-events-auto relative z-20 bg-white transition-shadow duration-300 ${
-          compactOnScroll
+          isCollapsed
             ? "shadow-[0_6px_20px_-12px_rgba(0,0,0,0.35)]"
             : ""
         }`}
@@ -94,15 +97,15 @@ export default function SiteHeader() {
         <MainHeader onMobileMenuOpenChange={setMobileMenuOpen} />
       </div>
 
-      {/* Category Pill Strip: collapses behind Main Navbar on scroll-down, reveals on scroll-up */}
+      {/* Category Pill Strip: stays pinned while a mega menu is open so landing page can scroll smoothly underneath */}
       <div
         className={`relative z-10 transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none ${
-          compactOnScroll
+          isCollapsed
             ? "pointer-events-none -translate-y-full opacity-0"
             : "pointer-events-auto translate-y-0 opacity-100"
         }`}
       >
-        <CategoryNavbar />
+        <CategoryNavbar onDropdownOpenChange={setMegaMenuOpen} />
       </div>
     </div>
   );
