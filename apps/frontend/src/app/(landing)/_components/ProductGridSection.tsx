@@ -54,6 +54,8 @@ export const DEFAULT_SHOWCASE_PRODUCTS: ProductCardItem[] = [
     originalPrice: 2400,
     discountLabel: "18%",
     rating: 4.5,
+
+    
     reviewCount: 120,
     image: "/images/best-seller/product-3.png",
     imageBgClass: "bg-[#DEAF00]/16",

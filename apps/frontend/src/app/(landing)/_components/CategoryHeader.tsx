@@ -90,19 +90,36 @@ export default function CategoryNavbar({
     }
 
     const updateMaxHeight = () => {
-      const bottom = navRef.current?.getBoundingClientRect().bottom ?? 150;
-      const available = Math.max(
-        240,
-        Math.floor(window.innerHeight - bottom - 16),
-      );
+      const navBottom = navRef.current?.getBoundingClientRect().bottom ?? 150;
+      const viewportHeight =
+        window.visualViewport?.height ?? window.innerHeight;
+      const isMobile = window.innerWidth < 768;
+
+      let bottomLimit = viewportHeight - 16;
+      if (isMobile) {
+        const bottomNav = document.querySelector<HTMLElement>(
+          'nav[aria-label="Mobile quick navigation"]',
+        );
+        if (bottomNav) {
+          // Leave room for the elevated Cart button (-mt-5 = 20px) + 12px breathing gap
+          const bottomNavTop = bottomNav.getBoundingClientRect().top;
+          bottomLimit = Math.min(bottomLimit, bottomNavTop - 32);
+        } else {
+          bottomLimit = viewportHeight - 104;
+        }
+      }
+
+      const available = Math.max(200, Math.floor(bottomLimit - navBottom));
       setMenuMaxHeight(available);
     };
 
     updateMaxHeight();
     window.addEventListener("resize", updateMaxHeight);
+    window.visualViewport?.addEventListener("resize", updateMaxHeight);
 
     return () => {
       window.removeEventListener("resize", updateMaxHeight);
+      window.visualViewport?.removeEventListener("resize", updateMaxHeight);
     };
   }, [openDropdown, onDropdownOpenChange]);
 
