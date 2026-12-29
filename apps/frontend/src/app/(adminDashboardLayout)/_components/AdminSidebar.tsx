@@ -179,10 +179,7 @@ export default function AdminSidebar({
                           />
                           <div className="flex min-w-0 flex-1 flex-col gap-[2px]">
                             {item.children.map((sub) => {
-                              const subActive =
-                                pathname === sub.href ||
-                                (pathname === "/dashboard" &&
-                                  sub.dotColor === "pink");
+                              const subActive = pathname === sub.href;
                               return (
                                 <Link
                                   key={sub.href + sub.label}
