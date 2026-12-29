@@ -42,7 +42,7 @@ export default function OrderStatusCard() {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-[20px]">
+      <div className="flex flex-1 flex-col items-center gap-6 xl:flex-row xl:items-center xl:gap-[20px]">
         <DonutChart
           segments={ORDER_STATUS_DATA.map((s) => ({
             label: s.label,

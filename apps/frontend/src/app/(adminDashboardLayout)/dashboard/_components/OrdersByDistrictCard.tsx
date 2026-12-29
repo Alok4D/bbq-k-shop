@@ -41,7 +41,7 @@ export default function OrdersByDistrictCard() {
 
       <div className="flex flex-1 flex-col items-center gap-[24px] md:flex-row md:items-start">
         {/* Exact 64-district Bangladesh SVG Map from Figma */}
-        <div className="relative h-[320px] w-[286px] shrink-0 sm:h-[372px] sm:w-[332px]">
+        <div className="relative h-[320px] w-full max-w-[332px] shrink-0 sm:h-[372px] md:w-[300px] xl:w-[332px]">
           <img
             src="/images/admin/bd-map.svg"
             alt="Orders by Bangladesh district map"

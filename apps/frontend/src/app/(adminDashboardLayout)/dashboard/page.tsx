@@ -17,7 +17,7 @@ export default function AdminDashboardPage() {
   const [range, setRange] = useState("Last 30 Days");
 
   return (
-    <div className="flex flex-col gap-[20px]">
+    <div className="flex w-full min-w-0 flex-col gap-[24px]">
       <DashboardHeader
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -29,17 +29,17 @@ export default function AdminDashboardPage() {
 
       <OrderTrendChart />
 
-      <div className="grid grid-cols-1 gap-[16px] lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-[16px] xl:grid-cols-2">
         <OrderStatusCard />
         <OrderSourceCard />
       </div>
 
-      <div className="grid grid-cols-1 gap-[16px] lg:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
+      <div className="grid grid-cols-1 gap-[16px] xl:grid-cols-[minmax(0,736fr)_minmax(320px,372fr)]">
         <OrdersByDistrictCard />
         <CourierCoverageCard />
       </div>
 
-      <div className="grid grid-cols-1 gap-[16px] lg:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
+      <div className="grid grid-cols-1 gap-[16px] xl:grid-cols-[minmax(0,736fr)_minmax(320px,372fr)]">
         <IncompleteCheckoutCard />
         <NewVsRepeatCard />
       </div>
