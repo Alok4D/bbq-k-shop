@@ -27,12 +27,12 @@ export default function AdminDashboardPage() {
 
       <DashboardStatsRow />
 
-      <OrderTrendChart />
-
       <div className="grid grid-cols-1 gap-[16px] xl:grid-cols-2">
         <OrderStatusCard />
         <OrderSourceCard />
       </div>
+
+      <OrderTrendChart />
 
       <div className="grid grid-cols-1 gap-[16px] xl:grid-cols-[minmax(0,736fr)_minmax(320px,372fr)]">
         <OrdersByDistrictCard />
