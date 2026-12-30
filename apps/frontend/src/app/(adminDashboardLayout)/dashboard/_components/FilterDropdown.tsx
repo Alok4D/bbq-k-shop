@@ -7,6 +7,7 @@ interface FilterDropdownProps {
   options: readonly string[];
   onChange: (value: string) => void;
   variant?: "rounded" | "pill";
+  size?: "default" | "sm";
 }
 
 export default function FilterDropdown({
@@ -14,6 +15,7 @@ export default function FilterDropdown({
   options,
   onChange,
   variant = "rounded",
+  size = "default",
 }: FilterDropdownProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -28,13 +30,18 @@ export default function FilterDropdown({
     return () => document.removeEventListener("mousedown", handleOutside);
   }, []);
 
+  const sizeClass =
+    size === "sm"
+      ? "h-[28px] gap-[5px] px-[10px] text-[11.5px]"
+      : "h-[32px] gap-[8px] px-[14px] text-[12px]";
+
   return (
     <div ref={ref} className="relative shrink-0">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        className={`inline-flex h-[32px] cursor-pointer items-center gap-[8px] border border-[#9E8C99] bg-white px-[14px] text-[12px] text-[#333333] transition-colors hover:border-[#FF0080] ${
+        className={`inline-flex cursor-pointer items-center border border-[#E7DEE3] bg-white text-[#333333] transition-colors hover:border-[#FF0080] ${sizeClass} ${
           variant === "pill"
             ? "rounded-full font-medium"
             : "rounded-[8px] font-normal"

@@ -51,8 +51,11 @@ export interface FunnelStep {
 }
 
 export interface TopProductItem {
+  id: string;
   name: string;
+  soldCount: number;
   sold: string;
+  revenueValue: number;
   revenue: string;
   image: string;
 }
@@ -68,8 +71,20 @@ export interface TopCustomerItem {
   initials: string;
   name: string;
   orders: number;
+  spendValue: number;
   spend: string;
 }
+
+export const CUSTOMER_DATE_FILTERS = [
+  "Today",
+  "Yesterday",
+  "Last 7 Days",
+  "Last Month",
+  "Last Year",
+  "Custom",
+] as const;
+
+export type CustomerDateFilter = (typeof CUSTOMER_DATE_FILTERS)[number];
 
 export const KPI_STATS: KpiStat[] = [
   {
@@ -212,33 +227,111 @@ export const NEW_VS_REPEAT_DATA = [
 
 export const TOP_SELLING_PRODUCTS: TopProductItem[] = [
   {
+    id: "cosrx-low-ph",
     name: "COSRX Low pH Cleanser",
+    soldCount: 32,
     sold: "32 sold",
+    revenueValue: 33600,
     revenue: "৳ 33,600",
     image: "/images/admin/product-thumb.png",
   },
   {
+    id: "kundal-honey-shampoo",
     name: "KUNDAL Honey Shampoo",
+    soldCount: 27,
     sold: "27 sold",
+    revenueValue: 55890,
     revenue: "৳ 55,890",
     image: "/images/admin/product-thumb.png",
   },
   {
+    id: "laneige-lip-mask",
     name: "Laneige Lip Sleeping Mask",
+    soldCount: 24,
     sold: "24 sold",
+    revenueValue: 41040,
     revenue: "৳ 41,040",
     image: "/images/admin/product-thumb.png",
   },
   {
+    id: "anua-heartleaf-toner",
     name: "Anua Heartleaf Toner",
+    soldCount: 19,
     sold: "19 sold",
+    revenueValue: 32110,
     revenue: "৳ 32,110",
     image: "/images/admin/product-thumb.png",
   },
   {
-    name: "Anua Heartleaf Toner",
-    sold: "19 sold",
-    revenue: "৳ 32,110",
+    id: "skin1004-centella",
+    name: "SKIN1004 Centella Ampoule",
+    soldCount: 16,
+    sold: "16 sold",
+    revenueValue: 23200,
+    revenue: "৳ 23,200",
+    image: "/images/admin/product-thumb.png",
+  },
+  {
+    id: "beauty-of-joseon-spf",
+    name: "Beauty of Joseon Relief Sun",
+    soldCount: 14,
+    sold: "14 sold",
+    revenueValue: 18900,
+    revenue: "৳ 18,900",
+    image: "/images/admin/product-thumb.png",
+  },
+  {
+    id: "jumiso-snail-serum",
+    name: "Jumiso Snail Mucin Serum",
+    soldCount: 12,
+    sold: "12 sold",
+    revenueValue: 15600,
+    revenue: "৳ 15,600",
+    image: "/images/admin/product-thumb.png",
+  },
+  {
+    id: "some-by-mi-toner",
+    name: "Some By Mi AHA BHA Toner",
+    soldCount: 10,
+    sold: "10 sold",
+    revenueValue: 15500,
+    revenue: "৳ 15,500",
+    image: "/images/admin/product-thumb.png",
+  },
+  {
+    id: "cosrx-snail-essence",
+    name: "COSRX Snail 96 Mucin Essence",
+    soldCount: 8,
+    sold: "8 sold",
+    revenueValue: 13200,
+    revenue: "৳ 13,200",
+    image: "/images/admin/product-thumb.png",
+  },
+  {
+    id: "isntree-hyaluronic-gel",
+    name: "Isntree Hyaluronic Acid Gel",
+    soldCount: 7,
+    sold: "7 sold",
+    revenueValue: 11550,
+    revenue: "৳ 11,550",
+    image: "/images/admin/product-thumb.png",
+  },
+  {
+    id: "round-lab-birch-juice",
+    name: "Round Lab Birch Juice Cleanser",
+    soldCount: 5,
+    sold: "5 sold",
+    revenueValue: 7450,
+    revenue: "৳ 7,450",
+    image: "/images/admin/product-thumb.png",
+  },
+  {
+    id: "innisfree-clay-mask",
+    name: "Innisfree Volcanic Clay Mask",
+    soldCount: 3,
+    sold: "3 sold",
+    revenueValue: 4170,
+    revenue: "৳ 4,170",
     image: "/images/admin/product-thumb.png",
   },
 ];
@@ -270,9 +363,73 @@ export const INVENTORY_ALERTS: InventoryAlertItem[] = [
   },
 ];
 
-export const TOP_CUSTOMERS: TopCustomerItem[] = [
-  { initials: "NJ", name: "Nusrat Jahan", orders: 24, spend: "৳ 4,250" },
-  { initials: "TR", name: "Tanisha Rahman", orders: 17, spend: "৳ 3,180" },
-  { initials: "FA", name: "Farhana Ahmed", orders: 12, spend: "৳ 2,640" },
-  { initials: "SA", name: "Sharmin Akter", orders: 9, spend: "৳ 2,310" },
-];
+export const TOP_CUSTOMERS_BY_RANGE: Record<
+  Exclude<CustomerDateFilter, "Custom">,
+  TopCustomerItem[]
+> = {
+  Today: [
+    { initials: "NJ", name: "Nusrat Jahan", orders: 24, spendValue: 4250, spend: "৳ 4,250" },
+    { initials: "TR", name: "Tanisha Rahman", orders: 17, spendValue: 3180, spend: "৳ 3,180" },
+    { initials: "FA", name: "Farhana Ahmed", orders: 12, spendValue: 2640, spend: "৳ 2,640" },
+    { initials: "SA", name: "Sharmin Akter", orders: 9, spendValue: 2310, spend: "৳ 2,310" },
+  ],
+  Yesterday: [
+    { initials: "MR", name: "Mehedi Rahman", orders: 19, spendValue: 6420, spend: "৳ 6,420" },
+    { initials: "NJ", name: "Nusrat Jahan", orders: 14, spendValue: 4890, spend: "৳ 4,890" },
+    { initials: "AK", name: "Ayesha Khan", orders: 11, spendValue: 3560, spend: "৳ 3,560" },
+    { initials: "SH", name: "Sadia Haque", orders: 8, spendValue: 2150, spend: "৳ 2,150" },
+  ],
+  "Last 7 Days": [
+    { initials: "TR", name: "Tanisha Rahman", orders: 31, spendValue: 18450, spend: "৳ 18,450" },
+    { initials: "NJ", name: "Nusrat Jahan", orders: 28, spendValue: 16220, spend: "৳ 16,220" },
+    { initials: "MH", name: "Mahmud Hasan", orders: 22, spendValue: 13800, spend: "৳ 13,800" },
+    { initials: "FA", name: "Farhana Ahmed", orders: 18, spendValue: 11490, spend: "৳ 11,490" },
+  ],
+  "Last Month": [
+    { initials: "NJ", name: "Nusrat Jahan", orders: 64, spendValue: 54800, spend: "৳ 54,800" },
+    { initials: "SA", name: "Sharmin Akter", orders: 52, spendValue: 46320, spend: "৳ 46,320" },
+    { initials: "MR", name: "Mehedi Rahman", orders: 47, spendValue: 41950, spend: "৳ 41,950" },
+    { initials: "AK", name: "Ayesha Khan", orders: 39, spendValue: 35410, spend: "৳ 35,410" },
+  ],
+  "Last Year": [
+    { initials: "NJ", name: "Nusrat Jahan", orders: 214, spendValue: 248600, spend: "৳ 2,48,600" },
+    { initials: "TR", name: "Tanisha Rahman", orders: 189, spendValue: 214300, spend: "৳ 2,14,300" },
+    { initials: "FA", name: "Farhana Ahmed", orders: 162, spendValue: 186450, spend: "৳ 1,86,450" },
+    { initials: "MH", name: "Mahmud Hasan", orders: 141, spendValue: 159200, spend: "৳ 1,59,200" },
+  ],
+};
+
+export const TOP_CUSTOMERS: TopCustomerItem[] = TOP_CUSTOMERS_BY_RANGE.Today;
+
+export function getCustomRangeCustomers(
+  fromDate: string,
+  toDate: string
+): TopCustomerItem[] {
+  const from = fromDate ? new Date(fromDate).getTime() : 0;
+  const to = toDate ? new Date(toDate).getTime() : 0;
+  const diffDays =
+    from && to && to >= from
+      ? Math.max(1, Math.round((to - from) / (1000 * 60 * 60 * 24)) + 1)
+      : 14;
+  const factor = Math.max(0.6, Math.min(18, diffDays / 7));
+
+  const base: TopCustomerItem[] = [
+    { initials: "NJ", name: "Nusrat Jahan", orders: 18, spendValue: 12400, spend: "" },
+    { initials: "TR", name: "Tanisha Rahman", orders: 15, spendValue: 10850, spend: "" },
+    { initials: "AK", name: "Ayesha Khan", orders: 12, spendValue: 8620, spend: "" },
+    { initials: "MR", name: "Mehedi Rahman", orders: 10, spendValue: 7190, spend: "" },
+  ];
+
+  return base
+    .map((customer) => {
+      const orders = Math.max(1, Math.round(customer.orders * factor));
+      const spendValue = Math.round((customer.spendValue * factor) / 10) * 10;
+      return {
+        ...customer,
+        orders,
+        spendValue,
+        spend: `৳ ${spendValue.toLocaleString("en-IN")}`,
+      };
+    })
+    .sort((a, b) => b.spendValue - a.spendValue);
+}
