@@ -168,9 +168,7 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
         children: [
           { label: "Delivery", href: "/dashboard/settings/delivery" },
           { label: "SEO", href: "/dashboard/settings/seo" },
-          { label: "Store Voices", href: "/dashboard/settings/store-voices" },
-          { label: "Meta", href: "/dashboard/settings/meta" },
-          { label: "Domain", href: "/dashboard/settings/domain" },
+          { label: "Meta Pixel", href: "/dashboard/settings/meta" },
         ],
       },
       {

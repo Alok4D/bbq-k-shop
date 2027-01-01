@@ -33,7 +33,7 @@ export default function AdminProfilePage() {
 
       <form
         onSubmit={handleSubmit}
-        className="flex max-w-[720px] flex-col gap-[20px] rounded-[12px] border border-[#E7DEE3] bg-white p-[24px]"
+        className="flex w-full flex-col gap-[20px] rounded-[12px] border border-[#E7DEE3] bg-white p-[24px]"
       >
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E7DEE3] pb-[20px]">
           <div className="flex items-center gap-[16px]">

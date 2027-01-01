@@ -42,21 +42,21 @@ export default function AdminPasswordPage() {
       />
 
       {toast && (
-        <div className="flex max-w-[600px] items-center gap-2 rounded-[10px] border border-[#BBF7D0] bg-[#ECFDF3] px-4 py-3 text-[13.5px] font-medium text-[#15803D]">
+        <div className="flex w-full items-center gap-2 rounded-[10px] border border-[#BBF7D0] bg-[#ECFDF3] px-4 py-3 text-[13.5px] font-medium text-[#15803D]">
           <Check className="size-4 shrink-0" />
           <span>{toast}</span>
         </div>
       )}
 
       {error && (
-        <div className="max-w-[600px] rounded-[10px] border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-[13.5px] font-medium text-[#DC2626]">
+        <div className="w-full rounded-[10px] border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-[13.5px] font-medium text-[#DC2626]">
           {error}
         </div>
       )}
 
       <form
         onSubmit={handleSubmit}
-        className="flex max-w-[600px] flex-col gap-[18px] rounded-[12px] border border-[#E7DEE3] bg-white p-[24px]"
+        className="flex w-full flex-col gap-[18px] rounded-[12px] border border-[#E7DEE3] bg-white p-[24px]"
       >
         <div className="flex items-center gap-2.5 border-b border-[#E7DEE3] pb-4">
           <span className="flex size-9 items-center justify-center rounded-[8px] bg-[#FAF4F7] text-[#FF0080]">
