@@ -152,7 +152,6 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
         icon: "/images/admin/nav-integration.svg",
         children: [
           { label: "Payment Gateway", href: "/dashboard/integrations/payments" },
-          { label: "Billing Software", href: "/dashboard/integrations/billing" },
           { label: "Couriers", href: "/dashboard/integrations/couriers" },
         ],
       },
