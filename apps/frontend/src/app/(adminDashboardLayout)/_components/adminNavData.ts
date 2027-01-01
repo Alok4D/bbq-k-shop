@@ -180,7 +180,6 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
         children: [
           { label: "Admin Sessions", href: "/dashboard/admins/sessions" },
           { label: "Roles & Permissions", href: "/dashboard/admins/roles" },
-          { label: "History", href: "/dashboard/admins/history" },
           { label: "Profile", href: "/dashboard/admins/profile" },
           { label: "Password", href: "/dashboard/admins/password" },
         ],
