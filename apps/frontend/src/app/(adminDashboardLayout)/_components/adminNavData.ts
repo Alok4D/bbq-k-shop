@@ -78,7 +78,6 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
         label: "Coupons",
         icon: "/images/admin/nav-coupons.svg",
         href: "/dashboard/coupons",
-        hasArrowOnly: true,
       },
       {
         id: "reports",
