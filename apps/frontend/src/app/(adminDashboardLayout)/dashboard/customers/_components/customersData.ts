@@ -21,6 +21,9 @@ export interface CustomerRow {
   pendingSpend: string;
   canceledCount: number;
   canceledSpend: string;
+  referralCode?: string;
+  pointsBalance?: number;
+  pendingPoints?: number;
 }
 
 export interface CustomerOrderHistoryRow {
@@ -53,6 +56,9 @@ export const ALL_CUSTOMERS: CustomerRow[] = [
     pendingSpend: "৳ 2,850",
     canceledCount: 1,
     canceledSpend: "৳ 1,450",
+    referralCode: "BBQGLOW25",
+    pointsBalance: 350,
+    pendingPoints: 75,
   },
   {
     id: "tanisha-rahman",

@@ -77,6 +77,7 @@ export default function OrdersTable({
                   <ChevronDown className="size-3.5" />
                 </span>
               </th>
+              <th className="px-3 py-[14px]">Referral</th>
               <th className="px-3 py-[14px]">Status</th>
               <th className="px-3 py-[14px]">Note</th>
               <th className="px-[18px] py-[14px]">Action</th>
@@ -87,7 +88,7 @@ export default function OrdersTable({
             {orders.length === 0 ? (
               <tr>
                 <td
-                  colSpan={9}
+                  colSpan={10}
                   className="px-6 py-12 text-center text-[13.5px] text-[#6B616B]"
                 >
                   No orders matched your current filters.
@@ -173,6 +174,26 @@ export default function OrdersTable({
                           {order.source}
                         </span>
                       </span>
+                    </td>
+
+                    <td className="whitespace-nowrap px-3 py-[14px]">
+                      {order.referralCode ? (
+                        <div className="flex flex-col gap-0.5">
+                          <span className="inline-flex w-fit items-center rounded-full bg-[#FFE6F2] px-2 py-0.5 text-[11px] font-semibold text-[#FF0080]">
+                            {order.referralCode}
+                          </span>
+                          <span className="text-[11px] text-[#6B616B]">
+                            +{order.referralPoints ?? 0} pts{" "}
+                            {order.status === "Delivered"
+                              ? "(Credited)"
+                              : order.status === "Cancelled"
+                                ? "(Voided)"
+                                : "(Pending)"}
+                          </span>
+                        </div>
+                      ) : (
+                        <span className="text-[12px] text-[#9E8C99]">—</span>
+                      )}
                     </td>
 
                     <td className="px-3 py-[14px]">

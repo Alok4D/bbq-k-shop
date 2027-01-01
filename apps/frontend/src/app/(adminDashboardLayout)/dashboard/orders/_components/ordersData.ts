@@ -30,6 +30,8 @@ export interface OrderRow {
   sourceColor: string;
   status: OrderStatus;
   note?: string;
+  referralCode?: string;
+  referralPoints?: number;
 }
 
 export interface CourierOption {
@@ -143,6 +145,8 @@ export const ALL_ORDERS: OrderRow[] = [
     sourceColor: "#FF0080",
     status: "Pending",
     note: "Call before delivery",
+    referralCode: "BBQGLOW25",
+    referralPoints: 50,
   },
   {
     id: "#10481",
@@ -159,6 +163,8 @@ export const ALL_ORDERS: OrderRow[] = [
     source: "Messenger",
     sourceColor: "#2E90FA",
     status: "Confirmed",
+    referralCode: "SADIA20",
+    referralPoints: 75,
   },
   {
     id: "#10480",

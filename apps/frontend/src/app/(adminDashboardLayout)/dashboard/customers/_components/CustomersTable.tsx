@@ -143,6 +143,7 @@ export default function CustomersTable({
                 <th className="px-3 py-[14px]">Phone</th>
                 <th className="px-3 py-[14px]">Email</th>
                 <th className="px-3 py-[14px]">Address</th>
+                <th className="px-3 py-[14px]">Referral &amp; Points</th>
                 <th className="px-3 py-[14px]">
                   {mode === "blocked" ? "Reason" : "Status"}
                 </th>
@@ -158,7 +159,7 @@ export default function CustomersTable({
               {filtered.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={12}
+                    colSpan={13}
                     className="px-6 py-12 text-center text-[13.5px] text-[#6B616B]"
                   >
                     No customers matched your search.
@@ -207,6 +208,19 @@ export default function CustomersTable({
 
                       <td className="whitespace-nowrap px-3 py-[14px] text-[#292129]">
                         {customer.address}
+                      </td>
+
+                      <td className="whitespace-nowrap px-3 py-[14px]">
+                        <p className="text-[12px] font-semibold text-[#FF0080]">
+                          {customer.referralCode ??
+                            `BBQ${customer.initials}25`}
+                        </p>
+                        <p className="text-[11.5px] text-[#6B616B]">
+                          {customer.pointsBalance ?? 0} pts
+                          {(customer.pendingPoints ?? 0) > 0
+                            ? ` (+${customer.pendingPoints} pending)`
+                            : ""}
+                        </p>
                       </td>
 
                       <td className="whitespace-nowrap px-3 py-[14px]">
