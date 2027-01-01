@@ -9,7 +9,10 @@ import MobileBottomNav from "@/components/layout/MobileBottomNav";
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isDashboard = pathname?.startsWith("/dashboard") ?? false;
+  const isDashboard =
+    (pathname?.startsWith("/dashboard") ||
+      pathname?.startsWith("/user-dashboard")) ??
+    false;
   const storeRef = useRef<AppStore | undefined>(undefined);
   if (!storeRef.current) {
     storeRef.current = makeStore();

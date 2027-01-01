@@ -70,9 +70,13 @@ export default function FloatingCartWidget() {
     };
   }, [drawerOpen, dispatch]);
 
-  const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
+  const totalItems = items.reduce(
+    (sum: number, item: { quantity: number }) => sum + item.quantity,
+    0,
+  );
   const subtotal = items.reduce(
-    (sum, item) => sum + item.price * item.quantity,
+    (sum: number, item: { price: number; quantity: number }) =>
+      sum + item.price * item.quantity,
     0,
   );
 

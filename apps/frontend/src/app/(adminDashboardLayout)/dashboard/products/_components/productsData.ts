@@ -18,6 +18,9 @@ export interface AdminProductRow {
   status: ProductStatus;
   image: string;
   deletedAt?: string;
+  referralPoints?: number;
+  isRedeemable?: boolean;
+  redeemPointsCost?: number;
 }
 
 export interface TaxonomyBrandRow {

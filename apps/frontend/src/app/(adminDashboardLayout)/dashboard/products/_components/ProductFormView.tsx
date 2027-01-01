@@ -111,6 +111,15 @@ export default function ProductFormView({
   const [stock, setStock] = useState(
     isEdit ? String(initialProduct?.stock ?? 142) : "",
   );
+  const [referralPoints, setReferralPoints] = useState(
+    isEdit ? String(initialProduct?.referralPoints ?? 25) : "25",
+  );
+  const [isRedeemable, setIsRedeemable] = useState(
+    isEdit ? (initialProduct?.isRedeemable ?? false) : false,
+  );
+  const [redeemPointsCost, setRedeemPointsCost] = useState(
+    isEdit ? String(initialProduct?.redeemPointsCost ?? 500) : "500",
+  );
 
   const [hasVariants, setHasVariants] = useState(true);
   const [variantOption, setVariantOption] = useState("Flavor");
@@ -792,6 +801,67 @@ export default function ProductFormView({
                 </span>
               </div>
             </div>
+          </section>
+
+          {/* Referral & Loyalty Points */}
+          <section className="flex flex-col gap-[14px] rounded-[12px] border border-[#E7DEE3] bg-white p-[20px]">
+            <SectionTitle title="Referral &amp; Loyalty Points" />
+            <div className="flex flex-col gap-[6px]">
+              <label
+                htmlFor="product-referral-points"
+                className="text-[12px] font-medium text-[#292129]"
+              >
+                Referral Points Earned (per unit)
+              </label>
+              <input
+                id="product-referral-points"
+                type="number"
+                min={0}
+                value={referralPoints}
+                onChange={(e) => setReferralPoints(e.target.value)}
+                placeholder="e.g. 25"
+                className="h-[38px] rounded-[8px] border border-[#E7DEE3] bg-white px-3 text-[13px] text-[#292129] placeholder:text-[#9E8C99] focus:border-[#FF0080] focus:outline-none"
+              />
+              <p className="text-[11.5px] leading-snug text-[#9E8C99]">
+                Referrer earns these points once a referred order is delivered.
+              </p>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 pt-1">
+              <div>
+                <p className="text-[13.5px] font-medium text-[#292129]">
+                  Free Redemption with Points
+                </p>
+                <p className="text-[11.5px] text-[#9E8C99]">
+                  Allow customers to claim free using points
+                </p>
+              </div>
+              <Toggle
+                checked={isRedeemable}
+                onChange={setIsRedeemable}
+                label="Free Redemption with Points"
+              />
+            </div>
+
+            {isRedeemable && (
+              <div className="flex flex-col gap-[6px]">
+                <label
+                  htmlFor="product-redeem-cost"
+                  className="text-[12px] font-medium text-[#292129]"
+                >
+                  Points Required to Redeem
+                </label>
+                <input
+                  id="product-redeem-cost"
+                  type="number"
+                  min={1}
+                  value={redeemPointsCost}
+                  onChange={(e) => setRedeemPointsCost(e.target.value)}
+                  placeholder="e.g. 500"
+                  className="h-[38px] rounded-[8px] border border-[#E7DEE3] bg-white px-3 text-[13px] text-[#292129] placeholder:text-[#9E8C99] focus:border-[#FF0080] focus:outline-none"
+                />
+              </div>
+            )}
           </section>
 
           {/* Homepage Sections */}

@@ -1,31 +1,35 @@
 "use client";
 
-import { Gift, Heart, ShoppingBag, Sparkles } from "lucide-react";
+import { Clock, Gift, Heart, ShoppingBag } from "lucide-react";
+import {
+  INITIAL_USER_REFERRAL,
+  USER_ORDERS_DATA,
+} from "../../_components/userDashboardData";
 
 const STATS = [
   {
     label: "Total Orders",
-    value: "0",
+    value: String(USER_ORDERS_DATA.length),
     hint: "All placed orders",
     icon: ShoppingBag,
   },
   {
-    label: "Wishlist Items",
-    value: "0",
-    hint: "Saved K-Beauty picks",
-    icon: Heart,
-  },
-  {
-    label: "Reward Points",
-    value: "0",
-    hint: "Available to redeem",
+    label: "Available Points",
+    value: `${INITIAL_USER_REFERRAL.availablePoints} pts`,
+    hint: "Ready to redeem free products",
     icon: Gift,
   },
   {
-    label: "Skin Profile",
-    value: "Not Set",
-    hint: "Personalize your routine",
-    icon: Sparkles,
+    label: "Pending Points",
+    value: `${INITIAL_USER_REFERRAL.pendingPoints} pts`,
+    hint: "Credits after order delivery",
+    icon: Clock,
+  },
+  {
+    label: "Wishlist Items",
+    value: "6",
+    hint: "Saved K-Beauty picks",
+    icon: Heart,
   },
 ] as const;
 

@@ -65,6 +65,41 @@ export default function CheckoutPage() {
   const [couponCode, setCouponCode] = useState("");
   const [referralCode, setReferralCode] = useState("");
   const [couponApplied, setCouponApplied] = useState(false);
+  const [referralStatus, setReferralStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
+
+  const handleApplyReferral = () => {
+    const cleaned = referralCode.trim().toUpperCase();
+    if (!cleaned) {
+      setReferralStatus({
+        type: "error",
+        message: "Please enter a referral code.",
+      });
+      return;
+    }
+    if (cleaned === "MYOWN01") {
+      setReferralStatus({
+        type: "error",
+        message: "You cannot apply your own referral code.",
+      });
+      return;
+    }
+    if (cleaned.length < 5) {
+      setReferralStatus({
+        type: "error",
+        message: "Invalid referral code format.",
+      });
+      return;
+    }
+    setReferralCode(cleaned);
+    const totalReferralPts = items.reduce((sum, item) => sum + item.quantity * 25, 0);
+    setReferralStatus({
+      type: "success",
+      message: `Code ${cleaned} applied! Referrer earns ${totalReferralPts} pts after delivery.`,
+    });
+  };
 
   const productPrice = 900;
   const discount = 50 + (couponApplied ? 50 : 0);
@@ -494,17 +529,32 @@ export default function CheckoutPage() {
                 <input
                   type="text"
                   value={referralCode}
-                  onChange={(e) => setReferralCode(e.target.value)}
-                  placeholder="e.g. GLW7K2"
-                  className="h-[42px] flex-1 rounded-[8px] border border-[#E7DEE3] bg-white px-[14px] text-[13px] text-[#222222] placeholder:text-[#A3A3A3] outline-none transition-colors focus:border-[#FF0080]"
+                  onChange={(e) => {
+                    setReferralCode(e.target.value);
+                    if (referralStatus) setReferralStatus(null);
+                  }}
+                  placeholder="e.g. BBQGLOW25"
+                  className="h-[42px] flex-1 rounded-[8px] border border-[#E7DEE3] bg-white px-[14px] text-[13px] uppercase text-[#222222] placeholder:normal-case placeholder:text-[#A3A3A3] outline-none transition-colors focus:border-[#FF0080]"
                 />
                 <button
                   type="button"
-                  className="h-[42px] cursor-pointer rounded-[8px] bg-[#F2E5EB] px-[18px] text-[13.5px] font-medium text-[#6B616B] transition-colors hover:bg-[#EAD7E0]"
+                  onClick={handleApplyReferral}
+                  className="h-[42px] cursor-pointer rounded-[8px] bg-[#F2E5EB] px-[18px] text-[13.5px] font-medium text-[#6B616B] transition-colors hover:bg-[#FF0080] hover:text-white"
                 >
                   Apply
                 </button>
               </div>
+              {referralStatus && (
+                <p
+                  className={`text-[12px] font-medium ${
+                    referralStatus.type === "success"
+                      ? "text-[#15803D]"
+                      : "text-[#DC2626]"
+                  }`}
+                >
+                  {referralStatus.message}
+                </p>
+              )}
             </div>
 
             <hr className="border-[#F0E9ED]" />
