@@ -49,12 +49,12 @@ export default function CategoryNavbar({
     const isActive =
       href === "/" ? pathname === "/" : pathname?.startsWith(href);
     if (isActive) {
-      return "my-[6px] inline-flex items-center gap-1.5 rounded-full bg-[#FFE6F2] px-3 py-1.5 text-[12px] font-semibold text-[#FF0080] transition-colors lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[14px] lg:font-normal lg:hover:text-[#FF1E8E]";
+      return "my-[6px] inline-flex items-center gap-1.5 rounded-full bg-[#FFE6F2] px-3 py-1.5 text-[12px] font-semibold text-[#FF0080] transition-colors lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[13px] lg:font-normal lg:hover:text-[#FF1E8E] xl:text-[13.5px] 2xl:text-[14px]";
     }
     if (highlighted) {
-      return "my-[6px] inline-flex items-center gap-1.5 rounded-full bg-[#FF0080]/10 px-3 py-1.5 text-[12px] font-semibold text-[#FF0080] transition-colors hover:bg-[#FFE6F2] lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[14px] lg:font-normal lg:text-[#262626] lg:hover:bg-transparent lg:hover:text-[#FF1E8E]";
+      return "my-[6px] inline-flex items-center gap-1.5 rounded-full bg-[#FF0080]/10 px-3 py-1.5 text-[12px] font-semibold text-[#FF0080] transition-colors hover:bg-[#FFE6F2] lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[13px] lg:font-normal lg:text-[#262626] lg:hover:bg-transparent lg:hover:text-[#FF1E8E] xl:text-[13.5px] 2xl:text-[14px]";
     }
-    return "my-[6px] inline-flex items-center gap-1.5 rounded-full bg-[#FDF2F7] px-3 py-1.5 text-[12px] font-medium text-[#333333] transition-colors hover:bg-[#FFE6F2] hover:text-[#FF0080] lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[14px] lg:font-normal lg:text-[#262626] lg:hover:bg-transparent lg:hover:text-[#FF1E8E]";
+    return "my-[6px] inline-flex items-center gap-1.5 rounded-full bg-[#FDF2F7] px-3 py-1.5 text-[12px] font-medium text-[#333333] transition-colors hover:bg-[#FFE6F2] hover:text-[#FF0080] lg:my-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-[13px] lg:font-normal lg:text-[#262626] lg:hover:bg-transparent lg:hover:text-[#FF1E8E] xl:text-[13.5px] 2xl:text-[14px]";
   };
 
   useEffect(() => {
@@ -166,7 +166,7 @@ export default function CategoryNavbar({
       <div className="mx-auto flex min-h-[42px] max-w-[1440px] items-center gap-2 px-2.5 sm:px-6 lg:min-h-[53px] lg:gap-5 lg:px-12 xl:px-16">
         {/* Mobile + Desktop Horizontal Nav Strip */}
         <div className="relative min-w-0 flex-1">
-          <ul className="flex w-full items-center gap-1.5 overflow-x-auto pr-6 text-[12px] font-medium whitespace-nowrap text-[#262626] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-4 lg:overflow-visible lg:py-[8px] lg:pr-0 lg:text-[14px] lg:font-normal xl:gap-6">
+          <ul className="flex w-full items-center gap-1.5 overflow-x-auto pr-6 text-[12px] font-medium whitespace-nowrap text-[#262626] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-wrap lg:gap-x-3 lg:gap-y-2 lg:overflow-visible lg:py-[8px] lg:pr-0 lg:text-[13px] lg:font-normal xl:flex-nowrap xl:justify-between xl:gap-x-3 xl:text-[13.5px] 2xl:gap-x-4 2xl:text-[14px]">
             {/* Sub Category Pill */}
             <li
               className="relative z-10 shrink-0"
